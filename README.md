@@ -8,7 +8,12 @@ di tutti i tuoi dispositivi con una cartella di [Syncthing](https://syncthing.ne
 > 4.48 (commit `46aad8fa`) e modificata da dicembre 2026. Non è l'app originale, e il suo autore non ne
 > risponde: per i problemi di questa versione non scrivere a lui.
 
-*English: a modified fork of Pano Scrobbler that keeps your listening history on your own devices, with no
+> **Prima versione, non ancora provata su un telefono vero.** Finora è stata provata su un emulatore
+> Android e su Linux, con cartelle condivise simulate. Tieni una copia della cartella degli ascolti.
+
+*English: first release, not yet tested on a real phone (only on an Android emulator and on Linux).*
+
+*A modified fork of Pano Scrobbler that keeps your listening history on your own devices, with no
 account and no network, and merges it across devices through a folder synced by Syncthing.*
 
 [Formato dei file](docs/ortix/FORMATO.md) • [FAQ](faq.md) • [Privacy](privacy-policy.md) • [Compilare](instructions.md)
