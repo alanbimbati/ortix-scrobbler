@@ -24,6 +24,7 @@ description: |
   **First release, not yet tested on a real phone** (only on an Android emulator and Linux).
 
   **Ortix Scrobbler** is a modified, unofficial fork of Pano Scrobbler that keeps your listening history on your own devices, with no account and no network. Pick a folder synced by Syncthing and the history of all your devices is merged: each device writes only its own plain-text files, so there are no conflicts. Online services are optional; Last.fm needs your own API key. No Google services, no analytics, no ads. GPL-3.0-or-later.
+release_notes: ./zapstore/novita.md
 license: GPL-3.0-or-later
 website: https://ortix.vercel.app/
 tags: [music, scrobbler, syncthing, offline, statistics]
