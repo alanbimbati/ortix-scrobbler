@@ -57,6 +57,11 @@ Sincronizzazione
 Rete
 - [ ] Configurazione di fabbrica: nessuna connessione, verificata sull'emulatore.
 
+Senza servizi Google
+- [ ] Nessuna dipendenza, nemmeno transitiva, da Play Services, Firebase, ML Kit, Play Core o Billing
+      (AndroidX open source sì): verificato sull'albero delle dipendenze release e sul contenuto dell'APK.
+- [ ] Tutte le funzioni vanno su un'immagine AOSP senza Google APIs.
+
 Consegna
 - [ ] Test automatici sui casi sopra; prova su emulatore con sessione multimediale di test e dati finti.
 - [ ] APK release firmato con chiave propria, tenuta fuori dal repo.
