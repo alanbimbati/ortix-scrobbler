@@ -264,6 +264,8 @@ fun PanoAppContent(
         remember { mutableStateMapOf<PanoTab, PanoPullToRefreshStateForTab>() }
 
     val currentAccountType by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue { it.currentAccountType }
+    val setupSeen by PlatformStuff.mainPrefs.data
+        .collectAsStateWithInitialValue { it.ortixSetupSeen }
     val userSelf by PlatformStuff.mainPrefs.data
         .collectAsStateWithInitialValue { it.currentAccount?.user }
     val bottomSheetState = rememberBottomSheetState(
@@ -285,7 +287,7 @@ fun PanoAppContent(
         },
         when {
             isDialogActivity -> PanoRoute.Blank
-            userSelf == null -> PanoRoute.Onboarding
+            userSelf == null || !setupSeen -> PanoRoute.Onboarding
             else -> PanoRoute.SelfHomePager()
         }
     )
@@ -863,6 +865,9 @@ fun PanoAppContent(
                                 goBack = ::goBack,
                                 onExpandModal = ::expandModal,
                                 onSetOnboardingFinished = {
+                                    Stuff.appScope.launch {
+                                        PlatformStuff.mainPrefs.updateData { it.copy(ortixSetupSeen = true) }
+                                    }
                                     replaceRoutes(listOf(PanoRoute.SelfHomePager()))
                                 },
                                 pullToRefreshState = { pullToRefreshState },

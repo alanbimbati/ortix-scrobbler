@@ -1,112 +1,35 @@
-# <img src="composeApp/src/jvmMain/composeResources/drawable/ic_launcher_with_bg.svg" alt="app icon" width="32"/> Pano Scrobbler
+# <img src="composeApp/src/jvmMain/composeResources/drawable/ic_launcher_with_bg.svg" alt="icona" width="32"/> Ortix Scrobbler
 
-## [Features](#features) • [FAQ](faq.md) • [Privacy](privacy-policy.md) • [Compiling](instructions.md)
+Registra la musica che ascolti **sul tuo dispositivo**, senza account e senza rete, e unisce la cronologia
+di tutti i tuoi dispositivi con una cartella di [Syncthing](https://syncthing.net).
 
-[<img src="desktop-screenshots/1-scrobbles-desktop.jpg" alt="scrobbles screen on desktop" height="175"/>](desktop-screenshots/1-scrobbles-desktop.jpg)
-[<img src="desktop-screenshots/2-charts-desktop.jpg" alt="charts screen on desktop" height="175"/>](desktop-screenshots/2-charts-desktop.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3-friends-mobile.jpg" alt="friends screen on mobile" height="175"/>](fastlane/metadata/android/en-US/images/phoneScreenshots/3-friends-mobile.jpg)
-[<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4-details-mobile.jpg" alt="details screen on mobile" height="175"/>](fastlane/metadata/android/en-US/images/phoneScreenshots/4-details-mobile.jpg)
+> **Fork modificato.** Ortix Scrobbler è una versione modificata di
+> [Pano Scrobbler](https://github.com/kawaiiDango/pano-scrobbler) di kawaiiDango, derivata dalla versione
+> 4.48 (commit `46aad8fa`) e modificata da dicembre 2026. Non è l'app originale, e il suo autore non ne
+> risponde: per i problemi di questa versione non scrivere a lui.
 
-## Downloads
+*English: a modified fork of Pano Scrobbler that keeps your listening history on your own devices, with no
+account and no network, and merges it across devices through a folder synced by Syncthing.*
 
-### Windows:
+[Formato dei file](docs/ortix/FORMATO.md) • [FAQ](faq.md) • [Privacy](privacy-policy.md) • [Compilare](instructions.md)
 
-[![Download installer for x64 from GitHub](img/github-exe-x64.svg)](https://github.com/kawaiiDango/pano-scrobbler/releases/latest/download/pano-scrobbler-windows-x64.exe)
-[![Install via winget](img/winget.svg)](https://winstall.app/apps/kawaiiDango.pano-scrobbler)
+## Cosa cambia rispetto all'originale
 
-#### WinGet:
+- Cronologia, classifiche, preferiti, modifiche e cancellazioni funzionano **in locale**.
+- Cartella condivisa: ogni dispositivo scrive solo i propri file di testo, quindi Syncthing non crea
+  conflitti. Il formato è [aperto e documentato](docs/ortix/FORMATO.md).
+- **Rete spenta** finché non colleghi un servizio online o accendi le ricerche online.
+- Niente servizi Google: né Play Services, né Firebase, né Play Billing.
+- Tolti la verifica della licenza, il controllo aggiornamenti e le chiavi API dell'autore originale.
+  Per usare Last.fm serve una propria chiave; ListenBrainz, Libre.fm e gli altri vanno senza. Discord Rich
+  Presence e Spotify sono spenti, perché richiedono chiavi dell'app.
+- Nome, icona e identificativo propri (`dev.ortix.scrobbler`): si installa accanto all'originale.
 
-```
-winget install -e --id kawaiiDango.pano-scrobbler
-```
+## Come si usa
 
-Windows releases are unsigned, so a SmartScreen or Smart App Control warning about "Unknown
-Publisher" is normal.
-
-The installer also has an "extract only, no install" mode for portable use.
-
-### Linux:
-
-[![Install from AUR](img/aur.svg)](https://aur.archlinux.org/packages/pano-scrobbler-bin)
-[![Install from APT repo](img/apt-repo.svg)](https://kawaiidango.netlify.app/apt)
-[![Install from COPR](img/copr.svg)](https://copr.fedorainfracloud.org/coprs/kawaiidango/pano-scrobbler/)
-[![Install via Nix flake](img/nix-flake.svg)](https://github.com/kawaiiDango/pano-scrobbler-flake)
-[![Download AppImage for x64 from GitHub](img/github-appimage-x64.svg)](https://github.com/kawaiiDango/pano-scrobbler/releases/latest/download/pano-scrobbler-linux-x64.AppImage)
-[![Download AppImage for arm64 from GitHub](img/github-appimage-arm64.svg)](https://github.com/kawaiiDango/pano-scrobbler/releases/latest/download/pano-scrobbler-linux-arm64.AppImage)
-
-[![Download tar.zst for x64 from GitHub](img/github-tar-zst-x64.svg)](https://github.com/kawaiiDango/pano-scrobbler/releases/latest/download/pano-scrobbler-linux-x64.tar.zst)
-[![Download tar.zst for arm64 from GitHub](img/github-tar-zst-arm64.svg)](https://github.com/kawaiiDango/pano-scrobbler/releases/latest/download/pano-scrobbler-linux-arm64.tar.zst)
-
-#### Arch (AUR):
-
-```sh
-yay -S pano-scrobbler-bin
-```
-
-#### Debian/Ubuntu:
-
-```sh
-curl -sL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x5CB896FA8DAF303AEB5FCE4DDB06725ACB6921A0" \
-  | gpg --dearmor \
-  | sudo tee /etc/apt/keyrings/kawaiiDango.gpg > /dev/null
-echo "deb [signed-by=/etc/apt/keyrings/kawaiiDango.gpg] https://kawaiidango.netlify.app/apt all main" | sudo tee /etc/apt/sources.list.d/pano-scrobbler.list
-sudo apt update
-sudo apt install pano-scrobbler
-```
-
-#### Fedora (COPR):
-
-```sh
-sudo dnf copr enable kawaiidango/pano-scrobbler
-sudo dnf install pano-scrobbler
-```
-
-#### Nix flake:
-
-Full instructions
-at [kawaiiDango/pano-scrobbler-flake](https://github.com/kawaiiDango/pano-scrobbler-flake)
-
-```
-github:kawaiiDango/pano-scrobbler-flake
-```
-
-#### AppImage:
-
-The AppImage runs on modern distros, requires no installation, has **automatic updates** and can
-optionally add itself to the **application launcher** for convenience. Just make it executable
-before running:
-
-```sh
-chmod +x pano-scrobbler-linux-*.AppImage
-```
-
-The desktop versions do not use any closed source libraries.
-
-### Android (phones, tablets, TVs and Chromebooks):
-
-[![Download APK from GitHub](img/github-apk.svg)](https://github.com/kawaiiDango/pano-scrobbler/releases)
-[![Get it on Obtainium](img/obtainium.svg)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/kawaiiDango/pano-scrobbler)
-[![Get it on IzzyOnDroid](img/izzyondroid.svg)](https://apt.izzysoft.de/fdroid/index/apk/com.arn.scrobble)
-[![Get it on F-Droid compat](img/fdroid.svg)](https://kawaiidango.github.io/pano-scrobbler/fdroid/repo?fingerprint=9954ECAB27F9FCE8290AC75A33F3DFE9FE5F6F5B8E6F33AD7F98307AC4D487BA)
-[![Get it on Google Play](img/play-store.svg)](https://play.google.com/store/apps/details?id=com.arn.scrobble)
-
-The Play Store build is not recommended, has missing features and may be outdated.
-
-Since v4.0, the non-Play builds do not use Firebase Crashlytics, Google Play Services, or any closed
-source libraries.
-
-Installing the non-Play version from the F-Droid compatible repo, IzzyOnDroid or Obtainium will get
-you **automatic updates**.
-
-#### APK SHA256 fingerprint for non-Play builds:
-
-```
-9E:68:AB:6B:D6:11:CE:79:DD:5D:53:E3:5A:15:CF:93:CF:73:9A:4E:94:C4:9A:B1:BF:10:DD:12:65:F0:2E:6C
-```
-
-## Translate
-
-[![Translate on Crowdin](img/crowdin.svg)](https://crowdin.com/project/pscrobbler)
+1. Installa l'app e dalle il permesso di leggere le notifiche: serve a vedere cosa sta suonando.
+2. Scegli la cartella condivisa (*Impostazioni → Registro locale*). Puoi anche farlo dopo, o mai.
+3. Condividi quella cartella con Syncthing e sceglila anche sugli altri dispositivi.
 
 ## Features:
 
@@ -131,14 +54,13 @@ you **automatic updates**.
 
 ### For desktop and Android (except TV):
 
-- Customizable Discord Rich Presence
 - Scrobble to a CSV or JSONL file locally
 - Interactive notification - view song info, edit, love, cancel, or block songs directly from the
   notification
 - Collage generator
 - Add or remove personal tags from the info screen
 - Edit or delete existing scrobbles. Remembers edits
-- Control Pano Scrobbler from automation apps on Android or command-line on desktop
+- Control Ortix Scrobbler from automation apps on Android or command-line on desktop
 
 ### Android only (except TV):
 
@@ -149,6 +71,8 @@ you **automatic updates**.
 
 ## Credits
 
+- [Pano Scrobbler](https://github.com/kawaiiDango/pano-scrobbler) by kawaiiDango: almost all of this app is their work.
+  You can [support them](https://github.com/sponsors/kawaiiDango)
 - YouTube title parser from [Web Scrobbler](https://github.com/web-scrobbler/web-scrobbler)
   and [Metadata Filter](https://github.com/web-scrobbler/metadata-filter)
 - Icons from [pictogrammers.com](https://pictogrammers.com)
@@ -158,17 +82,16 @@ you **automatic updates**.
 
 Thanks to the
 amazing [translators](composeApp/src/commonMain/composeResources/files/crowdin_members.txt) and
-everyone who reported bugs and helped me with this project.
+everyone who reported bugs and helped the original project.
 
 ## Disclaimer
 
-This project is not affiliated with Last.fm, Libre.fm, ListenBrainz or any other scrobbling service.
+This project is not affiliated with Pano Scrobbler, Syncthing, Last.fm, Libre.fm, ListenBrainz or any other
+service.
 
 ## License
 
 SPDX-License-Identifier: GPL-3.0-or-later
 
-Pano Scrobbler is licensed under
-the [GNU General Public License v3 or later](http://www.gnu.org/copyleft/gpl.html).
-
-[\[repository\]](https://github.com/kawaiiDango/pano-scrobbler)
+Copyright of the original work: kawaiiDango and contributors. Changes: Ortix, 2026. Both are licensed under
+the [GNU General Public License v3 or later](LICENSE), with no warranty.

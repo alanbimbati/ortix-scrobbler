@@ -102,7 +102,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Servisi</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Slušao/la sam\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s je slušao/la\n%1$s %2$s</string>
-    <string name="share_sig">(pomoću aplikacije Pano Scrobbler)</string>
+    <string name="share_sig">(pomoću aplikacije Ortix Scrobbler)</string>
     <string name="share">Podijeli</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Legenda</string>
     <string name="grid" comment="Grid view">Mreža</string>
@@ -317,7 +317,7 @@
     <string name="downloading">Preuzimanje u tijeku</string>
     <string name="download" comment="Its a verb">Preuzimanje</string>
     <string name="changelog">Popis promjena</string>
-    <string name="import_hey_wtf">Ovo vjerojatno nije datoteka izvoza iz Pano Scrobblera</string>
+    <string name="import_hey_wtf">Ovo vjerojatno nije datoteka izvoza iz Ortix Scrobblera</string>
     <string name="imported">Uvezeno</string>
     <string name="import_options">Opcije uvoza</string>
     <string name="import_lists_nope">Nemoj uvesti uređivanja i popise blokiranja</string>
@@ -329,7 +329,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Morate se ponovno autentificirati za uređivanje ili brisanje scrobbleova</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">Instanca slična servisu %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Kodiranje URL-a nije uspjelo</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Provjeri %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Provjeri %1$s</string>
     <string name="no_browser">Nema instaliranih preglednika</string>
     <string name="no_player">Nema instaliranih reproduktora glazbe</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Vaš sustav je zaustavio pokretanje scrobblera</string>
@@ -371,7 +371,7 @@
     <string name="reload" comment="Reload or refresh">Osvježi</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Tema ikone u traci sustava</string>
     <string name="min_track_duration">Scrobblaj pjesme duže od</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Upravljajte Pano Scrobblerom iz aplikacija za automatizaciju</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Upravljajte Ortix Scrobblerom iz aplikacija za automatizaciju</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Država relevantna za metapodatke iz servisa %1$s</string>
     <string name="login_in_browser">Dovrši prijavu u prozoru internetskog preglednika</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Ovo se neće spremiti za buduće scrobblove</string>
@@ -389,7 +389,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">Kada se ne koristi %1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">Kao tekst</string>
     <string name="automation_cli">Argumentni naredbenog retka</string>
-    <string name="automation_cli_info">Pokrenite izvršnu datoteku pano-scrobbler s nekim od ovih argumenata naredbenog retka kada je već pokrenuta jedna instanca.</string>
+    <string name="automation_cli_info">Pokrenite izvršnu datoteku ortix-scrobbler s nekim od ovih argumenata naredbenog retka kada je već pokrenuta jedna instanca.</string>
     <string name="album_art_now_playing_desc">Zahtijeva prijavu na last.fm</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">URL pjesme</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">npr. za izvlačenje metapodataka iz polja naziva; ako sadrži "Izvođač - Pjesma", onda postavite regex na %1$s</string>
@@ -405,7 +405,7 @@
     <string name="system" comment="system default settings">Sustav</string>
     <string name="host" comment="proxy host">Poslužitelj</string>
     <string name="port" comment="proxy port">Priključak</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Skeniranje</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Skeniranje</string>
     <string name="missing_local_network_permission">Ova značajka zahtijeva dozvolu za spajanje na lokalnu mrežu</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">Iznimke razdvajanja izvođača</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">Dodaj iznimku</string>

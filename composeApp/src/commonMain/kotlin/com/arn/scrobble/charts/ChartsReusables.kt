@@ -168,8 +168,8 @@ fun TimePeriodSelector(
     val resultEventBus = LocalResultEventBus.current
 
     LaunchedEffect(accountType, digestTimePeriod) {
-        when (accountType) {
-            AccountType.LISTENBRAINZ -> {
+        when {
+            accountType == AccountType.LISTENBRAINZ -> {
                 viewModel.setPeriodTypeAndRegisteredTime(
                     TimePeriodType.LISTENBRAINZ,
                     registeredTime
@@ -184,7 +184,8 @@ fun TimePeriodSelector(
                 typeSelectorShown = null
             }
 
-            AccountType.LASTFM if digestTimePeriod == null -> {
+            (accountType == AccountType.LASTFM || accountType == AccountType.ORTIX) &&
+                    digestTimePeriod == null -> {
                 val [type, selected, custom] = PlatformStuff.mainPrefs.data.map {
                     Triple(
                         it.lastChartsPeriodType,

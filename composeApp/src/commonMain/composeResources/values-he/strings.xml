@@ -318,7 +318,7 @@
     <string name="downloading">בהורדה...</string>
     <string name="download" comment="Its a verb">הורדה</string>
     <string name="changelog">יומן שינויים (Changelog)</string>
-    <string name="import_hey_wtf">ה כנראה לא קובץ גיבוי של Pano Scrobbler</string>
+    <string name="import_hey_wtf">ה כנראה לא קובץ גיבוי של Ortix Scrobbler</string>
     <string name="imported">הנתונים יובאו בהצלחה</string>
     <string name="import_options">אופציות ייבוא</string>
     <string name="import_lists_nope">אל תייבא עריכות ורשימת חסימות</string>
@@ -330,7 +330,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">עליך לבצע אימות מחדש (Reauthenticate) כדי לערוך או למחוק סקרובלים</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">שרת מבוסס %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">קידוד ה-URL נכשל</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">בדוק את %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">בדוק את %1$s</string>
     <string name="no_browser">לא מותקן דפדפן במכשיר</string>
     <string name="no_player">לא מותקן נגן מוזיקה במכשיר</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠️ פעולת הסקרובלר הופסקה על ידי מערכת ההפעלה</string>
@@ -372,7 +372,7 @@
     <string name="reload" comment="Reload or refresh">טעינה מחדש</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">עיצוב הסמל במגש המערכת (Tray)</string>
     <string name="min_track_duration">ביצוע סקרובלינג לרצועות ארוכות מ-</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">שליטה ב-Pano Scrobbler מאפליקציות אוטומציה</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">שליטה ב-Ortix Scrobbler מאפליקציות אוטומציה</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">מדינה עבור מטא-דאטה מ-%1$s</string>
     <string name="login_in_browser">יש להשלים את תהליך ההתחברות בחלון הדפדפן</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">שינוי זה לא יישמר עבור סקרובלים עתידיים</string>
@@ -390,7 +390,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">כאשר לא משתמשים ב-%1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">כטקסט</string>
     <string name="automation_cli">ארגומנטים של שורת הפקודה (CLI)</string>
-    <string name="automation_cli_info">הרצת קובץ ההפעלה של Pano Scrobbler עם אחד מהארגומנטים הללו של שורת הפקודה, בזמן שעותק של האפליקציה כבר פועל.</string>
+    <string name="automation_cli_info">הרצת קובץ ההפעלה של Ortix Scrobbler עם אחד מהארגומנטים הללו של שורת הפקודה, בזמן שעותק של האפליקציה כבר פועל.</string>
     <string name="album_art_now_playing_desc">תכונה זו מחייבת התחברות ל-Last.fm</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">כתובת הרצועה (URL)</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">לדוגמה: כדי לחלץ מטא-דאטה משדה הרצועה, אם הרצועה מכילה את המבנה "אמן - רצועה", יש להגדיר את ה-regex של הרצועה כ-%1$s</string>
@@ -406,7 +406,7 @@
     <string name="system" comment="system default settings">מערכת</string>
     <string name="host" comment="proxy host">מארח (Host)</string>
     <string name="port" comment="proxy port">פורט (Port)</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">סורק...</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">סורק...</string>
     <string name="missing_local_network_permission">תכונה זו זקוקה להרשאה כדי להתחבר לרשת המקומית</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">החרגות לפיצול אמנים</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">הוספת החרגה</string>

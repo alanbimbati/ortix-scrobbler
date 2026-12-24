@@ -98,7 +98,7 @@ object AutoUpdater {
         downloadUrl: String,
         sha256Hex: String,
     ): File? {
-        val targetFile = File(DesktopStuff.appDataRoot, "updates\\pano-scrobbler-update.exe")
+        val targetFile = File(DesktopStuff.appDataRoot, "updates\\ortix-scrobbler-update.exe")
 
         if (targetFile.exists()) {
             if (verify(targetFile, sha256Hex))

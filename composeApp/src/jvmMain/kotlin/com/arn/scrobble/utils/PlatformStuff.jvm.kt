@@ -58,7 +58,7 @@ actual object PlatformStuff {
 
     actual val supportsMediaUserRating = DesktopStuff.IS_LINUX
 
-    actual val noUpdateCheck = DesktopStuff.IS_LINUX && System.getenv("APPDIR").isNullOrEmpty()
+    actual val noUpdateCheck = true
 
     actual val appIdPlaceholder
         get() =

@@ -40,7 +40,7 @@ class JavaUtilFileLogger(
                 val logsDir = PlatformStuff.logsDir
 
                 val fileHandler = FileHandler(
-                    logsDir.absolutePath + "/pano-scrobbler-%u-%g.log",
+                    logsDir.absolutePath + "/ortix-scrobbler-%u-%g.log",
                     100 * 1024,
                     N_FILES,
                     true

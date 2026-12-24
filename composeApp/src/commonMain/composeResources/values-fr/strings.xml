@@ -90,7 +90,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Services</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">J&apos;écoutais\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s écoutait\n%1$s %2$s</string>
-    <string name="share_sig">(via Pano Scrobbler)</string>
+    <string name="share_sig">(via Ortix Scrobbler)</string>
     <string name="share">Partager</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Légende</string>
     <string name="grid" comment="Grid view">Grille</string>
@@ -305,7 +305,7 @@
     <string name="downloading">Téléchargement en cours</string>
     <string name="download" comment="Its a verb">Télécharger</string>
     <string name="changelog">Journal des modifications</string>
-    <string name="import_hey_wtf">Ce n&apos;est probablement pas un fichier d'exportation Pano Scrobbler</string>
+    <string name="import_hey_wtf">Ce n&apos;est probablement pas un fichier d'exportation Ortix Scrobbler</string>
     <string name="imported">Importé</string>
     <string name="import_options">Options d&apos;import</string>
     <string name="import_lists_nope">Ne pas importer les modifications et la liste noire</string>
@@ -317,7 +317,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Vous devez vous authentifier à nouveau pour éditer ou supprimer des scrobbles</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">Instance de type %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">L&apos;encodage de l&apos;URL a échoué</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Vérifier %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Vérifier %1$s</string>
     <string name="no_browser">Aucun navigateur n&apos;est installé</string>
     <string name="no_player">Aucun lecteur de musique n&apos;est installé</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Le scrobbler a été tué par votre système</string>
@@ -359,7 +359,7 @@
     <string name="reload" comment="Reload or refresh">Recharger</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Thème de l&apos;icône de la barre d'état</string>
     <string name="min_track_duration">Titres scrobblés plus long que</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Contrôler Pano Scrobbler à partir d&apos;applications d&apos;automatisation</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Contrôler Ortix Scrobbler à partir d&apos;applications d&apos;automatisation</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Pays des métadonnées %1$s</string>
     <string name="login_in_browser">Terminer la connexion dans la fenêtre du navigateur</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Ceci ne sera pas sauvegardé pour les scrobbles futurs</string>
@@ -377,7 +377,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">En n'utilisant pas %1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">En tant que texte</string>
     <string name="automation_cli">Arguments de ligne de commande</string>
-    <string name="automation_cli_info">Lancez l'exécutable pano-scrobbler avec l'un de ces arguments de ligne de commande, pendant qu'une instance est déjà en cours d'exécution.</string>
+    <string name="automation_cli_info">Lancez l'exécutable ortix-scrobbler avec l'un de ces arguments de ligne de commande, pendant qu'une instance est déjà en cours d'exécution.</string>
     <string name="album_art_now_playing_desc">Nécessite une connexion à last.fm</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">Suivre l'URL</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">Par exemple, pour extraire les métadonnées du champ piste, si la piste contient « Artiste - Piste », définissez l'expression régulière de la piste sur %1$s</string>

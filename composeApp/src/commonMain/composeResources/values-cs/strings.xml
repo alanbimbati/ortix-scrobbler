@@ -114,7 +114,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Služby</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Poslouchal jsem \n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s poslouchal/a \n%1$s %2$s</string>
-    <string name="share_sig">(pomocí Pano Scrobbler)</string>
+    <string name="share_sig">(pomocí Ortix Scrobbler)</string>
     <string name="share">Sdílet</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Vysvětlivky</string>
     <string name="grid" comment="Grid view">Mřížká</string>
@@ -327,7 +327,7 @@
     <string name="downloading">Stahuji</string>
     <string name="download" comment="Its a verb">Stáhnout</string>
     <string name="changelog">Seznam změn</string>
-    <string name="import_hey_wtf">To nejspíš není exportovaný soubor Pano Scrobbler</string>
+    <string name="import_hey_wtf">To nejspíš není exportovaný soubor Ortix Scrobbler</string>
     <string name="imported">Importováno</string>
     <string name="import_options">Možnosti importu</string>
     <string name="import_lists_nope">Neimportovat úpravy a seznam blokovaných</string>
@@ -339,7 +339,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Pro úpravu nebo smazání scrobblů je třeba se znovu ověřit</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">Instance podobná %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Kódování URL selhalo</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Zkontrolovat %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Zkontrolovat %1$s</string>
     <string name="no_browser">Není nainstalován žádný prohlížeč</string>
     <string name="no_player">Není nainstalován žádný hudební přehrávač</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Skrobbler byl vypnut vaším systémem</string>
@@ -380,7 +380,7 @@
     <string name="reload" comment="Reload or refresh">Obnovit</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Motiv ikony v systémové liště</string>
     <string name="min_track_duration">Scrobblovat skladby delší než</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Ovládat Pano Scrobbler pomocí aplikací pro automatizaci</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Ovládat Ortix Scrobbler pomocí aplikací pro automatizaci</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Země pro metadata z %1$s</string>
     <string name="login_in_browser">Dokončete přihlášení v okně prohlížeče</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Toto nastavení nebude uloženo pro budoucí scrobbly</string>

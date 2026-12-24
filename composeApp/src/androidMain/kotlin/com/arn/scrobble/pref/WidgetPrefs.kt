@@ -24,7 +24,7 @@ data class WidgetPrefs(
         val tab: Int = Stuff.TYPE_ARTISTS,
         val bgAlpha: Float = 0.6f,
         val period: WidgetPeriod = WidgetPeriod.MONTH,
-        val accountType: AccountType = AccountType.LASTFM,
+        val accountType: AccountType = AccountType.ORTIX,
         val images: Boolean = true,
         val shadow: Boolean = true,
     ) {

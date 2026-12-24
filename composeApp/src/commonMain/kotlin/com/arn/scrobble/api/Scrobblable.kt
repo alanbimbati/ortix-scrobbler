@@ -18,6 +18,7 @@ import com.arn.scrobble.api.listenbrainz.ListenBrainz
 import com.arn.scrobble.api.pleroma.Pleroma
 import com.arn.scrobble.charts.ListeningActivity
 import com.arn.scrobble.charts.TimePeriod
+import com.arn.scrobble.ortix.OrtixScrobblable
 import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.Stuff
 import com.arn.scrobble.utils.Stuff.stateInWithCache
@@ -105,7 +106,7 @@ abstract class Scrobblable(val userAccount: UserAccountSerializable) {
         }
 
         val prevCharts =
-            if (prevTimePeriod != null && userAccount.type == AccountType.LASTFM)
+            if (prevTimePeriod != null && userAccount.type in arrayOf(AccountType.LASTFM, AccountType.ORTIX))
                 getCharts(
                     type,
                     prevTimePeriod,
@@ -157,6 +158,7 @@ data class ScrobbleResult(val ignored: Boolean, val msid: String? = null)
 
 @Serializable
 enum class AccountType(val id: Int) {
+    ORTIX(11),
     LASTFM(0),
     LISTENBRAINZ(3),
     LIBREFM(1),
@@ -169,6 +171,9 @@ enum class AccountType(val id: Int) {
     TEALFM(10),
     PLEROMA(6),
     FILE(7);
+
+    /** vero se il servizio comunica in rete */
+    val isOnline get() = this != ORTIX && this != FILE
 
     val isCustom get() = this == CUSTOM_LISTENBRAINZ || this == CUSTOM_LISTENBRAINZ_2 || this == CUSTOM_LISTENBRAINZ_3 || this == GNUFM
 }
@@ -211,7 +216,7 @@ object Scrobblables {
             var currentAccountType = it.currentAccountType
             if (remainingAccounts.find { it.type == currentAccountType } == null) {
                 // if current account type is not in the list, set it to the first one
-                currentAccountType = remainingAccounts.firstOrNull()?.type ?: AccountType.LASTFM
+                currentAccountType = remainingAccounts.firstOrNull()?.type ?: AccountType.ORTIX
             }
             val remainingDrawerData = it.drawerData.filterKeys { it != type }
 
@@ -245,6 +250,7 @@ object Scrobblables {
 
     private fun accountToScrobblable(userAccount: UserAccountSerializable): Scrobblable {
         return when (userAccount.type) {
+            AccountType.ORTIX -> OrtixScrobblable(userAccount)
             AccountType.LASTFM -> LastFm(userAccount)
             AccountType.LIBREFM,
             AccountType.GNUFM,

@@ -22,10 +22,8 @@ class UpdaterWorker(
     override val setProgress: suspend (CommonWorkProgress) -> Unit
 ) : CommonWorker {
     override suspend fun doWork(): CommonWorkerResult {
-        val url = if (VariantStuff.isNonPlay)
-            "https://api.github.com/repos/kawaiiDango/pano-scrobbler/releases/latest"
-        else
-            null
+        // gli aggiornamenti dell'originale non valgono per questo fork
+        val url: String? = null
         if (url == null) {
             return CommonWorkerResult.Failure("Update check disabled")
         }

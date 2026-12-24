@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.dp
 import com.arn.scrobble.PanoNativeComponents
+import com.arn.scrobble.discordrpc.DiscordRpc
 import com.arn.scrobble.main.MainViewModel
 import com.arn.scrobble.navigation.PanoRoute
 import com.arn.scrobble.utils.DesktopStuff
@@ -28,7 +29,9 @@ import pano_scrobbler.composeapp.generated.resources.add_to_app_launcher
 import pano_scrobbler.composeapp.generated.resources.discord_rich_presence
 import pano_scrobbler.composeapp.generated.resources.enable
 import pano_scrobbler.composeapp.generated.resources.linux_install_icons
-import pano_scrobbler.composeapp.generated.resources.pref_login
+import pano_scrobbler.composeapp.generated.resources.ortix_choose_folder
+import pano_scrobbler.composeapp.generated.resources.ortix_folder
+import pano_scrobbler.composeapp.generated.resources.ortix_folder_desc
 import pano_scrobbler.composeapp.generated.resources.run_on_start
 import pano_scrobbler.composeapp.generated.resources.yes
 
@@ -40,12 +43,10 @@ actual fun OnboardingScreen(
     mainViewModel: MainViewModel,
     modifier: Modifier,
 ) {
-    val isLoggedIn by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue { it.scrobbleAccounts.isNotEmpty() }
-
     val steps = rememberSaveable {
         listOfNotNull(
             OnboardingStepType.LOGIN,
-            OnboardingStepType.DISCORD_RICH_PRESENCE,
+            OnboardingStepType.DISCORD_RICH_PRESENCE.takeIf { DiscordRpc.isAvailable },
             if (DesktopStuff.IS_LINUX)
                 OnboardingStepType.AUTOSTART
             else null,
@@ -79,12 +80,6 @@ actual fun OnboardingScreen(
         }
     }
 
-    LaunchedEffect(isLoggedIn) {
-        if (isLoggedIn) {
-            markAsDone(OnboardingStepType.LOGIN)
-        }
-    }
-
     Column(
         modifier = modifier,
     ) {
@@ -104,14 +99,16 @@ actual fun OnboardingScreen(
             when (step) {
                 OnboardingStepType.LOGIN -> {
                     VerticalStepperItem(
-                        titleRes = Res.string.pref_login,
-                        description = null,
-                        openAction = {},
+                        titleRes = Res.string.ortix_folder,
+                        description = stringResource(Res.string.ortix_folder_desc),
+                        openAction = {
+                            markAsDone(OnboardingStepType.LOGIN)
+                            onNavigate(PanoRoute.OrtixFolder)
+                        },
+                        openButtonText = stringResource(Res.string.ortix_choose_folder),
+                        onSkip = { markAsDone(OnboardingStepType.LOGIN) },
                         isDone = isDone,
                         isExpanded = step == currentStep,
-                        buttonsContent = {
-                            ButtonStepperForLogin(navigate = onNavigate)
-                        }
                     )
                 }
 

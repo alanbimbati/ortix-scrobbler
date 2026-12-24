@@ -1,6 +1,7 @@
 package com.arn.scrobble.onboarding
 
 import com.arn.scrobble.api.AccountType
+import com.arn.scrobble.api.NetworkGate
 import com.arn.scrobble.api.Requesters
 import com.arn.scrobble.api.UserAccountTemp
 import com.arn.scrobble.navigation.PanoRoute
@@ -10,7 +11,18 @@ import io.ktor.http.URLBuilder
 import io.ktor.http.set
 
 object LoginDestinations {
-    fun route(accountType: AccountType): PanoRoute = when (accountType) {
+    fun route(accountType: AccountType): PanoRoute {
+        if (accountType.isOnline)
+            NetworkGate.onLoginStarted()
+        return loginRoute(accountType)
+    }
+
+    private fun loginRoute(accountType: AccountType): PanoRoute = when (accountType) {
+        AccountType.ORTIX -> PanoRoute.OrtixFolder
+
+        AccountType.LASTFM if !Requesters.lastfmUnauthedRequester.hasOwnKey ->
+            PanoRoute.LastfmApiKey
+
         AccountType.LASTFM -> {
             val userAccountTemp = UserAccountTemp(
                 AccountType.LASTFM,

@@ -57,8 +57,8 @@ open class LastFm(userAccount: UserAccountSerializable) : Scrobblable(userAccoun
     class CookiesInvalidatedException(override val message: String) :
         IllegalStateException()
 
-    protected open val apiKey = Requesters.lastfmUnauthedRequester.apiKey
-    protected open val apiSecret = Requesters.lastfmUnauthedRequester.apiSecret
+    protected open val apiKey get() = Requesters.lastfmUnauthedRequester.apiKey
+    protected open val apiSecret get() = Requesters.lastfmUnauthedRequester.apiSecret
 
     protected val apiRoot = when (userAccount.type) {
         AccountType.LASTFM -> Stuff.LASTFM_API_ROOT

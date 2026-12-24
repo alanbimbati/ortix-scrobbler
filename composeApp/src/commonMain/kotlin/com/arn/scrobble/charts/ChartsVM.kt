@@ -139,7 +139,9 @@ class ChartsVM(
         .stateIn(viewModelScope, SharingStarted.Lazily, null)
 
     val scrobblesCount = _inputDebounced.mapLatest { input ->
-        if (firstPageOnly && Scrobblables.current?.userAccount?.type == AccountType.LASTFM) {
+        if (firstPageOnly &&
+            Scrobblables.current?.userAccount?.type in arrayOf(AccountType.LASTFM, AccountType.ORTIX)
+        ) {
             val lastfmTimePeriod = input.timePeriod.lastfmPeriod?.toTimePeriod()
             val from = lastfmTimePeriod?.start ?: input.timePeriod.start
             val to = lastfmTimePeriod?.end ?: input.timePeriod.end

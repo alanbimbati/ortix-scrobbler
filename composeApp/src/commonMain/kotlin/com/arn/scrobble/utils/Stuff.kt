@@ -50,14 +50,14 @@ import kotlin.math.pow
 
 object Stuff {
     const val SCROBBLER_PROCESS_NAME = "bgScrobbler"
-    const val DEEPLINK_SCHEME = "pano-scrobbler"
+    const val DEEPLINK_SCHEME = "ortix-scrobbler"
     const val TYPE_ALL = 0
     const val TYPE_ARTISTS = 1
     const val TYPE_ALBUMS = 2
     const val TYPE_TRACKS = 3
     const val TYPE_ALBUM_ARTISTS = 4
     const val TYPE_LOVES = 5
-    const val LIBREFM_KEY = "panoScrobbler"
+    const val LIBREFM_KEY = "ortixScrobbler"
     const val FRIENDS_RECENTS_DELAY = 800L
     const val MAX_PATTERNS = 50
     const val MAX_PATTERNS_HIGH = 300
@@ -199,12 +199,17 @@ object Stuff {
         "com.mrsep.musicrecognizer.auto_recognition_match",
     )
 
-    const val HOMEPAGE_URL = "https://kawaiidango.github.io"
-    const val REPO_URL = "https://github.com/kawaiiDango/pano-scrobbler"
+    const val REPO_URL = "https://github.com/alanbimbati/ortix-scrobbler"
+    const val HOMEPAGE_URL = REPO_URL
+    const val BUG_REPORT_URL = "$REPO_URL/issues"
+
+    // progetto originale, di cui questa app è un fork modificato
+    const val UPSTREAM_URL = "https://github.com/kawaiiDango/pano-scrobbler"
     const val CROWDIN_URL = "https://crowdin.com/project/pscrobbler"
-    const val DISCORD_CLIENT_ID = "1299386213114970172"
+
+    // l'id di Discord dell'app originale non va riusato: vuoto = funzione nascosta
+    const val DISCORD_CLIENT_ID = ""
     const val EMBEDDED_SERVER_KS = "Jjs5awQQB0YjN10vKCsWPC8AXW0"
-    const val BUG_REPORT_TO = "CA4aTwgbKk8dBB0vEhADEQwBAE8IHkBNHA4"
 
     val DEFAULT_IGNORE_ARTIST_META_WITHOUT_FALLBACK = setOf(
         "com.google.android.youtube",
@@ -297,13 +302,6 @@ object Stuff {
     val receiptFlow
         get() = PlatformStuff.mainPrefs.data.map { it.receipt to it.receiptSignature }
             .distinctUntilChanged()
-
-    suspend fun setReceipt(r: String?, s: String?) {
-        PlatformStuff.mainPrefs.updateData { it.copy(receipt = r, receiptSignature = s) }
-    }
-
-    suspend fun httpPost(url: String, formParameters: Map<String, String>, body: String) =
-        Requesters.baseKtorClient.postString(url, formParameters, body)
 
     suspend fun initializeMainPrefsCache(): MainPrefs {
         return if (mainPrefsCachedValue.version == 0)

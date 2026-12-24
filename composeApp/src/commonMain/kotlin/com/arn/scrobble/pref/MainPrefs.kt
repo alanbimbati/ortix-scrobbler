@@ -11,6 +11,7 @@ import com.arn.scrobble.api.DrawerData
 import com.arn.scrobble.api.MetadataLookupEntity
 import com.arn.scrobble.api.UserAccountSerializable
 import com.arn.scrobble.api.UserCached
+import com.arn.scrobble.ortix.OrtixScrobblable
 import com.arn.scrobble.api.lastfm.CookieSerializable
 import com.arn.scrobble.api.lastfm.LastfmPeriod
 import com.arn.scrobble.charts.TimePeriod
@@ -81,8 +82,8 @@ data class MainPrefs(
     val lastChartsLastfmPeriod: TimePeriod = TimePeriod(LastfmPeriod.MONTH),
     val lastChartsListenBrainzPeriod: TimePeriod = TimePeriod(LastfmPeriod.OVERALL),
     val lastChartsCustomPeriod: TimePeriod = TimePeriod(1767225600000, 1798761600000), // 2026
-    val currentAccountType: AccountType = AccountType.LASTFM,
-    val scrobbleAccounts: List<UserAccountSerializable> = emptyList(),
+    val currentAccountType: AccountType = AccountType.ORTIX,
+    val scrobbleAccounts: List<UserAccountSerializable> = listOf(OrtixScrobblable.localAccount),
     val drawerData: Map<AccountType, DrawerData> = emptyMap(),
     val randomType: Int = Stuff.TYPE_TRACKS,
     val userTopTagsFetched: Boolean = false,
@@ -139,6 +140,11 @@ data class MainPrefs(
     val extractFirstArtistPackages: Set<String> = emptySet(),
     val discordRpc: DiscordRpcPrefs = DiscordRpcPrefs(),
     val proxy: ProxyPrefs = ProxyPrefs(),
+    // Ortix: spento = nessuna richiesta in rete finché non si collega un servizio online
+    val onlineLookups: Boolean = false,
+    val lastfmApiKey: String = "",
+    val lastfmApiSecret: String = "",
+    val ortixSetupSeen: Boolean = false,
 ) {
 
     @Serializable
@@ -285,6 +291,11 @@ data class MainPrefs(
 
     val usePlayFromSearchP
         get() = PlatformStuff.isTv || !PlatformStuff.isDesktop && usePlayFromSearch
+
+    /** a key is there, and the network may be used */
+    val lastfmApiAllowed
+        get() = (lastfmApiKey.isNotEmpty() || BuildKonfig.LASTFM_KEY.isNotEmpty()) &&
+                (onlineLookups || scrobbleAccounts.any { it.type.isOnline })
 
     val currentAccount
         get() = scrobbleAccounts.firstOrNull { it.type == currentAccountType }

@@ -5,8 +5,6 @@ plugins {
     alias(libs.plugins.android.library) apply false
     alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.compose.compiler) apply false
-    alias(libs.plugins.google.services) apply false
-    alias(libs.plugins.crashlytics) apply false
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.test) apply false
     alias(libs.plugins.ksp) apply false
@@ -37,9 +35,12 @@ extra.apply {
     val verCode = versionFile.readText().trim().toInt()
     set("VER_CODE", verCode)
     set("VER_NAME", "${verCode / 100}.${verCode % 100}")
-    set("APP_ID", "com.arn.scrobble")
-    set("APP_NAME", "Pano Scrobbler")
-    set("APP_NAME_NO_SPACES", "pano-scrobbler")
+    // id dell'app installata: diverso dall'originale, le due convivono
+    set("APP_ID", "dev.ortix.scrobbler")
+    // package del codice, uguale a Pano Scrobbler per poterne seguire gli aggiornamenti
+    set("NAMESPACE", "com.arn.scrobble")
+    set("APP_NAME", "Ortix Scrobbler")
+    set("APP_NAME_NO_SPACES", "ortix-scrobbler")
     set("RESOURCES_DIR_NAME", resourcesDirName)
     set("IS_WINDOWS", os.isWindows)
     set("IS_LINUX", os.isLinux)

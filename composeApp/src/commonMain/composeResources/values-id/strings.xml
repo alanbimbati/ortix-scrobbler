@@ -78,7 +78,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Layanan</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Saya sedang mendengarkan\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s sedang mendengarkan\n%1$s %2$s</string>
-    <string name="share_sig">(melalui Pano Scrobbler)</string>
+    <string name="share_sig">(melalui Ortix Scrobbler)</string>
     <string name="share">Bagikan</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Legendaris</string>
     <string name="grid" comment="Grid view">Kisi</string>
@@ -293,7 +293,7 @@
     <string name="downloading">Mengunduh</string>
     <string name="download" comment="Its a verb">Unduh</string>
     <string name="changelog">Catatan Perubahan Versi</string>
-    <string name="import_hey_wtf">Itu mungkin bukan file ekspor Pano Scrobbler</string>
+    <string name="import_hey_wtf">Itu mungkin bukan file ekspor Ortix Scrobbler</string>
     <string name="imported">Diimpor</string>
     <string name="import_options">Pilihan impor</string>
     <string name="import_lists_nope">Jangan mengimpor hasil edit dan daftar blokir</string>
@@ -305,7 +305,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Anda perlu mengautentikasi ulang untuk mengedit atau menghapus scrobble</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">Instansi seperti %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Gagal menyandikan URL</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Cek %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Cek %1$s</string>
     <string name="no_browser">Tidak ada browser yang diinstal</string>
     <string name="no_player">Tidak ada pemutar musik yang dipasang</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Scrobbler dimatikan oleh sistem Anda</string>
@@ -347,7 +347,7 @@
     <string name="reload" comment="Reload or refresh">Muat ulang</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Tema ikon tray</string>
     <string name="min_track_duration">Scrobble lagu yang lebih panjang dari</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Kontrol Pano Scrobbler dari aplikasi otomatisasi</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Kontrol Ortix Scrobbler dari aplikasi otomatisasi</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Negara pada metadata %1$s</string>
     <string name="login_in_browser">Selesaikan akses masuk pada jendela peramban</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Hasil penyuntingan tidak akan disimpan pada scrobble di masa depan</string>
@@ -365,7 +365,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">Ketika tidak menggunakan %1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">Sebagai teks</string>
     <string name="automation_cli">Argumen baris perintah</string>
-    <string name="automation_cli_info">Jalankan aplikasi pano-scrobbler dengan salah satu argumen baris perintah, ketika instance telah berjalan</string>
+    <string name="automation_cli_info">Jalankan aplikasi ortix-scrobbler dengan salah satu argumen baris perintah, ketika instance telah berjalan</string>
     <string name="album_art_now_playing_desc">Membutuhkan akses masuk last.fm</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">Tautan Lagu</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">Misalnya, ketika mengekstrak metadata pada sebuah trek, jika trek tersebut mengandung "Artis - Trek", Setel regex trek menjadi %1$s</string>
@@ -381,7 +381,7 @@
     <string name="system" comment="system default settings">Sistem</string>
     <string name="host" comment="proxy host">Host</string>
     <string name="port" comment="proxy port">Port</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Memindai</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Memindai</string>
     <string name="missing_local_network_permission">Fitur ini membutuhkan izin untuk terhubung dengan jaringan lokal</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">Pengecualian Pemisahan Artis</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">Tambahkan pengecualian</string>

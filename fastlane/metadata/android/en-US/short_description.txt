@@ -1,1 +1,1 @@
-Cross-platform music tracker with charts, widgets, regex edits and more
+Your listening history, on your devices, synced with Syncthing

@@ -257,7 +257,7 @@
     <string name="update_available" comment="%1= the version number" formatted="true">Update beschikbaar: %1$s</string>
     <string name="download" comment="Its a verb">Downloaden</string>
     <string name="changelog">Lijst met veranderingen</string>
-    <string name="import_hey_wtf">Dat is waarschijnlijk geen Pano Scrobbler exportbestand</string>
+    <string name="import_hey_wtf">Dat is waarschijnlijk geen Ortix Scrobbler exportbestand</string>
     <string name="imported">Geïmporteerd</string>
     <string name="import_options">Importeeropties</string>
     <string name="import_lists_nope">Bewerkingen en blokkeerlijst niet importeren</string>
@@ -268,7 +268,7 @@
     <string name="copied">Gekopieerd!</string>
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">U moet zich opnieuw verifiëren om scrobbles te bewerken of te verwijderen</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Kan URL niet coderen</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Controleer %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Controleer %1$s</string>
     <string name="no_browser">Er is geen browser geïnstalleerd</string>
     <string name="no_player">Er is geen muziekspeler geïnstalleerd</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ De scrobbler is gesloten door uw systeem</string>

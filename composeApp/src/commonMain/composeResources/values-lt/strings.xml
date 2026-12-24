@@ -114,7 +114,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Paslaugos</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Klausiausi\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s klausėsi\n%1$s %2$s</string>
-    <string name="share_sig">(per „Pano Scrobbler“)</string>
+    <string name="share_sig">(per „Ortix Scrobbler“)</string>
     <string name="share">Bendrinti</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Legenda</string>
     <string name="grid" comment="Grid view">Tinklelis</string>
@@ -329,7 +329,7 @@
     <string name="downloading">Atsisiunčiama</string>
     <string name="download" comment="Its a verb">Atsisiųsti</string>
     <string name="changelog">Pakeitimų žurnalas</string>
-    <string name="import_hey_wtf">Tai tikriausiai ne „Pano Scrobbler“ eksporto failas.</string>
+    <string name="import_hey_wtf">Tai tikriausiai ne „Ortix Scrobbler“ eksporto failas.</string>
     <string name="imported">Importuota</string>
     <string name="import_options">Importavimo parinktys</string>
     <string name="import_lists_nope">Neimportuoti redagavimus ir blokavimo sąrašą</string>
@@ -341,7 +341,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Norint redaguoti arba ištrinti skroblus, reikia iš naujo nustatyti tapatumą.</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">„%1$s“ tipo serveris</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Nepavyko užkoduoti URL.</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Patikrinkite „%1$s“</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Patikrinkite „%1$s“</string>
     <string name="no_browser">Nėra įdiegta naršyklė</string>
     <string name="no_player">Nėra įdiegta muzikos leistuvė</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Sistema sustabdė skroboklį</string>
@@ -383,7 +383,7 @@
     <string name="reload" comment="Reload or refresh">Įkelti iš naujo</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Juostelės piktogramos tema</string>
     <string name="min_track_duration">Skrobolinti takelius ilgiau nei</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Valdyti „Pano Scrobbler“ iš automatinių programų</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Valdyti „Ortix Scrobbler“ iš automatinių programų</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Šalis platformai „%1$s“ metaduomenų</string>
     <string name="login_in_browser">Užbaikite prisijungimą naršyklės lange.</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Tai nebus išsaugota ateities skroblams.</string>
@@ -401,7 +401,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">Kai nenaudojant „%1$s“.</string>
     <string name="as_text" comment="Like copy as text, but in short">kaip tekstą</string>
     <string name="automation_cli">Komandinės eilutės argumentai</string>
-    <string name="automation_cli_info">Vykdykite pano-scrobbler vykdomąjį su vienu iš šių komandinės eilutės argumentų, kai procesas jau paleistas.</string>
+    <string name="automation_cli_info">Vykdykite ortix-scrobbler vykdomąjį su vienu iš šių komandinės eilutės argumentų, kai procesas jau paleistas.</string>
     <string name="album_art_now_playing_desc">Reikia „last.fm“ prisijungimo</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">Takelio URL</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">pvz., kad ištrauktumėte metaduomenis iš takelio lauko, jei takelis turi „Atlikėją – takelį“, nustatykite takelio reguliarųjį reiškinį į %1$s.</string>
@@ -417,7 +417,7 @@
     <string name="system" comment="system default settings">Sistemos</string>
     <string name="host" comment="proxy host">Pagrindinis kompiuteris</string>
     <string name="port" comment="proxy port">Prievadas</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Skenuojama</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Skenuojama</string>
     <string name="missing_local_network_permission">Šiai funkcijai reikia leidimo jungtis prie vietinio tinklo.</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">Atlikėjo padalijimo išimtys</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">Įtraukti išimtį</string>

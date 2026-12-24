@@ -448,7 +448,7 @@ private fun ProfileOptions(
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
             )
-        } else {
+        } else if (currentUser.url.isNotEmpty()) {
             ProfileLinks(
                 user = currentUser,
                 accountType = accountType,

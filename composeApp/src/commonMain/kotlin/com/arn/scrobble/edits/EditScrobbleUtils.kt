@@ -17,6 +17,7 @@ import com.arn.scrobble.db.SimpleEditsDao.Companion.insertReplaceLowerCase
 import com.arn.scrobble.db.SimpleEditsDao.Companion.performEdit
 import com.arn.scrobble.media.PlayingTrackNotifyEvent
 import com.arn.scrobble.media.notifyPlayingTrackEvent
+import com.arn.scrobble.ortix.OrtixScrobblable
 import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.Stuff
 import kotlinx.coroutines.CoroutineScope
@@ -175,7 +176,14 @@ class EditScrobbleUtils(private val viewModelScope: CoroutineScope) {
             }
         }
 
-        if (scrobblable != null) {
+        if (scrobblable is OrtixScrobblable) {
+            // an edit keeps the identity of the listen, so it reaches the other devices as such
+            val edited = scrobblable.edit(origTrackObj, scrobbleData)
+                .getOrElse { return Result.failure(it) }
+            // still playing: it will be saved with the new names
+            if (!edited)
+                scrobblable.scrobble(scrobbleData).onFailure { return Result.failure(it) }
+        } else if (scrobblable != null) {
             scrobbleResult = scrobblable.scrobble(scrobbleData)
             if (scrobbleResult.map { it.ignored }.getOrNull() == true) {
                 return Result.failure(ScrobbleIgnoredException(timeMillis))

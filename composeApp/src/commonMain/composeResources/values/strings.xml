@@ -94,7 +94,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Services</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">I was listening to\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s was listening to\n%1$s %2$s</string>
-    <string name="share_sig">(via Pano Scrobbler)</string>
+    <string name="share_sig">(via Ortix Scrobbler)</string>
     <string name="share">Share</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Legend</string>
     <string name="grid" comment="Grid view">Grid</string>
@@ -317,7 +317,7 @@
     <string name="download" comment="Its a verb">Download</string>
     <string name="changelog">Changelog</string>
 
-    <string name="import_hey_wtf">That's probably not a Pano Scrobbler export file</string>
+    <string name="import_hey_wtf">That's probably not a Ortix Scrobbler export file</string>
     <string name="imported">Imported</string>
     <string name="import_options">Import options</string>
     <string name="import_lists_nope">Do not import edits and blocklist</string>
@@ -330,7 +330,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">You need to reauthenticate in order to edit or delete scrobbles</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">%1$s-like instance</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Failed to encode URL</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Check %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Check %1$s</string>
     <string name="no_browser">No browser is installed</string>
     <string name="no_player">No music player is installed</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ The scrobbler was killed by your system</string>
@@ -373,7 +373,7 @@
     <string name="reload" comment="Reload or refresh">Reload</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Tray icon theme</string>
     <string name="min_track_duration">Scrobble tracks longer than</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Control Pano Scrobbler from automation apps</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Control Ortix Scrobbler from automation apps</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Country for %1$s metadata</string>
     <string name="login_in_browser">Complete the login in the browser window</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">This will not be saved for future scrobbles</string>
@@ -391,7 +391,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">When not using %1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">As text</string>
     <string name="automation_cli">Command-line arguments</string>
-    <string name="automation_cli_info">Run the pano-scrobbler executable with one of these command line arguments, while an instance is already running.</string>
+    <string name="automation_cli_info">Run the ortix-scrobbler executable with one of these command line arguments, while an instance is already running.</string>
     <string name="album_art_now_playing_desc">Needs a last.fm login</string>
     <string name="alt_metadata_source">Pick a source for artist images</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">Track URL</string>
@@ -408,7 +408,7 @@
     <string name="system" comment="system default settings">System</string>
     <string name="host" comment="proxy host">Host</string>
     <string name="port" comment="proxy port">Port</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Scanning</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Scanning</string>
     <string name="missing_local_network_permission">This feature needs permission to connect to the local network</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">Artist Splitting Exceptions</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">Add an exception</string>
@@ -478,4 +478,35 @@ Your purchases are managed by Google Play. They are linked with a Google Play ac
     <string name="billing_regex_extract">Write custom metadata extraction rules using regex</string>
     <string name="billing_max_devices_reached" formatted="true">This code has already been used on maximum (%1$d) devices.</string>
 
+
+    <string name="ortix_history">Local history</string>
+    <string name="ortix_folder">Shared folder</string>
+    <string name="ortix_folder_desc">Your listens are saved on this device, with no account and no network. To see the listens of all your devices together, choose the same Syncthing folder on each of them.</string>
+    <string name="ortix_choose_folder">Choose folder</string>
+    <string name="ortix_change_folder">Change folder</string>
+    <string name="ortix_no_folder">None: listens stay on this device only</string>
+    <string name="ortix_folder_problem">The shared folder is not reachable</string>
+    <string name="ortix_folder_problem_desc">New listens are safe on this device and will be written when it is back. If the permission was revoked, choose the folder again.</string>
+    <string name="ortix_no_folder_picker">This device has no folder picker</string>
+    <string name="ortix_not_a_folder">Not a writable folder</string>
+    <string name="ortix_folder_path">Folder path</string>
+    <string name="ortix_last_sync" formatted="true">Last read: %1$s</string>
+    <string name="ortix_pending" formatted="true">Events still to write: %1$s</string>
+    <string name="ortix_bad_lines" formatted="true">Unreadable lines skipped: %1$s</string>
+    <string name="ortix_sync_now">Sync now</string>
+    <string name="ortix_rebuild">Rebuild from the files</string>
+    <string name="ortix_stop_folder">Stop using this folder</string>
+    <string name="ortix_devices">Devices</string>
+    <string name="ortix_this_device">this one</string>
+    <string name="ortix_last_listen" formatted="true">last %1$s</string>
+    <string name="ortix_device_name">Name of this device</string>
+    <string name="ortix_save_name">Save name</string>
+    <string name="ortix_save">Save</string>
+    <string name="ortix_lastfm_key">Your Last.fm API key</string>
+    <string name="ortix_lastfm_key_desc">Last.fm asks every app for its own key, and those of the original app can not be reused. To use Last.fm, create a free key on its website and paste it here. Leave both empty to go without.</string>
+    <string name="ortix_get_key">Create a key</string>
+    <string name="ortix_online_lookups">Look up information online</string>
+    <string name="ortix_online_lookups_desc">Covers and artist information from online services. Off: with no online account, the app never uses the network.</string>
+    <string name="ortix_original_app">Based on Pano Scrobbler</string>
+    <string name="ortix_original_app_desc">Modified fork, GPL-3.0. Original app by kawaiiDango</string>
 </resources>

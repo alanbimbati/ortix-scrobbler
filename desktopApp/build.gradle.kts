@@ -75,7 +75,7 @@ compose.desktop {
 
         nativeDistributions {
             packageVersion = VER_NAME
-            vendor = "kawaiiDango"
+            vendor = "Ortix"
             packageName = APP_NAME_NO_SPACES
         }
     }
@@ -109,7 +109,7 @@ if (IS_WINDOWS) {
         val executableDir = layout.buildDirectory.dir("native/$RESOURCES_DIR_NAME")
         val distDir = layout.projectDirectory.file("../dist")
         val scriptFile = layout.projectDirectory.file("inno/installer.iss")
-        val iconFile = layout.projectDirectory.file("app-icons/windows/pano-scrobbler.ico")
+        val iconFile = layout.projectDirectory.file("app-icons/windows/ortix-scrobbler.ico")
         val isccPath = System.getenv("PROGRAMFILES") + "\\Inno Setup 7\\ISCC.exe"
         val isccPathUser = System.getenv("LOCALAPPDATA") + "\\Programs\\Inno Setup 7\\ISCC.exe"
 
@@ -469,7 +469,7 @@ tasks.register<Sync>("packageNativeImage") {
             val iconsOutputDir = File(outputDir, "icons")
             iconsOutputDir.mkdirs()
             mainIconFile.copyTo(
-                File(iconsOutputDir, "hicolor/scalable/apps/pano-scrobbler.svg"),
+                File(iconsOutputDir, "hicolor/scalable/apps/ortix-scrobbler.svg"),
                 overwrite = true
             )
             linuxOtherIconsDir.copyRecursively(iconsOutputDir, overwrite = true)

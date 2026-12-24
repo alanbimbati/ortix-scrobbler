@@ -114,7 +114,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Usługi</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Słuchałem\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s słuchał/a\n%1$s %2$s</string>
-    <string name="share_sig">(przez Pano Scrobbler)</string>
+    <string name="share_sig">(przez Ortix Scrobbler)</string>
     <string name="share">Udostępnij</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Legenda</string>
     <string name="grid" comment="Grid view">Siatka</string>
@@ -330,7 +330,7 @@ https://www.google.com/search?q=regex+named+capture+groups</string>
     <string name="downloading">Pobieranie</string>
     <string name="download" comment="Its a verb">Pobierz</string>
     <string name="changelog">Lista zmian</string>
-    <string name="import_hey_wtf">To prawdopodobnie nie jest plik eksportu Pano Scrobbler</string>
+    <string name="import_hey_wtf">To prawdopodobnie nie jest plik eksportu Ortix Scrobbler</string>
     <string name="imported">Zaimportowano</string>
     <string name="import_options">Opcje importu</string>
     <string name="import_lists_nope">Nie importuj edycji i listy blokowania</string>
@@ -342,7 +342,7 @@ https://www.google.com/search?q=regex+named+capture+groups</string>
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Uwierzytelnii ponownie, aby edytować lub usunąć scrobble</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">Instancja podobna do %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Nie udało się wprowadzić adresu URL</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Sprawdź %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Sprawdź %1$s</string>
     <string name="no_browser">Brak zainstalowanej przeglądarki</string>
     <string name="no_player">Brak zainstalowanego odtwarzacza muzyki</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Scrobbler został zabity przez twój system</string>
@@ -384,7 +384,7 @@ https://www.google.com/search?q=regex+named+capture+groups</string>
     <string name="reload" comment="Reload or refresh">Przeładuj</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Motyw ikony zasobnika</string>
     <string name="min_track_duration">Scrobbluj piosenki dłuższe niż</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Kontroluj Pano Scrobbler z aplikacji automatyzacyjnych</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Kontroluj Ortix Scrobbler z aplikacji automatyzacyjnych</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Kraj dla metadanych %1$s</string>
     <string name="login_in_browser">Ukończ logowanie w oknie przeglądarki</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">To nie będzie zapisywane dla przyszłych scrobbli</string>
@@ -402,7 +402,7 @@ https://www.google.com/search?q=regex+named+capture+groups</string>
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">Podczas gdy nie jest używane %1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">Jako tekst</string>
     <string name="automation_cli">Argumenty wiersza poleceń</string>
-    <string name="automation_cli_info">Uruchom plik wykonywalny pano-scrobbler z jednym z tych argumentów wiersza poleceń, podczas gdy instancja jest już uruchomiona.</string>
+    <string name="automation_cli_info">Uruchom plik wykonywalny ortix-scrobbler z jednym z tych argumentów wiersza poleceń, podczas gdy instancja jest już uruchomiona.</string>
     <string name="album_art_now_playing_desc">Potrzebny login last.fm</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">Znajdź URL</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">np.: aby wyodrębnić metadane z pola utworu, jeśli utwór zawiera "Artysta - Ścieżka", ustaw regex utworu na %1$s</string>
@@ -418,7 +418,7 @@ https://www.google.com/search?q=regex+named+capture+groups</string>
     <string name="system" comment="system default settings">Systemowe</string>
     <string name="host" comment="proxy host">Host</string>
     <string name="port" comment="proxy port">Port</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Skanowanie</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Skanowanie</string>
     <string name="missing_local_network_permission">Ta funkcja wymaga uprawnień do połączenia się z siecią lokalną</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">Wyjątki od podziału artysty</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">Dodaj wyjątek</string>

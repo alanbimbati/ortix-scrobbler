@@ -159,7 +159,7 @@ class ImportVM : ViewModel() {
                 ks,
                 Stuff.xorWithKey(
                     Stuff.EMBEDDED_SERVER_KS,
-                    BuildKonfig.APP_ID
+                    BuildKonfig.NAMESPACE
                 ).toCharArray()
             )
             makeSecure(makeSSLSocketFactory(ks, kmf), null)
@@ -229,7 +229,7 @@ class ImportVM : ViewModel() {
                 .let {
                     Stuff.xorWithKeyBytes(
                         it,
-                        BuildKonfig.APP_ID.toByteArray()
+                        BuildKonfig.NAMESPACE.toByteArray()
                     )
                 }
                 .inputStream()
@@ -238,7 +238,7 @@ class ImportVM : ViewModel() {
                         ks.load(
                             it, Stuff.xorWithKey(
                                 Stuff.EMBEDDED_SERVER_KS,
-                                BuildKonfig.APP_ID
+                                BuildKonfig.NAMESPACE
                             ).toCharArray()
                         )
                     }

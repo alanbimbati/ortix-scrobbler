@@ -167,7 +167,7 @@ fun ChartsOverviewScreen(
     val tagCloud by viewModel.tagCloud.collectAsStateWithLifecycle()
     val listeningActivity by viewModel.listeningActivity.collectAsStateWithLifecycle()
     val useLastfm by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue {
-        it.lastfmApiAlways || it.currentAccountType == AccountType.LASTFM
+        it.lastfmApiAlways && it.lastfmApiAllowed || it.currentAccountType == AccountType.LASTFM
     }
     val altMetadataLearnt by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue {
         it.altMetadataLearnt

@@ -140,6 +140,8 @@ object Requesters {
                 proxy = proxyJvm
 
                 config {
+                    addInterceptor(NetworkGate)
+
                     if (proxyVal.type == MainPrefs.ProxyPrefs.Type.HTTP && proxyVal.hasAuth) {
                         proxyAuthenticator { _, response ->
                             val credential =

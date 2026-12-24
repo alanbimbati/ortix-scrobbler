@@ -1,5 +1,30 @@
 # FAQ
 
+### How do I see the listens of all my devices together?
+
+Share a folder with Syncthing, then choose it on every device in Settings > Local history. Every device
+writes only its own files, so there are no conflicts. The
+[format](https://github.com/alanbimbati/ortix-scrobbler/blob/main/docs/ortix/FORMATO.md) is documented.
+
+### The app says that the shared folder is not reachable
+
+Your listens are safe: they wait on the device and are written when the folder is back. If you moved the
+folder, or Android revoked the permission, choose it again in Settings > Local history.
+
+### I played the same song on two devices at once, but it counts once
+
+The same track started at nearly the same time on two devices is taken for one listen seen twice, as it
+happens with remote controls and casting. The files keep both.
+
+### How do I use Last.fm?
+
+Last.fm wants its own API key for every app. Create one for free
+at [last.fm/api/account/create](https://www.last.fm/api/account/create) and enter it when you add the account.
+
+### Why are there no album covers?
+
+The app does not use the network until you ask. Turn on Settings > Look up information online.
+
 ### [android] The app skips scrobbles when it is in the background / The app says that it has been killed
 
 Some manufacturers such as Xiaomi, Samsung, Huawei and others do not allow 3rd party apps to run in
@@ -31,8 +56,8 @@ the box without changing any battery settings.
 
 ### [android] The app says that scrobbling is disabled
 
-Check if Pano Scrobbler has the permission to read notifications from other apps. Go to Settings >
-Apps > Special app access > Notification read, reply and control > Pano Scrobbler. The exact
+Check if Ortix Scrobbler has the permission to read notifications from other apps. Go to Settings >
+Apps > Special app access > Notification read, reply and control > Ortix Scrobbler. The exact
 location and name of the setting will depend on your Android version and manufacturer. Note that
 this is different from the standard "notifications" permission, which has nothing to do with reading
 notifications from other apps.
@@ -54,19 +79,10 @@ and the channel name, reported to the OS media controls. Use the dedicated YouTu
 music instead. You may block certain channels from scrobbling or turn off YouTube scrobbling
 entirely, from settings.
 
-### I cannot edit scrobbles older than 14 days
+### [last.fm] I cannot edit scrobbles older than 14 days
 
-It is not possible to edit scrobbles older than 14 days using this app, regardless of whether you
+The local history has no such limit. On Last.fm it is not possible to edit scrobbles older than 14 days using this app, regardless of whether you
 have a last.fm pro subscription, due to the method used for editing.
-
-### Discord Rich Presence does not work
-
-- Check your activity privacy settings (Discord settings > Activity Privacy). "Share my activity"
-  should be enabled. Check if "Where I share activity" settings are correct.
-- Make sure that you are not invisible on Discord.
-- The native Discord desktop app, not the website version, must be running.
-- Discord should be running as the same user as Pano Scrobbler (e.g. do not run them as admin)
-- Do not add Pano Scrobbler as a game.
 
 ### Pictures of some artists are missing even though they have a picture on last.fm
 
@@ -140,7 +156,7 @@ This may also work on devices that do not have a UI to enable notification acces
 old versions of Android Go.
 
 - Open this page on a computer.
-  URL: [kawaiidango.github.io/pano-scrobbler/faq](https://kawaiidango.github.io/pano-scrobbler/faq)
+  URL: [github.com/alanbimbati/ortix-scrobbler/blob/main/faq.md](https://github.com/alanbimbati/ortix-scrobbler/blob/main/faq.md)
 - Enable Developer Options, if you haven't (Settings > About > (Tap on Build Number 5 times))
 - Enable ADB/USB debugging (Settings > Developer Options)
 - On your PC, download ADB, if you haven't:
@@ -152,13 +168,13 @@ old versions of Android Go.
 - On Android 8.1 or higher:
 
 ```sh
-adb shell cmd notification allow_listener com.arn.scrobble/com.arn.scrobble.media.NLService
+adb shell cmd notification allow_listener dev.ortix.scrobbler/com.arn.scrobble.media.NLService
 ```
 
 - On Android 8.0 and lower:
 
 ```sh
-adb shell 'settings put secure enabled_notification_listeners $(settings get secure enabled_notification_listeners):com.arn.scrobble/com.arn.scrobble.media.NLService'
+adb shell 'settings put secure enabled_notification_listeners $(settings get secure enabled_notification_listeners):dev.ortix.scrobbler/com.arn.scrobble.media.NLService'
 ```
 
 - Do not add any additional spaces
@@ -212,14 +228,3 @@ sudo dnf install webkitgtk6.0
 - Windows: WebView2 provided by Microsoft Edge Chromium
 
 - Android: Android System WebView
-
-### How do I get a refund for a 'Support this app' payment made through Google Play? [FAQ-rp]
-
-You can request a refund within a 48-hour window, from
-the [Google Play website](https://support.google.com/googleplay/answer/15574897).
-
-### [nonplay] How do I get a refund for a 'Support this app' payment made through GitHub Sponsors, Ko-Fi or BuyMeACoffee? [FAQ-rn]
-
-For voluntary donations of arbitrary amounts made through GitHub Sponsors, Ko-Fi or BuyMeACoffee,
-there are no refunds, as these are donations for supporting the development of this free and open
-source project, and not purchases.

@@ -8,10 +8,10 @@ if [ "$arch" = "aarch64" ]; then
 else
     resourcesDirName="linux-x64"
 fi
-appNameWithoutSpaces="pano-scrobbler"
+appNameWithoutSpaces="ortix-scrobbler"
 nativeImageDir="$scriptDir/build/native/$resourcesDirName"
 appDir="/tmp/PanoScrobbler.AppDir"
-libExecDir="$appDir/usr/libexec/pano-scrobbler"
+libExecDir="$appDir/usr/libexec/ortix-scrobbler"
 distDir="$scriptDir/../dist"
 pngIconPath="$scriptDir/../fastlane/metadata/android/en-US/images/icon.png"
 
@@ -93,7 +93,7 @@ if ! command -v dpkg-deb &> /dev/null; then
 fi
 
 debFile="${distDir}/${appNameWithoutSpaces}-${resourcesDirName}.deb"
-debPkgDir="/tmp/pano-scrobbler-deb"
+debPkgDir="/tmp/ortix-scrobbler-deb"
 
 rm -rf "$debPkgDir"
 
@@ -127,7 +127,7 @@ Installed-Size: ${installedSize}
 Depends: dbus, libwebkitgtk-6.0-4
 Section: sound
 Priority: optional
-Homepage: https://github.com/kawaiiDango/pano-scrobbler
+Homepage: https://github.com/alanbimbati/ortix-scrobbler
 Description: Feature packed cross-platform music tracker
 EOF
 

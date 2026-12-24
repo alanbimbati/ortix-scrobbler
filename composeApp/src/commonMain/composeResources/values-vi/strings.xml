@@ -72,7 +72,7 @@
     <string name="unavailable_offline">Không khả dụng khi offline</string>
     <string name="tv_url_notice">Mở đường dẫn này trong trình duyệt ở một thiết bị khác</string>
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Các dịch vụ</string>
-    <string name="share_sig">(bởi Pano Scrobbler)</string>
+    <string name="share_sig">(bởi Ortix Scrobbler)</string>
     <string name="share">Chia sẻ</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Chú thích</string>
     <string name="grid" comment="Grid view">Lưới</string>
@@ -220,12 +220,12 @@
     <string name="downloading">Đang tải xuống</string>
     <string name="download" comment="Its a verb">Tải về</string>
     <string name="changelog">Nhật kí thay đổi</string>
-    <string name="import_hey_wtf">Đó có lẽ không phải là 1 file export từ Pano Scrobbler</string>
+    <string name="import_hey_wtf">Đó có lẽ không phải là 1 file export từ Ortix Scrobbler</string>
     <string name="imported">Đã nhập</string>
     <string name="import_options">Tùy chọn nhập</string>
     <string name="import_settings">Nhập thiết lập</string>
     <string name="copied">Đã sao chép!</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Kiểm tra %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Kiểm tra %1$s</string>
     <string name="no_browser">Không có trình duyệt trên thiết bị</string>
     <string name="kill_reason" comment="%1= reason for the app kill" formatted="true">Lý do: %1$s</string>
     <string name="login_submit" comment="Verifies the login details">Xác thực</string>
@@ -257,7 +257,7 @@
     <string name="medium" comment="As in high/medium/low">Vừa</string>
     <string name="low" comment="As in high/medium/low">Thấp</string>
     <string name="reload" comment="Reload or refresh">Tải lại</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Điều khiển Pano Scrobbler từ những ứng dụng tự động hoá</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Điều khiển Ortix Scrobbler từ những ứng dụng tự động hoá</string>
     <string name="login_in_browser">Hoàn thiện đăng nhập từ cửa sổ trình duyệt</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Sẽ không được lưu cho những lần scrobble tới</string>
     <string name="also_available_on" comment="%1$s is the platform name, like Android, PC" formatted="true">Tải ứng dụng này tại %1$s</string>
@@ -278,7 +278,7 @@
     <string name="proxy" comment="network proxy">Proxy</string>
     <string name="system" comment="system default settings">Hệ thống</string>
     <string name="port" comment="proxy port">Cổng</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Đang quét</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Đang quét</string>
     <string name="upto_n" comment="%1 is a number" formatted="true">Lên tới %1$d</string>
     <string name="cache" comment="as a noun">Bộ nhớ đệm</string>
     <string name="pause_for" comment="Pause scrobbling for a some time">Tạm dừng trong</string>

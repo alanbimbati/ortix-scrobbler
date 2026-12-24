@@ -44,7 +44,7 @@ class ExportVM : ViewModel() {
         buildKtorClient(ks)
     }
 
-    val idString = "pano-scrobbler-" + Random.nextBytes(2).toHexString(HexFormat.UpperCase)
+    val idString = "ortix-scrobbler-" + Random.nextBytes(2).toHexString(HexFormat.UpperCase)
 
     init {
         viewModelScope.launch {

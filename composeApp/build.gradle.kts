@@ -34,6 +34,7 @@ val isReleaseBuild = gradle.startParameter.taskNames.any {
 }
 
 val APP_ID = rootProject.extra["APP_ID"] as String
+val NAMESPACE = rootProject.extra["NAMESPACE"] as String
 val VER_CODE = rootProject.extra["VER_CODE"] as Int
 val VER_NAME = rootProject.extra["VER_NAME"] as String
 val APP_NAME = rootProject.extra["APP_NAME"] as String
@@ -57,7 +58,7 @@ kotlin {
                 minorApiLevel = libs.versions.sdkMinor.get().toInt()
             }
         }
-        namespace = APP_ID
+        namespace = NAMESPACE
         minSdk = libs.versions.minSdk.get().toInt()
 
         androidResources {
@@ -161,7 +162,6 @@ room3 {
 
 buildkonfig {
     fun xor(text: String, key: String): String {
-        require(text.isNotEmpty()) { "Key bytes must not be empty" }
         val data = text.toByteArray()
         val keyBytes = key.toByteArray()
         val out = ByteArray(data.size)
@@ -177,40 +177,39 @@ buildkonfig {
             .encode(out)
     }
 
-    packageName = APP_ID
+    packageName = NAMESPACE
 
     // default config is required
     defaultConfigs {
         buildConfigField(STRING, "APP_NAME", APP_NAME, const = true)
         buildConfigField(STRING, "APP_ID", APP_ID, const = true)
+        buildConfigField(STRING, "NAMESPACE", NAMESPACE, const = true)
         buildConfigField(INT, "VER_CODE", VER_CODE.toString(), const = true)
         buildConfigField(STRING, "VER_NAME", VER_NAME, const = true)
         buildConfigField(BOOLEAN, "DEBUG", (!isReleaseBuild).toString(), const = true)
 
-        val lastfmKey = localProperties.getProperty("lastfm.key")
-            ?: throw IllegalStateException("lastfm.key not found in local.properties")
-
-        val lastfmSecret = localProperties.getProperty("lastfm.secret")
-            ?: throw IllegalStateException("lastfm.secret not found in local.properties")
+        // facoltative: senza chiave Last.fm resta spento, l'utente può mettere la propria nell'app
+        val lastfmKey = localProperties.getProperty("lastfm.key").orEmpty()
+        val lastfmSecret = localProperties.getProperty("lastfm.secret").orEmpty()
 
         val spotifyRefreshToken = localProperties.getProperty("spotify.refreshToken")
 
         buildConfigField(
             STRING,
             "LASTFM_KEY",
-            xor(lastfmKey, APP_ID),
+            xor(lastfmKey, NAMESPACE),
             const = true
         )
         buildConfigField(
             STRING,
             "LASTFM_SECRET",
-            xor(lastfmSecret, APP_ID),
+            xor(lastfmSecret, NAMESPACE),
             const = true
         )
         buildConfigField(
             STRING,
             "SPOTIFY_REFRESH_TOKEN",
-            spotifyRefreshToken?.let { xor(it, APP_ID) } ?: "",
+            spotifyRefreshToken?.let { xor(it, NAMESPACE) } ?: "",
             const = true
         )
 
@@ -323,7 +322,7 @@ tasks.register("updateMaterialSymbols") {
 tasks.register("processMaterialSymbols") {
     val inputDir = layout.buildDirectory.dir("material-symbols").get().asFile
     val outputDir = file("src/commonMain/kotlin/com/arn/scrobble/icons")
-    val pkgName = "$APP_ID.icons"
+    val pkgName = "$NAMESPACE.icons"
 
     doLast {
         val inputFiles = inputDir.listFiles { file ->
@@ -700,7 +699,7 @@ tasks.register("copyStringsToAndroid") {
 }
 
 tasks.register<Copy>("copyMds") {
-    val files = arrayOf("faq.md", "changelog.md")
+    val files = arrayOf("faq.md", "changelog.md", "privacy-policy.md")
 
     from(project.layout.projectDirectory.dir("../"))
     into(project.layout.projectDirectory.dir("src/commonMain/composeResources/files"))

@@ -159,6 +159,7 @@ import pano_scrobbler.composeapp.generated.resources.listenbrainz
 import pano_scrobbler.composeapp.generated.resources.login_submit
 import pano_scrobbler.composeapp.generated.resources.missing_local_network_permission
 import pano_scrobbler.composeapp.generated.resources.ok
+import pano_scrobbler.composeapp.generated.resources.ortix_history
 import pano_scrobbler.composeapp.generated.resources.pleroma
 import pano_scrobbler.composeapp.generated.resources.pref_import
 import pano_scrobbler.composeapp.generated.resources.pref_login
@@ -1192,6 +1193,7 @@ fun minGridSize(): Dp {
 
 fun accountTypeStringRes(accountType: AccountType): Pair<StringResource, StringResource?> {
     val strRes = when (accountType) {
+        AccountType.ORTIX -> Res.string.ortix_history
         AccountType.LASTFM -> Res.string.lastfm
         AccountType.LIBREFM -> Res.string.librefm
         AccountType.GNUFM -> Res.string.like_instance

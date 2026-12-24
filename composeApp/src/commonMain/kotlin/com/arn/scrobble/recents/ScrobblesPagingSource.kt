@@ -12,6 +12,7 @@ import com.arn.scrobble.api.lastfm.Track
 import com.arn.scrobble.api.listenbrainz.ListenBrainz
 import com.arn.scrobble.db.PanoDb
 import com.arn.scrobble.db.ScrobbleSource
+import com.arn.scrobble.ortix.OrtixScrobblable
 import com.arn.scrobble.utils.Stuff
 import java.util.TreeMap
 import kotlin.math.abs
@@ -43,8 +44,11 @@ class ScrobblesPagingSource(
 
         val result = when {
             track != null -> {
-                (currentScrobblable as? LastFm)
-                    ?.userGetTrackScrobbles(track, page, username, limit)
+                if (currentScrobblable is OrtixScrobblable)
+                    currentScrobblable.getTrackHistory(track, page, limit)
+                else
+                    (currentScrobblable as? LastFm)
+                        ?.userGetTrackScrobbles(track, page, username, limit)
             }
 
             loadLovedTracks -> {
@@ -91,12 +95,12 @@ class ScrobblesPagingSource(
             if (page == 1)
                 onClearOverrides()
 
-            if (currentScrobblable?.userAccount?.type == AccountType.LASTFM)
+            if (currentScrobblable?.userAccount?.type in arrayOf(AccountType.LASTFM, AccountType.ORTIX))
                 onSetTotal(total)
             else
                 onSetTotal(null)
 
-            if (scrobbleSources && currentScrobblable !is FileScrobblable) {
+            if (scrobbleSources && currentScrobblable !is FileScrobblable && currentScrobblable !is OrtixScrobblable) {
                 val earliest = entries.lastOrNull()?.date
                 val latest = entries.find { it.date != null }?.date
                 if (earliest != null && latest != null) {
@@ -153,7 +157,11 @@ class ScrobblesPagingSource(
         pr: PageResult<Track>,
         total: Int,
     ): Long? {
-        return if (total > pr.entries.size)
+        val current = Scrobblables.current
+        return if (total > pr.entries.size && current is OrtixScrobblable)
+            current.getTrackHistory(track, page = total, limit = 1)
+                .getOrNull()?.entries?.firstOrNull()?.date
+        else if (total > pr.entries.size)
             (Scrobblables.current as? LastFm)
                 ?.userGetTrackScrobbles(
                     track = track,

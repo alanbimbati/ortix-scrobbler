@@ -50,7 +50,6 @@ fun HelpScreen(
     scrobblerStateFlow: StateFlow<ScrobblerState>,
     viewModel: MdViewerVM = viewModel {
         MdViewerVM(
-            "https://kawaiidango.github.io/pano-scrobbler/faq.md",
             "files/faq.md"
         )
     }
@@ -94,7 +93,7 @@ fun HelpScreen(
                     ButtonWithIcon(
                         text = stringResource(Res.string.bug_report),
                         onClick = {
-                            BugReportUtils.mail(scrobblerStateFlow.value)
+                            BugReportUtils.openIssues(scrobblerStateFlow.value)
                         },
                         icon = Icons.BugReport,
                     )
@@ -105,7 +104,7 @@ fun HelpScreen(
 
     FilePicker(
         show = filePickerShown,
-        mode = FilePickerMode.Save("pano_scrobbler_logs_" + Stuff.getFileNameDateSuffix()),
+        mode = FilePickerMode.Save("ortix_scrobbler_logs_" + Stuff.getFileNameDateSuffix()),
         type = FileType.LOG,
         onDismiss = { filePickerShown = false },
     ) { file ->

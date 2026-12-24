@@ -70,7 +70,7 @@ fun SearchScreen(
         it.currentAccount
     }
     val useLastfm by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue {
-        it.lastfmApiAlways || it.currentAccountType == AccountType.LASTFM
+        it.lastfmApiAlways && it.lastfmApiAllowed || it.currentAccountType == AccountType.LASTFM
     }
 
     fun onItemClick(item: MusicEntry) {

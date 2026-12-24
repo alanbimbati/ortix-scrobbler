@@ -1,37 +1,9 @@
-A listening history and stats app for Android, Windows & Linux. Supports Last.fm, ListenBrainz, Libre.fm, Teal.fm, Pleroma & Discord Rich Presence.
+Records the music you play on your own device, with no account and no network, and merges the history of all your devices through a folder synced by Syncthing.
 
+- Local history, charts, graphs, loved tracks, edits and deletions
+- Each device writes only its own text files: no Syncthing conflicts, open and documented format
+- No Google services, no ads, no tracking, no crash reporting
+- Network off until you connect a service (ListenBrainz, Libre.fm, Last.fm with your own key...) or turn on online lookups
+- Regex edits, block lists, home-screen widget, weekly and monthly digests
 
-#### For all platforms:
-
-- No ads ever
-- Scrobbles to Lastfm, Libre.fm, ListenBrainz, Teal.fm, Pleroma and other compatible services
-- View song, album, artist, album artist, and tag details
-- View scrobbles from a specific time, such as last year or last month
-- Extract or fix metadata such as "Remastered" with regex pattern edits
-- Extract the first artist from a string of all performers before scrobbling
-- Block artists, songs, etc., and automatically skip or mute when they play
-- Check what your followed users are listening to and view their stats
-- Import and export settings, edits, and blocklists
-- View charts with change indicators for specific time periods
-- View scrobble count graphs and tag clouds
-- Get a random song, album, or artist from your listening history
-- Search Lastfm for songs, artists, or albums
-- Themes
-- Remember and see apps you scrobbled from and play directly in them
-- Supports network proxies
-
-#### For platforms other than Android TV:
-
-- Customizable Discord Rich Presence
-- Scrobble to a CSV or JSONL file locally
-- Interactive notification - view song info, edit, love, cancel, or block songs directly from the notification
-- Collage generator
-- Add or remove personal tags from the info screen
-- Edit or delete existing scrobbles. Remembers edits
-- Control Pano Scrobbler from automation apps on Android
-
-#### Phones and tablets only:
-
-- Scrobble from apps that identify music playing around you: Pixel Now Playing, Shazam, Ambient Music Mod and Audile.
-- Charts as a customizable home-screen widget
-- Get your top scrobbles digests as a notification at the end of every week, month and year
+A modified fork of Pano Scrobbler by kawaiiDango, GPL-3.0-or-later.

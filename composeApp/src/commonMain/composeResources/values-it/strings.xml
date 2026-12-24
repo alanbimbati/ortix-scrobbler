@@ -90,7 +90,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Servizi</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Stavo ascoltando\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s stava ascoltando\n%1$s %2$s</string>
-    <string name="share_sig">(tramite Pano Scrobbler)</string>
+    <string name="share_sig">(tramite Ortix Scrobbler)</string>
     <string name="share">Condividi</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Legenda</string>
     <string name="grid" comment="Grid view">Griglia</string>
@@ -305,7 +305,7 @@
     <string name="downloading">Scaricamento</string>
     <string name="download" comment="Its a verb">Scarica</string>
     <string name="changelog">Registro modifiche</string>
-    <string name="import_hey_wtf">Probabilmente quello non è un file esportato da Pano Scrobbler</string>
+    <string name="import_hey_wtf">Probabilmente quello non è un file esportato da Ortix Scrobbler</string>
     <string name="imported">Importato</string>
     <string name="import_options">Opzioni d’importazione</string>
     <string name="import_lists_nope">Non importare modifiche e lista bloccati</string>
@@ -317,7 +317,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Devi accedere di nuovo per modificare o eliminare gli scrobbling</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">Istanza simile a %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Codificazione dell'URL fallita</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Seleziona %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Seleziona %1$s</string>
     <string name="no_browser">Nessun browser installato</string>
     <string name="no_player">Nessun lettore musicale installato</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Il tuo Sistema ha ucciso lo scrobbler</string>
@@ -359,7 +359,7 @@
     <string name="reload" comment="Reload or refresh">Ricarica</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Tema barra icone</string>
     <string name="min_track_duration">Effettua scrobble di tracce più lunghe di</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Controlla Pano Scrobbler dalle app di automazione</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Controlla Ortix Scrobbler dalle app di automazione</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Paese per i metadata di %1$s</string>
     <string name="login_in_browser">Completa il login nella finestra del browser</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Questo non sarà salvato per gli scrobble futuri</string>
@@ -377,7 +377,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">Quando non si utilizza %1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">Come testo</string>
     <string name="automation_cli">Argomenti della riga di comando</string>
-    <string name="automation_cli_info">Eseguire l'eseguibile di pano-scrobbler con uno di questi argomenti della riga di comando, mentre un'altra istanza è già in esecuzione.</string>
+    <string name="automation_cli_info">Eseguire l'eseguibile di ortix-scrobbler con uno di questi argomenti della riga di comando, mentre un'altra istanza è già in esecuzione.</string>
     <string name="album_art_now_playing_desc">Richiede il login a last.fm</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">URL Traccia</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">es. Per estrarre i metadati dal campo traccia, se la traccia contiene "Artista-Traccia", impostare il regex traccia su %1$s</string>
@@ -393,7 +393,7 @@
     <string name="system" comment="system default settings">Sistema</string>
     <string name="host" comment="proxy host">Host</string>
     <string name="port" comment="proxy port">Porta di rete</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Scansione</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Scansione</string>
     <string name="missing_local_network_permission">Questa funzione richiede la connessione alla rete locale</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">Eccezione Divisione Artista</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">Aggiungi un'eccezione</string>
@@ -440,4 +440,35 @@ I tuoi acquisti sono gestiti da Google Play. Sono collegati all’account Google
     <string name="billing_scrobble_source">Ricorda e vedi le app da cui hai effettuato lo scrobble, e cerca direttamente in queste</string>
     <string name="billing_regex_extract">Scrivi regole di estrazione dei metadati personalizzate usando regex</string>
     <string name="billing_max_devices_reached" formatted="true">Questo codice è già stato usato sul numero massimo (%1$d) di dispositivi.</string>
+
+    <string name="ortix_history">Registro locale</string>
+    <string name="ortix_folder">Cartella condivisa</string>
+    <string name="ortix_folder_desc">Gli ascolti si salvano su questo dispositivo, senza account e senza rete. Per vedere insieme gli ascolti di tutti i tuoi dispositivi, scegli su ognuno la stessa cartella di Syncthing.</string>
+    <string name="ortix_choose_folder">Scegli cartella</string>
+    <string name="ortix_change_folder">Cambia cartella</string>
+    <string name="ortix_no_folder">Nessuna: gli ascolti restano solo su questo dispositivo</string>
+    <string name="ortix_folder_problem">La cartella condivisa non è raggiungibile</string>
+    <string name="ortix_folder_problem_desc">I nuovi ascolti sono al sicuro su questo dispositivo e saranno scritti quando torna. Se il permesso è stato revocato, scegli di nuovo la cartella.</string>
+    <string name="ortix_no_folder_picker">Questo dispositivo non ha un selettore di cartelle</string>
+    <string name="ortix_not_a_folder">Non è una cartella scrivibile</string>
+    <string name="ortix_folder_path">Percorso della cartella</string>
+    <string name="ortix_last_sync" formatted="true">Ultima lettura: %1$s</string>
+    <string name="ortix_pending" formatted="true">Eventi ancora da scrivere: %1$s</string>
+    <string name="ortix_bad_lines" formatted="true">Righe illeggibili saltate: %1$s</string>
+    <string name="ortix_sync_now">Sincronizza ora</string>
+    <string name="ortix_rebuild">Ricostruisci dai file</string>
+    <string name="ortix_stop_folder">Non usare più questa cartella</string>
+    <string name="ortix_devices">Dispositivi</string>
+    <string name="ortix_this_device">questo</string>
+    <string name="ortix_last_listen" formatted="true">ultimo %1$s</string>
+    <string name="ortix_device_name">Nome di questo dispositivo</string>
+    <string name="ortix_save_name">Salva nome</string>
+    <string name="ortix_save">Salva</string>
+    <string name="ortix_lastfm_key">La tua chiave API di Last.fm</string>
+    <string name="ortix_lastfm_key_desc">Last.fm chiede a ogni app una chiave propria, e quelle dell'app originale non si possono riusare. Per usare Last.fm crea una chiave gratuita sul suo sito e incollala qui. Lascia vuoti i due campi per farne a meno.</string>
+    <string name="ortix_get_key">Crea una chiave</string>
+    <string name="ortix_online_lookups">Cerca informazioni in rete</string>
+    <string name="ortix_online_lookups_desc">Copertine e informazioni sugli artisti da servizi online. Spento e senza account online, l'app non usa mai la rete.</string>
+    <string name="ortix_original_app">Basata su Pano Scrobbler</string>
+    <string name="ortix_original_app_desc">Fork modificato, GPL-3.0. App originale di kawaiiDango</string>
 </resources>

@@ -42,7 +42,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Servicii</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Ascultam la \n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s ascultă la \n%1$s %2$s</string>
-    <string name="share_sig">(prin Pano Scrobbler)</string>
+    <string name="share_sig">(prin Ortix Scrobbler)</string>
     <string name="share">Distribuie</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Legendă</string>
     <string name="grid" comment="Grid view">Grilă</string>

@@ -5,7 +5,7 @@ import kotlin.random.Random
 
 
 expect class Mdns(
-    namePrefix: String = "pano-scrobbler-",
+    namePrefix: String = "ortix-scrobbler-",
 ) {
     val status: StateFlow<MdnsStatus>
     fun register(

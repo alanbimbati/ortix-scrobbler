@@ -38,6 +38,8 @@ import com.arn.scrobble.onboarding.OobLastfmLibrefmLoginScreen
 import com.arn.scrobble.onboarding.OobPleromaLoginScreen
 import com.arn.scrobble.onboarding.PleromaLoginScreen
 import com.arn.scrobble.onboarding.WebViewScreen
+import com.arn.scrobble.ortix.LastfmApiKeyScreen
+import com.arn.scrobble.ortix.OrtixFolderScreen
 import com.arn.scrobble.pref.AppListSaveType
 import com.arn.scrobble.pref.AppListScreen
 import com.arn.scrobble.pref.AutomationInfoScreen
@@ -79,6 +81,8 @@ import pano_scrobbler.composeapp.generated.resources.help
 import pano_scrobbler.composeapp.generated.resources.lastfm
 import pano_scrobbler.composeapp.generated.resources.listenbrainz
 import pano_scrobbler.composeapp.generated.resources.login_in_browser
+import pano_scrobbler.composeapp.generated.resources.ortix_history
+import pano_scrobbler.composeapp.generated.resources.ortix_lastfm_key
 import pano_scrobbler.composeapp.generated.resources.pleroma
 import pano_scrobbler.composeapp.generated.resources.pref_blocked_metadata
 import pano_scrobbler.composeapp.generated.resources.pref_export
@@ -395,6 +399,19 @@ object PanoNavGraph {
         entry<PanoRoute.Export> { route ->
             onSetTitleRes(route, Res.string.pref_export)
             ExportScreen(
+                onBack = goBack,
+                modifier = Modifier.navScrollableColumn()
+            )
+        }
+
+        entry<PanoRoute.OrtixFolder> { route ->
+            onSetTitleRes(route, Res.string.ortix_history)
+            OrtixFolderScreen(modifier = Modifier.navScrollableColumn())
+        }
+
+        entry<PanoRoute.LastfmApiKey> { route ->
+            onSetTitleRes(route, Res.string.ortix_lastfm_key)
+            LastfmApiKeyScreen(
                 onBack = goBack,
                 modifier = Modifier.navScrollableColumn()
             )

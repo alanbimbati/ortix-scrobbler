@@ -1,6 +1,4 @@
 import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
-import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
-import com.google.gms.googleservices.GoogleServicesPlugin
 import com.mikepenz.aboutlibraries.plugin.DuplicateMode
 import com.mikepenz.aboutlibraries.plugin.StrictMode
 
@@ -8,11 +6,10 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.aboutlibraries)
     alias(libs.plugins.baselineprofile)
-    alias(libs.plugins.google.services)
-    alias(libs.plugins.crashlytics)
 }
 
 val APP_ID = rootProject.extra["APP_ID"] as String
+val NAMESPACE = rootProject.extra["NAMESPACE"] as String
 val VER_CODE = rootProject.extra["VER_CODE"] as Int
 val VER_NAME = rootProject.extra["VER_NAME"] as String
 val APP_NAME = rootProject.extra["APP_NAME"] as String
@@ -33,7 +30,7 @@ android {
 
     defaultConfig {
         applicationId = APP_ID
-        namespace = APP_ID + ".androidApp"
+        namespace = "$NAMESPACE.androidApp"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = VER_CODE
@@ -48,12 +45,6 @@ android {
     }
 
     buildTypes {
-        all {
-            configure<CrashlyticsExtension> {
-                mappingFileUploadEnabled = (name == "release")
-            }
-        }
-
         getByName("release") {
             isShrinkResources = true
             isMinifyEnabled = true
@@ -69,7 +60,6 @@ android {
 
         create("releaseGithub") {
             initWith(getByName("release"))
-            versionNameSuffix = " GH"
         }
     }
 
@@ -178,11 +168,6 @@ dependencies {
 
 baselineProfile {
     dexLayoutOptimization = true
-}
-
-googleServices {
-    // 'releaseGithub' variant does not need a google-services.json
-    missingGoogleServicesStrategy = GoogleServicesPlugin.MissingGoogleServicesStrategy.WARN
 }
 
 aboutLibraries {

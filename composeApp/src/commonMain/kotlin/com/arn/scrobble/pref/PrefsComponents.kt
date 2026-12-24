@@ -58,6 +58,7 @@ import pano_scrobbler.composeapp.generated.resources.move_left
 import pano_scrobbler.composeapp.generated.resources.move_right
 import pano_scrobbler.composeapp.generated.resources.no_apps_enabled
 import pano_scrobbler.composeapp.generated.resources.nothing
+import pano_scrobbler.composeapp.generated.resources.ortix_folder
 import pano_scrobbler.composeapp.generated.resources.pref_logout
 import pano_scrobbler.composeapp.generated.resources.reset
 import pano_scrobbler.composeapp.generated.resources.scrobbler_off
@@ -494,7 +495,7 @@ fun AccountPref(
     ListItem(
         modifier = modifier.alpha(if (userAccount?.canScrobble == false) 0.5f else 1f),
         onClick = {
-            if (userAccount == null) {
+            if (userAccount == null || type == AccountType.ORTIX) {
                 onNavigate(LoginDestinations.route(type))
             } else {
                 dropdownShown = !dropdownShown
@@ -502,7 +503,9 @@ fun AccountPref(
         },
         colors = ListItemDefaults.myCheckableItemColors(),
         verticalAlignment = Alignment.CenterVertically,
-        supportingContent = if (userAccount != null) {
+        supportingContent = if (type == AccountType.ORTIX) {
+            { Text(stringResource(Res.string.ortix_folder)) }
+        } else if (userAccount != null) {
             {
                 var text =
                     stringResource(Res.string.pref_logout) + " [" + userAccount.user.name + "]"
@@ -521,7 +524,7 @@ fun AccountPref(
         ) {
             Text(title)
 
-            if (userAccount != null) {
+            if (userAccount != null && type != AccountType.ORTIX) {
                 Icon(
                     imageVector = Icons.ArrowDropDown,
                     contentDescription = null,

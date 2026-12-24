@@ -145,7 +145,7 @@ fun MusicEntryInfoDialog(
         it.currentAccountType
     }
     val useLastfm by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue {
-        it.lastfmApiAlways || it.currentAccountType == AccountType.LASTFM
+        it.lastfmApiAlways && it.lastfmApiAllowed || it.currentAccountType == AccountType.LASTFM
     }
     val entries = remember(infoMap) {
         allTypes.mapNotNull { type ->
@@ -324,10 +324,10 @@ fun MusicEntryInfoDialog(
                 }
             }
 
-            if (entry.playcount != null || entry.listeners != null || !infoLoaded) {
+            if (entry.userplaycount != null || entry.playcount != null || entry.listeners != null || !infoLoaded) {
                 InfoCountsForMusicEntry(
                     entry = entry,
-                    user = user.takeIf { accountType == AccountType.LASTFM },
+                    user = user.takeIf { accountType == AccountType.LASTFM || accountType == AccountType.ORTIX },
                     onNavigate = onNavigate,
                     modifier = Modifier.padding(horizontal = 24.dp)
                 )
@@ -400,8 +400,11 @@ private fun InfoCountsForMusicEntry(
             } else {
                 null
             },
-            stringResource(Res.string.listeners) to entry.listeners,
-            stringResource(Res.string.scrobbles) to entry.playcount,
+            // the local history knows nothing about the others
+            (stringResource(Res.string.listeners) to entry.listeners)
+                .takeIf { entry.listeners != null || entry.userplaycount == null },
+            (stringResource(Res.string.scrobbles) to entry.playcount)
+                .takeIf { entry.playcount != null || entry.userplaycount == null },
         ),
         avatarUrl = user?.largeImage.takeIf { it?.isNotEmpty() == true },
         avatarName = user?.name,
@@ -414,7 +417,7 @@ private fun InfoCountsForMusicEntry(
                     )
                 )
             }
-        } else if (user != null && (entry.userplaycount ?: 0) > 0 && !PlatformStuff.isTv) {
+        } else if (user != null && (entry.userplaycount ?: 0) > 0 && entry.url != null && !PlatformStuff.isTv) {
             {
                 entry.url
                     ?.replace("/music/", "/user/${user.name}/library/music/")

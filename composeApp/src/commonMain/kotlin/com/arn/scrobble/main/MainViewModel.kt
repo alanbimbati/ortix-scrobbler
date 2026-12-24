@@ -220,6 +220,11 @@ class MainViewModel(val isMainUi: Boolean) : ViewModel() {
                                     ) {
                                         val u = it.user.copy(largeImage = dd.profilePicUrl)
                                         it.copy(user = u)
+                                    } else if (it.type == p.currentAccountType &&
+                                        dd.registeredTime != null &&
+                                        dd.registeredTime != it.user.registeredTime
+                                    ) {
+                                        it.copy(user = it.user.copy(registeredTime = dd.registeredTime))
                                     } else {
                                         it
                                     }

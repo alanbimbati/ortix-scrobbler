@@ -29,7 +29,7 @@ class SpotifyRequester : MetadataLookupSource {
             install(Auth) {
                 val refreshToken = Stuff.xorWithKey(
                     BuildKonfig.SPOTIFY_REFRESH_TOKEN,
-                    BuildKonfig.APP_ID
+                    BuildKonfig.NAMESPACE
                 )
 
                 bearer {

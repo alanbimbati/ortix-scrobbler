@@ -35,6 +35,7 @@ import com.arn.scrobble.api.Requesters
 import com.arn.scrobble.billing.LocalLicenseValidState
 import com.arn.scrobble.crashreporter.CrashReporterConfig
 import com.arn.scrobble.db.PanoDb
+import com.arn.scrobble.discordrpc.DiscordRpc
 import com.arn.scrobble.icons.Api
 import com.arn.scrobble.icons.BugReport
 import com.arn.scrobble.icons.Dns
@@ -111,6 +112,11 @@ import pano_scrobbler.composeapp.generated.resources.min_track_duration
 import pano_scrobbler.composeapp.generated.resources.nothing
 import pano_scrobbler.composeapp.generated.resources.notification_channel_blocked
 import pano_scrobbler.composeapp.generated.resources.num_hours
+import pano_scrobbler.composeapp.generated.resources.ortix_lastfm_key
+import pano_scrobbler.composeapp.generated.resources.ortix_online_lookups
+import pano_scrobbler.composeapp.generated.resources.ortix_online_lookups_desc
+import pano_scrobbler.composeapp.generated.resources.ortix_original_app
+import pano_scrobbler.composeapp.generated.resources.ortix_original_app_desc
 import pano_scrobbler.composeapp.generated.resources.pause_for
 import pano_scrobbler.composeapp.generated.resources.pref_about
 import pano_scrobbler.composeapp.generated.resources.pref_auto_detect
@@ -198,6 +204,7 @@ fun PrefsScreen(
     val linkRatingToLoved by mainPrefs.data.collectAsStateWithInitialValue { it.linkRatingToLoved }
     val firstDayOfWeek by mainPrefs.data.collectAsStateWithInitialValue { it.firstDayOfWeek }
     val locale by LocaleUtils.locale.collectAsStateWithLifecycle()
+    val onlineLookups by mainPrefs.data.collectAsStateWithInitialValue { it.onlineLookups }
     val lastfmApiAlways by mainPrefs.data.collectAsStateWithInitialValue { it.lastfmApiAlways }
     val fetchAlbum by mainPrefs.data.collectAsStateWithInitialValue { it.fetchAlbum }
     val spotifyArtistSearchApproximate by
@@ -642,7 +649,7 @@ fun PrefsScreen(
             )
         }
 
-        if (!PlatformStuff.isTv) {
+        if (!PlatformStuff.isTv && DiscordRpc.isAvailable) {
             filteredItem("discord_rich_presence", Res.string.discord_rich_presence, null) { title ->
                 TextPref(
                     text = title,
@@ -861,6 +868,22 @@ fun PrefsScreen(
 
         filteredHeader("additional_metatadata", Res.string.external_metadata, Icons.Api)
 
+        filteredItem("online_lookups", Res.string.ortix_online_lookups) { title ->
+            SwitchPref(
+                text = title,
+                summary = stringResource(Res.string.ortix_online_lookups_desc),
+                value = onlineLookups,
+                copyToSave = { copy(onlineLookups = it) }
+            )
+        }
+
+        filteredItem("lastfm_api_key", Res.string.ortix_lastfm_key) { title ->
+            TextPref(
+                text = title,
+                onClick = { onNavigate(PanoRoute.LastfmApiKey) }
+            )
+        }
+
         filteredItem("lastfm", Res.string.lastfm) { title ->
             SwitchPref(
                 text = title,
@@ -897,7 +920,13 @@ fun PrefsScreen(
                             stringResource(Res.string.album_art)
                 ),
                 selectedValue = altMetadataSource?.name ?: "none",
-                values = MetadataLookupEntity.Source.entries.map { it.name } + "none",
+                values = MetadataLookupEntity.Source.entries
+                    // needs a key
+                    .filter {
+                        it != MetadataLookupEntity.Source.spotify ||
+                                BuildKonfig.SPOTIFY_REFRESH_TOKEN.isNotEmpty()
+                    }
+                    .map { it.name } + "none",
                 toLabel = {
                     when (it) {
                         MetadataLookupEntity.Source.spotify.name -> stringResource(Res.string.spotify)
@@ -1150,16 +1179,19 @@ fun PrefsScreen(
             )
         }
 
-        filteredItem(
-            key = "about_version",
-            Res.string.also_available_on,
-            if (PlatformStuff.isDesktop)
-                Res.string.android
-            else
-                Res.string.desktop
-        ) { title ->
+        filteredItem(key = "original_app", Res.string.ortix_original_app) { title ->
             TextPref(
                 text = title,
+                summary = stringResource(Res.string.ortix_original_app_desc),
+                onClick = {
+                    onNavigate(PanoRoute.Modal.ShowLink(Stuff.UPSTREAM_URL))
+                }
+            )
+        }
+
+        filteredItem(key = "about_version", Res.string.pref_about) { _ ->
+            TextPref(
+                text = BuildKonfig.APP_NAME,
                 summary = Stuff.HOMEPAGE_URL + "\n" +
                         ("v" + BuildKonfig.VER_NAME + if (BuildKonfig.DEBUG) " (Debug)" else ""),
                 onClick = {

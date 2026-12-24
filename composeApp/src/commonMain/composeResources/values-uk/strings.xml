@@ -108,7 +108,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Сервіси</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Я слухав \n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s слухав \n%1$s %2$s</string>
-    <string name="share_sig">(через Pano Scrobbler)</string>
+    <string name="share_sig">(через Ortix Scrobbler)</string>
     <string name="share">Поширити</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Умовні позначення</string>
     <string name="grid" comment="Grid view">Сітка</string>
@@ -317,7 +317,7 @@
     <string name="downloading">Завантаження</string>
     <string name="download" comment="Its a verb">Завантажити</string>
     <string name="changelog">Журнал змін</string>
-    <string name="import_hey_wtf">Напевно, це не експорт файлу Pano Scrobbler</string>
+    <string name="import_hey_wtf">Напевно, це не експорт файлу Ortix Scrobbler</string>
     <string name="imported">Імпортовано</string>
     <string name="import_options">Налаштування імпорту</string>
     <string name="import_lists_nope">Не імпортувати зміни і блокуючий список</string>
@@ -329,7 +329,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Вам потрібно перезапустити автентифікацію для редагування або видалення скробблів</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">%1$s-подібний сервіс</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Не вдалося застосувати URL</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Перевірити %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Перевірити %1$s</string>
     <string name="no_browser">Браузер не встановлено</string>
     <string name="no_player">Не встановлено жодного музичного плеєра</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Скроблер був вбитий вашою системою</string>
@@ -369,7 +369,7 @@
     <string name="low" comment="As in high/medium/low">Низький</string>
     <string name="needs_plugin" comment="Used for some desktop media players">Деякі застосунки потребують плагінів</string>
     <string name="reload" comment="Reload or refresh">Оновити</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Управління Pano Scrobbler через застосунки для автоматизації</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Управління Ortix Scrobbler через застосунки для автоматизації</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Країна для метаданих %1$s</string>
     <string name="login_in_browser">Завершіть вхід у вікні браузера</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Це не буде збережено для майбутніх скроблів</string>
@@ -386,7 +386,7 @@
     <string name="system" comment="system default settings">Система</string>
     <string name="host" comment="proxy host">Хост</string>
     <string name="port" comment="proxy port">Порт</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">Сканування</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">Сканування</string>
     <string name="missing_local_network_permission">Ця функція потребує дозволу на приєднання до локальної мережі</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">Додати виняток</string>
     <string name="upto_n" comment="%1 is a number" formatted="true">До %1$d</string>

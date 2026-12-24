@@ -1,15 +1,11 @@
 package com.arn.scrobble.utils
 
 import android.app.ActivityManager
-import android.content.Intent
 import android.os.Build
-import androidx.core.net.toUri
 import co.touchlab.kermit.Logger
 import com.arn.scrobble.BuildKonfig
-import com.arn.scrobble.billing.LicenseState
 import com.arn.scrobble.logger.JavaUtilFileLogger
 import com.arn.scrobble.main.ScrobblerState
-import com.arn.scrobble.ui.PanoSnackbarVisuals
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -18,7 +14,7 @@ import java.io.IOException
 
 actual object BugReportUtils {
 
-    actual fun mail(scrobblerState: ScrobblerState) {
+    actual fun openIssues(scrobblerState: ScrobblerState) {
         var bgRam = -1
         val manager =
             AndroidStuff.applicationContext.getSystemService(ActivityManager::class.java)!!
@@ -37,8 +33,7 @@ actual object BugReportUtils {
         }
 
         var text = ""
-        text += BuildKonfig.APP_NAME + " v" + BuildKonfig.VER_NAME +
-                (if (VariantStuff.isNonPlay) " GH" else "") + "\n"
+        text += BuildKonfig.APP_NAME + " v" + BuildKonfig.VER_NAME + "\n"
         text += "Android " + Build.VERSION.RELEASE + "\n"
         text += "Device: " + Build.BRAND + " " + Build.MODEL + " / " + Build.DEVICE + "\n" //Build.PRODUCT is obsolete
 
@@ -56,38 +51,10 @@ actual object BugReportUtils {
         if (lastExitInfo != null)
             text += "Last exit reason: $lastExitInfo\n"
 
-        text += if (VariantStuff.billingRepository.licenseState.value == LicenseState.VALID)
-            "~~~~~~~~~~~~~~~~~~~~~~~~"
-        else
-            "------------------------"
         text += "\n\n[Describe the issue]\n[If it is related to scrobbling, mention the media player name]\n"
-        //keep the email in english
 
-        val reportTo = Stuff.xorWithKey(
-            Stuff.BUG_REPORT_TO,
-            BuildKonfig.APP_ID
-        )
-        val subject = BuildKonfig.APP_NAME + " - Bug report"
-        val uri = "mailto:".toUri() // this filters email-only apps
-        val sendToIntent = Intent(Intent.ACTION_SENDTO).apply {
-            data = uri
-            putExtra(Intent.EXTRA_EMAIL, arrayOf(reportTo))
-            putExtra(Intent.EXTRA_SUBJECT, subject)
-            putExtra(Intent.EXTRA_TEXT, text)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-
-        try {
-            AndroidStuff.applicationContext.startActivity(sendToIntent)
-        } catch (e: Exception) {
-            e.printStackTrace()
-            Stuff.globalSnackbarFlow.tryEmit(
-                PanoSnackbarVisuals(
-                    e.redactedMessage,
-                    isError = true
-                )
-            )
-        }
+        PlatformStuff.copyToClipboard(text)
+        PlatformStuff.openInBrowser(Stuff.BUG_REPORT_URL)
     }
 
     actual suspend fun saveLogsToFile(logFile: PlatformFile) {

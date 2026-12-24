@@ -56,6 +56,7 @@ import com.arn.scrobble.navigation.PanoRoute
 import com.arn.scrobble.navigation.PanoTab
 import com.arn.scrobble.navigation.PullToRefreshResult
 import com.arn.scrobble.navigation.SubTabClickedResult
+import com.arn.scrobble.ortix.Ortix
 import com.arn.scrobble.ui.AutoRefreshEffect
 import com.arn.scrobble.ui.DismissableNotice
 import com.arn.scrobble.ui.PanoDropdownMenu
@@ -83,6 +84,7 @@ import pano_scrobbler.composeapp.generated.resources.lastfm_autocorrect_notice
 import pano_scrobbler.composeapp.generated.resources.loved
 import pano_scrobbler.composeapp.generated.resources.no_scrobbles
 import pano_scrobbler.composeapp.generated.resources.not_running
+import pano_scrobbler.composeapp.generated.resources.ortix_folder_problem
 import pano_scrobbler.composeapp.generated.resources.pending_scrobbles
 import pano_scrobbler.composeapp.generated.resources.recents
 import pano_scrobbler.composeapp.generated.resources.scrobbler_off
@@ -133,7 +135,7 @@ fun ScrobblesScreen(
     }
     var drawerDataLoadPending by remember { mutableStateOf(false) }
     val accountType by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue { it.currentAccountType }
-    val otherPlatformsLearnt by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue { it.desktopAppLearnt }
+    val ortixFolderError by Ortix.store.folderError.collectAsStateWithLifecycle()
     var pendingScrobblesExpanded by rememberSaveable { mutableStateOf(false) }
     var scrollToTopOnLoad by rememberSaveable { mutableStateOf(true) }
     var expandedKey by rememberSaveable { mutableStateOf<String?>(null) }
@@ -430,24 +432,11 @@ fun ScrobblesScreen(
 
                         ScrobblerState.Unknown,
                         ScrobblerState.Running -> {
-                            // todo remove canEditOrDelete
-                            if (!otherPlatformsLearnt && canEditOrDelete && !PlatformStuff.isTv && !PlatformStuff.isDesktop) {
+                            if (ortixFolderError != null) {
                                 item("notice") {
                                     DismissableNotice(
-                                        title = stringResource(
-                                            Res.string.also_available_on,
-                                            stringResource(Res.string.desktop)
-                                        ),
-                                        onClick = {
-                                            onNavigate(PanoRoute.Modal.ShowLink(Stuff.HOMEPAGE_URL))
-                                        },
-                                        onDismiss = {
-                                            scope.launch {
-                                                PlatformStuff.mainPrefs.updateData {
-                                                    it.copy(desktopAppLearnt = true)
-                                                }
-                                            }
-                                        },
+                                        title = stringResource(Res.string.ortix_folder_problem),
+                                        onClick = { onNavigate(PanoRoute.OrtixFolder) },
                                         modifier = Modifier.animateItem()
                                     )
                                 }

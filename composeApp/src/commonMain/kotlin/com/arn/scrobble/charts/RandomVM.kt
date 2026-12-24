@@ -9,6 +9,7 @@ import com.arn.scrobble.api.lastfm.LastfmPeriod
 import com.arn.scrobble.api.lastfm.MusicEntry
 import com.arn.scrobble.api.lastfm.Track
 import com.arn.scrobble.charts.TimePeriodsGenerator.Companion.toTimePeriod
+import com.arn.scrobble.ortix.OrtixScrobblable
 import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.Stuff
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -110,7 +111,7 @@ class RandomVM(private val username: String) : ViewModel() {
             val _entry: MusicEntry?
             val _total: Int
             when (input.type) {
-                Stuff.TYPE_TRACKS if currentScrobblable.userAccount.type == AccountType.LASTFM -> {
+                Stuff.TYPE_TRACKS if currentScrobblable.userAccount.type in arrayOf(AccountType.LASTFM, AccountType.ORTIX) -> {
                     isCharts = false
                     var to = -1L
                     var from = -1L
@@ -215,6 +216,9 @@ class RandomVM(private val username: String) : ViewModel() {
 
                         result = t to result.second
                     }
+            }
+            (currentScrobblable as? OrtixScrobblable)?.let { local ->
+                result = result.first?.let { local.withCounts(it) } to result.second
             }
         } else {
             result = null to 0

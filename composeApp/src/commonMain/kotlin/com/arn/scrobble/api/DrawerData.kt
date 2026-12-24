@@ -11,4 +11,5 @@ data class DrawerData(
     val trackCount: Int = -1,
     val profilePicUrl: String? = null,
     val autoCorrectEnabled: Boolean = false,
+    val registeredTime: Long? = null, // of the first listen, local history only
 )

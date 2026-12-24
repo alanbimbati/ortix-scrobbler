@@ -10,7 +10,9 @@ import com.arn.scrobble.api.Scrobblables
 import com.arn.scrobble.api.lastfm.LastFm.Companion.toFormParametersWithSig
 import com.arn.scrobble.db.PanoDb
 import com.arn.scrobble.db.SeenTrackAlbumAssociation
+import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.Stuff
+import com.arn.scrobble.utils.Stuff.stateInWithCache
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.forms.FormDataContent
 import io.ktor.client.request.parameter
@@ -18,16 +20,25 @@ import io.ktor.client.request.setBody
 import io.ktor.client.request.url
 import kotlinx.coroutines.launch
 
+private const val PLACEHOLDER_KEY = "00000000000000000000000000000000"
+
 class LastFmUnauthedRequester {
 
-    val apiKey = Stuff.xorWithKey(
-        BuildKonfig.LASTFM_KEY,
-        BuildKonfig.APP_ID
-    )
-    val apiSecret = Stuff.xorWithKey(
-        BuildKonfig.LASTFM_SECRET,
-        BuildKonfig.APP_ID
-    )
+    // chiave messa dall'utente, oppure quella della build. Quelle dell'app originale non si riusano
+    private val userKeys = PlatformStuff.mainPrefs.data
+        .stateInWithCache(Stuff.appScope) { it.lastfmApiKey.trim() to it.lastfmApiSecret.trim() }
+
+    private val keys: Pair<String, String>
+        get() = userKeys.value.takeIf { it.first.isNotEmpty() && it.second.isNotEmpty() }
+            ?: (Stuff.xorWithKey(BuildKonfig.LASTFM_KEY, BuildKonfig.NAMESPACE) to
+                    Stuff.xorWithKey(BuildKonfig.LASTFM_SECRET, BuildKonfig.NAMESPACE))
+
+    val hasOwnKey get() = keys.first.isNotEmpty() && keys.second.isNotEmpty()
+
+    // Libre.fm e GNU FM vogliono 32 caratteri qualsiasi, non una chiave registrata
+    val apiKey get() = keys.first.ifEmpty { PLACEHOLDER_KEY }
+    val apiSecret get() = keys.second.ifEmpty { PLACEHOLDER_KEY }
+
     private val client get() = Requesters.genericKtorClient
 
     private val outerScope = Stuff.appScope

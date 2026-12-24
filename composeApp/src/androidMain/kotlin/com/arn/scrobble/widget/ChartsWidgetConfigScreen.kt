@@ -101,7 +101,7 @@ fun ChartsWidgetConfigScreen(
             if (prefs.accountType in accountTypesWithLabels)
                 prefs.accountType
             else
-                accountTypesWithLabels.keys.firstOrNull() ?: AccountType.LASTFM
+                accountTypesWithLabels.keys.firstOrNull() ?: AccountType.ORTIX
         )
     }
     val firstDayOfWeek by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue { it.firstDayOfWeek }

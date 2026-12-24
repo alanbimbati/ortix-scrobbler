@@ -117,7 +117,12 @@ object DiscordRpc {
     private val retryDelay = 10.seconds
     private val clearIdleTimeout = 5.minutes
 
+    /** false without a Discord application of our own */
+    val isAvailable = Stuff.DISCORD_CLIENT_ID.isNotEmpty()
+
     fun start() {
+        if (!isAvailable) return
+
         PanoNotifications.playingTrackStates
             .mapLatest {
                 delay(500.milliseconds) // debounce the source

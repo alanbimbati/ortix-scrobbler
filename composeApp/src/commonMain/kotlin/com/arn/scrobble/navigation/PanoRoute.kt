@@ -94,6 +94,12 @@ sealed interface PanoRoute : NavKey {
     data object LoginFile : PanoRoute
 
     @Serializable
+    data object OrtixFolder : PanoRoute, DeepLinkable
+
+    @Serializable
+    data object LastfmApiKey : PanoRoute
+
+    @Serializable
     data object LoginListenBrainz : PanoRoute
 
     @Serializable
@@ -397,6 +403,7 @@ sealed interface PanoRoute : NavKey {
                 PanoTab.Charts,
             )
 
+            AccountType.ORTIX,
             AccountType.LIBREFM,
             AccountType.GNUFM,
                 -> listOf(

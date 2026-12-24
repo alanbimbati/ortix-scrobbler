@@ -12,6 +12,7 @@ import com.arn.scrobble.api.lastfm.LastFm
 import com.arn.scrobble.api.lastfm.MusicEntry
 import com.arn.scrobble.api.lastfm.ScrobbleData
 import com.arn.scrobble.api.lastfm.Track
+import com.arn.scrobble.ortix.OrtixScrobblable
 import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.Stuff
 import kotlinx.coroutines.Dispatchers
@@ -56,13 +57,13 @@ class InfoVM(
                 else
                     null
 
-            val infos = createInitialData(initialEntry)
+            val infos = withLocalCounts(createInitialData(initialEntry))
 
             _userTags.emit(emptyMap())
             _infoMap.emit(infos)
 
             val useLastFm = PlatformStuff.mainPrefs.data
-                .map { it.lastfmApiAlways || it.currentAccountType == AccountType.LASTFM }
+                .map { it.lastfmApiAlways && it.lastfmApiAllowed || it.currentAccountType == AccountType.LASTFM }
                 .first()
 
             if (useLastFm) {
@@ -72,7 +73,7 @@ class InfoVM(
                 _lang.collectLatest { lang ->
                     _infoLoaded.emit(false)
                     _infoMap.value = withContext(Dispatchers.IO) {
-                        fetchInfos(infos, _username, lang.takeIf { it != "en" })
+                        withLocalCounts(fetchInfos(infos, _username, lang.takeIf { it != "en" }))
                     }
                     _infoLoaded.emit(true)
                 }
@@ -80,6 +81,11 @@ class InfoVM(
                 _infoLoaded.emit(true)
             }
         }
+    }
+
+    private suspend fun withLocalCounts(infos: Map<Int, MusicEntry>): Map<Int, MusicEntry> {
+        val local = Scrobblables.current as? OrtixScrobblable ?: return infos
+        return infos.mapValues { [_, entry] -> local.withCounts(entry) }
     }
 
     fun setLoved(track: Track, loved: Boolean) {

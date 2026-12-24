@@ -362,7 +362,7 @@
     <string name="downloading">جارٍ التنزيل</string>
     <string name="download" comment="Its a verb">تنزيل</string>
     <string name="changelog">سجل التغييرات</string>
-    <string name="import_hey_wtf">من المحتمل أن هذا ليس ملف تصدير Pano Scrobbler</string>
+    <string name="import_hey_wtf">من المحتمل أن هذا ليس ملف تصدير Ortix Scrobbler</string>
     <string name="imported">تم الاستيراد</string>
     <string name="import_options">خيارات الاستيراد</string>
     <string name="import_lists_nope">عدم استيراد التعديلات وقائمة الحظر</string>
@@ -374,7 +374,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">تحتاج إلى إعادة المصادقة لتعديل أو حذف سجلات الاستماع (scrobbles)</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">خادم شبيه بـ %1$s</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">فشل ترميز الرابط</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">تحقق من %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">تحقق من %1$s</string>
     <string name="no_browser">لا يوجد متصفح مثبّت</string>
     <string name="no_player">لا يوجد مشغل موسيقى مثبّت</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ تم إنهاء برنامج التتبع (Scrobbler) بواسطة نظامك.</string>
@@ -416,7 +416,7 @@
     <string name="reload" comment="Reload or refresh">إعادة التحميل</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">مظهر أيقونة شريط النظام</string>
     <string name="min_track_duration">تتتبع سكروبل لفترة أطول من</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">التحكم في Pano Scrobbler من تطبيقات الأتمتة</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">التحكم في Ortix Scrobbler من تطبيقات الأتمتة</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">البلد الخاص ببيانات %1$s الوصفية</string>
     <string name="login_in_browser">أكمل تسجيل الدخول في نافذة المتصفح</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">لن يتم حفظ هذا لعمليات التسجيل (scrobbles) المستقبلية.</string>
@@ -434,7 +434,7 @@
     <string name="when_not_using" comment="%1$s is the web service or media player name" formatted="true">عند عدم استخدام %1$s</string>
     <string name="as_text" comment="Like copy as text, but in short">كنص</string>
     <string name="automation_cli">وسيطات سطر الأوامر</string>
-    <string name="automation_cli_info">شغّل الملف التنفيذي pano-scrobbler بأحد وسيطات سطر الأوامر هذه، أثناء تشغيل نسخة بالفعل.</string>
+    <string name="automation_cli_info">شغّل الملف التنفيذي ortix-scrobbler بأحد وسيطات سطر الأوامر هذه، أثناء تشغيل نسخة بالفعل.</string>
     <string name="album_art_now_playing_desc">يتطلب تسجيل الدخول إلى last.fm</string>
     <string name="show_track_url" comment="Toggle to put the URL of the currently playing track, used for Discord Rich Presence">رابط المقطع</string>
     <string name="edit_extract_track_example" comment="%1$s is the regex pattern" formatted="true">مثال: لاستخراج البيانات الوصفية من حقل المقطع، إذا كان المقطع يحتوي على "الفنان - المقطع"، فاضبط نمط المقطع على %1$s</string>
@@ -450,7 +450,7 @@
     <string name="system" comment="system default settings">النظام</string>
     <string name="host" comment="proxy host">المضيف</string>
     <string name="port" comment="proxy port">المنفذ</string>
-    <string name="scanning" comment="finds other instances of Pano Scrobbler import server on the local network">جارٍ الفحص</string>
+    <string name="scanning" comment="finds other instances of Ortix Scrobbler import server on the local network">جارٍ الفحص</string>
     <string name="missing_local_network_permission">تحتاج هذه الميزة إلى إذن للاتصال بالشبكة المحلية</string>
     <string name="artist_splitting_exceptions" comment="exceptions for the use first artist feature">استثناءات تقسيم الفنانين</string>
     <string name="add_exception" comment="as in adding an exception to a rule or setting">إضافة استثناء</string>

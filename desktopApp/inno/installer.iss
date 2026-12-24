@@ -1,9 +1,9 @@
-#define APP_NAME "Pano Scrobbler"
-#define APP_NAME_WITHOUT_SPACES "pano-scrobbler"
-#define DEV_NAME "kawaiiDango"
-#define EXE_NAME "pano-scrobbler.exe"
-#define APP_GUID "85173f4e-ca52-4ec9-b77f-c2e0b1ff4209"
-#define APP_AUMID "com.arn.scrobble"
+#define APP_NAME "Ortix Scrobbler"
+#define APP_NAME_WITHOUT_SPACES "ortix-scrobbler"
+#define DEV_NAME "Ortix"
+#define EXE_NAME "ortix-scrobbler.exe"
+#define APP_GUID "5b0f7c1e-3f0a-4f0b-9a53-6f3c1f6f7a21"
+#define APP_AUMID "dev.ortix.scrobbler"
 #define NSIS_UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall"
 #define NSIS_APP_SOFTWARE_KEY "Software"
 #define NSIS_LOCALSERVER32_KEY "SOFTWARE\Classes\CLSID"
@@ -17,7 +17,7 @@
   #define APP_DIR "..\build\native\windows-x64"
 #endif
 #ifndef ICON_FILE
-  #define ICON_FILE "..\app-icons\windows\pano-scrobbler.ico"
+  #define ICON_FILE "..\app-icons\windows\ortix-scrobbler.ico"
 #endif
 
 [Setup]
@@ -31,7 +31,7 @@ UninstallDisplayIcon={app}\{#EXE_NAME}
 Compression=lzma2
 SolidCompression=yes
 OutputDir={#OUT_DIR}
-OutputBaseFilename=pano-scrobbler-windows-x64
+OutputBaseFilename=ortix-scrobbler-windows-x64
 ChangesAssociations=no
 UserInfoPage=no
 PrivilegesRequiredOverridesAllowed=dialog
@@ -47,7 +47,7 @@ CloseApplications=yes
 DisableProgramGroupPage=yes
 DisableFinishedPage=yes
 DisableReadyPage=yes
-; AppMutex=pano-scrobbler-mutex
+; AppMutex=ortix-scrobbler-mutex
 Uninstallable=not WizardIsTaskSelected('extractonly')
 
 [Files]

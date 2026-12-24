@@ -75,7 +75,7 @@
     <string name="scrobble_services" comment="Services like lastfm, librefm, listenbrainz etc">Servis</string>
     <string name="recents_share" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9)" formatted="true">Saya telah mendengar\n%1$s %2$s</string>
     <string name="recents_share_username" comment="%1= artist — track, %2= relative time (with preposition e.g. on Sep 9), %3= username" formatted="true">%3$s telah mendengar\n%1$s %2$s</string>
-    <string name="share_sig">(melalui Pano Scrobbler)</string>
+    <string name="share_sig">(melalui Ortix Scrobbler)</string>
     <string name="share">Kongsi</string>
     <string name="legend" comment="Chart legend - descriptions of the symbols used">Lejen</string>
     <string name="grid" comment="Grid view">Grid</string>
@@ -285,7 +285,7 @@
     <string name="downloading">Memuat turun</string>
     <string name="download" comment="Its a verb">Memuat turun</string>
     <string name="changelog">Tukar log</string>
-    <string name="import_hey_wtf">Itu bukan fail eksport Pano Scrobbler</string>
+    <string name="import_hey_wtf">Itu bukan fail eksport Ortix Scrobbler</string>
     <string name="imported">Import</string>
     <string name="import_options">Pilihan import</string>
     <string name="import_lists_nope">Jangan import edit dan senarai blok</string>
@@ -297,7 +297,7 @@
     <string name="lastfm_reauth" comment="The user needs to log out and log in again">Anda perlu disahkan untuk edit atau padam scrobble</string>
     <string name="like_instance" comment="%1= the scrobbling service name, such as last.fm, ListenBrainz">%1$s-seperti contoh</string>
     <string name="failed_encode_url" comment="used for validating url input, in some of the login screens">Gagal menyalin URL</string>
-    <string name="check_nls" comment="%1= the name Pano Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Periksa %1$s</string>
+    <string name="check_nls" comment="%1= the name Ortix Scrobbler. Asks the user to check the app in notification access settings" formatted="true">Periksa %1$s</string>
     <string name="no_browser">Tiada pelayar</string>
     <string name="no_player">Tiada pemain muzik</string>
     <string name="not_running" comment="When the app detects that the scrobbler was not running. Usually killed by OEM-specific battery savers.">⚠ Scrobble dimatikan oleh sistem</string>
@@ -339,7 +339,7 @@
     <string name="reload" comment="Reload or refresh">Memuat semula</string>
     <string name="pref_tray_icon_theme" comment="like dark/light/auto">Tema tray ikon</string>
     <string name="min_track_duration">Scrobble lagu untuk masa lebih dari</string>
-    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Kawal Pano Scrobbler dari aplikasi yang sesuai</string>
+    <string name="automation" comment="automation apps like Tasker on Android, or commandline on desktop">Kawal Ortix Scrobbler dari aplikasi yang sesuai</string>
     <string name="country_for_api" comment="%1$s is the name of the streaming service, like Spotify, Apple Music" formatted="true">Negara untuk metadata  %1$s</string>
     <string name="login_in_browser">Lengkapkan log masuk di tingkap pelayar</string>
     <string name="edit_no_save" comment="used in the edit dialog to not remember the edit">Ini tak akan disimpan untuk scrobble akan datang</string>

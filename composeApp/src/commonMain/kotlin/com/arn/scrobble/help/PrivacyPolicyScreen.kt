@@ -14,7 +14,7 @@ fun PrivacyPolicyScreen(
     modifier: Modifier = Modifier,
     viewModel: MdViewerVM = viewModel {
         MdViewerVM(
-            "https://kawaiidango.github.io/pano-scrobbler/privacy-policy.md",
+            "files/privacy-policy.md",
         )
     }
 ) {

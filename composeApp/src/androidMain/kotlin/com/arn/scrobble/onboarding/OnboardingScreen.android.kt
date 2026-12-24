@@ -37,6 +37,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
 import com.arn.scrobble.BuildKonfig
+import com.arn.scrobble.discordrpc.DiscordRpc
 import com.arn.scrobble.icons.Icons
 import com.arn.scrobble.icons.Warning
 import com.arn.scrobble.main.MainViewModel
@@ -69,9 +70,11 @@ import pano_scrobbler.composeapp.generated.resources.fix_it_startup_title
 import pano_scrobbler.composeapp.generated.resources.grant_notification_access
 import pano_scrobbler.composeapp.generated.resources.grant_notification_access_desc
 import pano_scrobbler.composeapp.generated.resources.notification_access_tv
+import pano_scrobbler.composeapp.generated.resources.ortix_choose_folder
+import pano_scrobbler.composeapp.generated.resources.ortix_folder
+import pano_scrobbler.composeapp.generated.resources.ortix_folder_desc
 import pano_scrobbler.composeapp.generated.resources.persistent_noti_fgs
 import pano_scrobbler.composeapp.generated.resources.persistent_noti_hide
-import pano_scrobbler.composeapp.generated.resources.pref_login
 import pano_scrobbler.composeapp.generated.resources.pref_scrobble_from
 import pano_scrobbler.composeapp.generated.resources.send_notifications
 import pano_scrobbler.composeapp.generated.resources.send_notifications_desc
@@ -260,7 +263,7 @@ actual fun OnboardingScreen(
                 OnboardingStepType.BATTERY_OPTIMIZATIONS_IGNORE
             else null,
             OnboardingStepType.CHOOSE_APPS,
-            if (!PlatformStuff.isTv && PlatformStuff.doesAppExist(Stuff.PACKAGE_DISCORD))
+            if (DiscordRpc.isAvailable && !PlatformStuff.isTv && PlatformStuff.doesAppExist(Stuff.PACKAGE_DISCORD))
                 OnboardingStepType.DISCORD_RICH_PRESENCE
             else null,
             if (!PlatformStuff.isTv && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
@@ -284,16 +287,9 @@ actual fun OnboardingScreen(
 
     var currentStep by rememberSaveable { mutableStateOf(steps.first()) }
 
-    val isLoggedIn by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue { it.scrobbleAccounts.isNotEmpty() }
     val appListWasRun by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue { it.appListWasRun }
     val showProxySettings = remember { WebViewProxyOverride.isWebViewProxyOverrideSupported() }
     val checkAppString = stringResource(Res.string.check_nls, BuildKonfig.APP_NAME)
-
-    LaunchedEffect(isLoggedIn) {
-        if (isLoggedIn) {
-            markAsDone(OnboardingStepType.LOGIN)
-        }
-    }
 
     LaunchedEffect(appListWasRun) {
         if (appListWasRun) {
@@ -357,14 +353,16 @@ actual fun OnboardingScreen(
             when (step) {
                 OnboardingStepType.LOGIN -> {
                     VerticalStepperItem(
-                        titleRes = Res.string.pref_login,
-                        description = null,
-                        openAction = {},
+                        titleRes = Res.string.ortix_folder,
+                        description = stringResource(Res.string.ortix_folder_desc),
+                        openAction = {
+                            markAsDone(OnboardingStepType.LOGIN)
+                            onNavigate(PanoRoute.OrtixFolder)
+                        },
+                        openButtonText = stringResource(Res.string.ortix_choose_folder),
+                        onSkip = { markAsDone(OnboardingStepType.LOGIN) },
                         isDone = isDone,
                         isExpanded = step == currentStep,
-                        buttonsContent = {
-                            ButtonStepperForLogin(navigate = onNavigate)
-                        }
                     )
                 }
 

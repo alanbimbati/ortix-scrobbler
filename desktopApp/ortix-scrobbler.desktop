@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ortix Scrobbler
+Comment=Feature packed music tracker
+StartupWMClass=ortix-scrobbler
+Exec=ortix-scrobbler %U
+Icon=ortix-scrobbler
+Categories=AudioVideo;Audio;
+Terminal=false
+StartupNotify=true
+NoDisplay=false

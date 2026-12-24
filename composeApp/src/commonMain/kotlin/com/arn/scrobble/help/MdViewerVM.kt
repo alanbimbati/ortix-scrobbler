@@ -2,9 +2,6 @@ package com.arn.scrobble.help
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.arn.scrobble.BuildKonfig
-import com.arn.scrobble.api.Requesters
-import com.arn.scrobble.api.Requesters.getResult
 import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.VariantStuff
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,13 +10,10 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
-import org.jetbrains.compose.resources.getString
 import pano_scrobbler.composeapp.generated.resources.Res
-import pano_scrobbler.composeapp.generated.resources.network_error
 
 class MdViewerVM(
-    upstreamUrl: String,
-    embeddedPath: String? = null
+    embeddedPath: String
 ) : ViewModel() {
     private val _searchTerm = MutableStateFlow("")
     private var inited = false
@@ -39,27 +33,8 @@ class MdViewerVM(
     else
         null
 
-    val mdBlocks = flow {
-        val embeddedVersion = embeddedPath
-            ?.let { Res.readBytes(embeddedPath).decodeToString() }
-            ?.also { emit(it) }
-
-        Requesters.genericKtorClient
-            .getResult<String>(upstreamUrl)
-            .onSuccess {
-                if (embeddedVersion != it && !BuildKonfig.DEBUG || embeddedVersion == null)
-                    emit(it)
-            }.onFailure {
-                // if we have an embedded version, we can ignore the error
-                if (embeddedVersion == null) {
-                    val directUrl = upstreamUrl.removeSuffix(".md")
-                    emit(
-                        "### " + getString(Res.string.network_error) + "\n\n" +
-                                "View directly at: [$directUrl]($directUrl)\n\n"
-                    )
-                }
-            }
-    }
+    // solo testi inclusi nell'app: nessuna richiesta in rete
+    val mdBlocks = flow { emit(Res.readBytes(embeddedPath).decodeToString()) }
         .mapLatest {
             MdParser.parseMarkdown(it)
         }
