@@ -140,6 +140,9 @@ interface OrtixDao {
     @Query("UPDATE events SET exported = :exported WHERE own = 1 AND id IN (:ids)")
     suspend fun setExported(ids: List<String>, exported: Boolean)
 
+    @Query("UPDATE events SET exported = 1 WHERE own = 1 AND file = :file AND id IN (:ids)")
+    suspend fun setFoundIn(file: String, ids: List<String>)
+
     @Query("UPDATE events SET exported = 0 WHERE own = 1")
     suspend fun exportAllAgain()
 

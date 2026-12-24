@@ -150,6 +150,20 @@ class OrtixStoreTest {
     }
 
     @Test
+    fun choosingTheSameFolderAgainWritesNothingTwice() = test {
+        val a = Device("a").connect()
+        a.listen(T0, "One")
+        val before = a.lines()
+        a.store.setFolder(null)
+        a.listen(T0 + MIN * 10, "Two")
+        a.connect()
+
+        assertEquals(before.size + 1, a.lines().size)
+        assertEquals(before, a.lines().take(before.size))
+        assertEquals(0, a.store.status().pending)
+    }
+
+    @Test
     fun onlyOwnFilesAreWritten() = test {
         val a = Device("a").connect()
         val b = Device("b").connect()

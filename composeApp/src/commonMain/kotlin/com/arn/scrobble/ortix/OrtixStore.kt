@@ -267,7 +267,9 @@ class OrtixStore(
             dao.deleteMeta(META_REBUILDING)
             _folderError.value = null
         } else {
-            val message = error.message ?: error.javaClass.simpleName
+            // Android's message for a revoked permission is a long line about process ids
+            val message = error.message.takeIf { error !is SecurityException }
+                ?: error.javaClass.simpleName
             dao.setMeta(MetaRow(META_ERROR, message))
             _folderError.value = message
         }
@@ -305,6 +307,10 @@ class OrtixStore(
 
             val [events, badLines] = parseFile(bytes)
             val added = dao.addEvents(events.map { it.toRow() to it.refs.orEmpty() })
+
+            // already written: the same folder was chosen again, or we died before taking note
+            events.filter { it.dev == dev }.map { it.id }.chunked(CHUNK)
+                .forEach { dao.setFoundIn(file.name, it) }
 
             if (events.any { it.dev == dev && it.id in added })
                 clonedFrom = true
