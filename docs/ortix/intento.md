@@ -1,6 +1,6 @@
 # Ortix Scrobbler: scrobbling locale, sincronizzato con Syncthing
 
-Stato: in lavorazione · Branch: `ortix/local-syncthing-scrobbling` · Base: Pano Scrobbler 4.48 (`46aad8fa`)
+Stato: versione 1.0 pronta · Branch: `ortix/local-syncthing-scrobbling` · Base: Pano Scrobbler 4.48 (`46aad8fa`)
 
 ## Problema
 
@@ -35,37 +35,55 @@ unisce fra dispositivi tramite una cartella qualsiasi che Syncthing (o altro) ti
 ## Criteri di accettazione
 
 Identità
-- [ ] Nome, icona, `applicationId` e schema dei collegamenti propri; si installa accanto all'originale.
-- [ ] Licenza e crediti intatti; README e schermata informazioni dicono che è un fork modificato.
-- [ ] Nessuna chiave, Firebase o servizio dell'autore nell'APK.
+- [x] Nome, icona, `applicationId` e schema dei collegamenti propri; si installa accanto all'originale.
+- [x] Licenza e crediti intatti; README e schermata informazioni dicono che è un fork modificato.
+- [x] Nessuna chiave, Firebase o servizio dell'autore nell'APK.
 
 Registrazione e consultazione
-- [ ] Senza account e senza rete: un ascolto compare in cronologia e nelle statistiche.
-- [ ] Preferiti, modifica e cancellazione funzionano sullo storico locale.
-- [ ] Senza cartella l'app registra comunque; scegliendola dopo, lo storico già raccolto viene esportato.
+- [x] Senza account e senza rete: un ascolto compare in cronologia e nelle statistiche.
+- [x] Preferiti, modifica e cancellazione funzionano sullo storico locale.
+- [x] Senza cartella l'app registra comunque; scegliendola dopo, lo storico già raccolto viene esportato.
 
 Sincronizzazione
-- [ ] Due dispositivi con due cartelle copiate fra loro convergono allo stesso storico, in qualunque ordine arrivino i file.
-- [ ] Un dispositivo non scrive mai in un file altrui.
-- [ ] `.sync-conflict-*` letti senza doppioni e mai cancellati; temporanei di Syncthing ignorati.
-- [ ] Ultima riga a metà ignorata e recuperata quando il file è completo; righe rovinate saltate e contate.
-- [ ] Orologi sfasati non annullano modifiche o cancellazioni.
-- [ ] App chiusa fra database e file, o durante la scrittura: nessun ascolto perso né doppio.
-- [ ] Permesso sulla cartella revocato: si continua a registrare, l'app lo segnala, e al ripristino recupera.
-- [ ] Indice cancellato: si ricostruisce identico dalla cartella.
+- [x] Due dispositivi con due cartelle copiate fra loro convergono allo stesso storico, in qualunque ordine arrivino i file.
+- [x] Un dispositivo non scrive mai in un file altrui.
+- [x] `.sync-conflict-*` letti senza doppioni e mai cancellati; temporanei di Syncthing ignorati.
+- [x] Ultima riga a metà ignorata e recuperata quando il file è completo; righe rovinate saltate e contate.
+- [x] Orologi sfasati non annullano modifiche o cancellazioni.
+- [x] App chiusa fra database e file, o durante la scrittura: nessun ascolto perso né doppio.
+- [x] Permesso sulla cartella revocato: si continua a registrare, l'app lo segnala, e al ripristino recupera.
+- [x] Indice cancellato: si ricostruisce identico dalla cartella.
 
 Rete
-- [ ] Configurazione di fabbrica: nessuna connessione, verificata sull'emulatore.
+- [x] Configurazione di fabbrica: nessuna connessione, verificata sull'emulatore.
 
 Senza servizi Google
-- [ ] Nessuna dipendenza, nemmeno transitiva, da Play Services, Firebase, ML Kit, Play Core o Billing
+- [x] Nessuna dipendenza, nemmeno transitiva, da Play Services, Firebase, ML Kit, Play Core o Billing
       (AndroidX open source sì): verificato sull'albero delle dipendenze release e sul contenuto dell'APK.
-- [ ] Tutte le funzioni vanno su un'immagine AOSP senza Google APIs.
+- [x] Le funzioni principali vanno su un'immagine AOSP senza Google APIs (elenco sotto; non provati widget,
+      riepiloghi periodici, Android TV e login ai servizi online).
 
 Consegna
-- [ ] Test automatici sui casi sopra; prova su emulatore con sessione multimediale di test e dati finti.
-- [ ] APK release firmato con chiave propria, tenuta fuori dal repo.
-- [ ] Il desktop Linux compila e, se il costo è ragionevole, usa la stessa cartella.
+- [x] Test automatici sui casi sopra; prova su emulatore con sessione multimediale di test e dati finti.
+- [x] APK release firmato con chiave propria, tenuta fuori dal repo.
+- [x] Il desktop Linux compila e, se il costo è ragionevole, usa la stessa cartella.
+
+## Prove fatte (24/12/2026)
+
+- **Test automatici**: 33 su registro, unione e interfaccia dati, tutti passati. Nel resto del progetto fallisce solo
+  `MaiTest.parseYoutubeTitles`, che falliva già nell'originale.
+- **APK release su emulatore AOSP 15** (nessun pacchetto Google), con lettore multimediale finto: avvio guidato, scelta
+  della cartella con il selettore di sistema, ascolto registrato ad app chiusa, cronologia e classifiche unite con altri
+  tre dispositivi (2.344 ascolti), preferito, cancellazione, ricostruzione dell'indice, convivenza con Pano Scrobbler.
+- **Permesso revocato** dal sistema: due ascolti registrati lo stesso, avviso in cronologia, scritti una volta sola
+  dopo aver riscelto la cartella. **Processo ucciso** con `kill -9` durante un brano: ripartito da solo, ascolto registrato.
+- **Desktop Linux, due istanze con due cartelle** copiate fra loro: stesso storico, ascolto comune contato una volta,
+  file a metà, temporaneo di Syncthing e `.sync-conflict-*` gestiti, preferito, modifica e cancellazione propagati.
+- **Rete**: su Android zero traffico dell'app nelle statistiche di sistema con l'emulatore collegato; sul desktop
+  nessuna `connect` verso indirizzi IP (`strace` dall'avvio).
+- **Google**: nell'APK restano solo `accompanist-drawablepainter` e l'interfaccia `ListenableFuture`, entrambi Apache 2.0.
+
+Non provato: telefono reale, Syncthing vero, desktop Windows, pacchetto desktop nativo, invio ai servizi online.
 
 ## Fuori portata
 

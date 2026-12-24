@@ -13,6 +13,8 @@ account and no network, and merges it across devices through a folder synced by 
 
 [Formato dei file](docs/ortix/FORMATO.md) • [FAQ](faq.md) • [Privacy](privacy-policy.md) • [Compilare](instructions.md)
 
+<p><img src="zapstore/shot1.png" width="200" alt="Cronologia"> <img src="zapstore/shot2.png" width="200" alt="Classifiche"> <img src="zapstore/shot3.png" width="200" alt="Attività di ascolto"> <img src="zapstore/shot4.png" width="200" alt="Cartella condivisa"></p>
+
 ## Cosa cambia rispetto all'originale
 
 - Cronologia, classifiche, preferiti, modifiche e cancellazioni funzionano **in locale**.
