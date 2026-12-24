@@ -234,6 +234,12 @@ class OrtixStore(
         exclusive { syncLocked() }
     }
 
+    /** Changes whenever the history does, also when another process or device wrote it. */
+    suspend fun revision(): Int {
+        sync()
+        return dao.eventCount()
+    }
+
     private suspend fun syncLocked() {
         lastSyncAttempt = now()
         val uri = dao.meta(META_FOLDER)

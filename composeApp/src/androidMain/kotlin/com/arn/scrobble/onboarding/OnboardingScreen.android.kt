@@ -45,6 +45,7 @@ import com.arn.scrobble.main.ScrobblerState
 import com.arn.scrobble.media.PlayingTrackNotifyEvent
 import com.arn.scrobble.media.notifyPlayingTrackEvent
 import com.arn.scrobble.navigation.PanoRoute
+import com.arn.scrobble.ortix.Ortix
 import com.arn.scrobble.pref.AppListSaveType
 import com.arn.scrobble.ui.AlertDialogOk
 import com.arn.scrobble.ui.myTransparentCheckableItemColors
@@ -295,6 +296,12 @@ actual fun OnboardingScreen(
         if (appListWasRun) {
             markAsDone(OnboardingStepType.CHOOSE_APPS)
         }
+    }
+
+    // chosen before, but the setup was interrupted
+    LaunchedEffect(Unit) {
+        if (Ortix.store.status().folder != null)
+            markAsDone(OnboardingStepType.LOGIN)
     }
 
     LaunchedEffect(doneStatus.toList()) {

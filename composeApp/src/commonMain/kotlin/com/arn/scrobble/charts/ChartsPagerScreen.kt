@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.paging.compose.collectAsLazyPagingItems
@@ -50,6 +51,11 @@ fun ChartsPagerScreen(
 
     val selectedPeriod by chartsPeriodViewModel.selectedPeriod.collectAsStateWithLifecycle()
     val isTimePeriodContinuous = selectedPeriod?.lastfmPeriod != null
+
+    LifecycleResumeEffect(Unit) {
+        viewModel.reloadIfLocalHistoryChanged()
+        onPauseOrDispose { }
+    }
 
     fun setInput(timePeriod: TimePeriod, prevTimePeriod: TimePeriod?, refreshCount: Int) {
         viewModel.setChartsInput(

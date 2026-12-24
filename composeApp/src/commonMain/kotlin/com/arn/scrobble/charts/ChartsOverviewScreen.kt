@@ -170,7 +170,7 @@ fun ChartsOverviewScreen(
         it.lastfmApiAlways && it.lastfmApiAllowed || it.currentAccountType == AccountType.LASTFM
     }
     val altMetadataLearnt by PlatformStuff.mainPrefs.data.collectAsStateWithInitialValue {
-        it.altMetadataLearnt
+        it.altMetadataLearnt || !it.lookupsAllowed
     }
     var altMetadataDropdownShown by remember { mutableStateOf(false) }
     var isTimePeriodContinuous by rememberSaveable { mutableStateOf(false) }
@@ -216,6 +216,7 @@ fun ChartsOverviewScreen(
     }
 
     LifecycleResumeEffect(Unit) {
+        viewModel.reloadIfLocalHistoryChanged()
         viewModel.setTagCloudVisible(scrolledToTagCloud)
         viewModel.setListeningActivityVisible(scrolledToListeningActivity)
 

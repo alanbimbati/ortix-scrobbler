@@ -1,81 +1,45 @@
-# Build Instructions
+# Build instructions
 
-Welcome to my spaghetti
+You need JDK 25 (Gradle downloads the toolchain by itself if it is missing) and the Android SDK.
+Nothing has to be configured to build: with no `local.properties` entries the app has no API keys and works offline.
 
-Fill these values in local.properties
+Optional entries for `local.properties` (never commit this file):
 
 ```
-# // https://www.last.fm/api/account/create
+# Your own Last.fm key, https://www.last.fm/api/account/create. Users can also type theirs in the app.
 lastfm.key=
 lastfm.secret=
-# // https://developer.spotify.com/dashboard/
-# optional. Deezer will still work if missing
+# https://developer.spotify.com/dashboard/ — artist pictures; Deezer works without it
 spotify.refreshToken=<base64 encoded client_id:client_secret>
-```
-
-### For Android (FOSS):
-
-- Optionally, fill these values in local.properties for a signed release build:
-
-```
+# Signing
 releaseGithub.alias=
 releaseGithub.keystorePath=
 releaseGithub.password=
 releaseGithub.storePassword=
 ```
 
-- Run `./gradlew androidApp:assembleReleaseGithub`
+Do not use the keys of Pano Scrobbler: they belong to its author.
 
-- **Info**: the FOSS build includes no non-free dependencies.
+## Android
 
-### For Android (Play Store):
+`bash gradlew :androidApp:assembleReleaseGithub` → `dist/`
 
-- Create a Firebase project for Crashlytics and add the google-services.json to composeApp/
-  See https://firebase.google.com/docs/android/setup
+There is a single flavour, with no proprietary dependency: no Google Play Services, Firebase, Play Core or
+Play Billing.
 
-- If you want to generate the optional custom baseline profile for the app, which can improve its
-  startup time, create a file
-  `/baselineprofile/src/main/java/com/arn/scrobble/baselineprofile/Secrets.kt`:
+## Tests
 
-```
-object Secrets {
-    const val type = "lastfm"
-    const val username = "<lastfmUsername>"
-    const val sessionKey = "<lastfmSessionKey>"
-}
-```
+`bash gradlew :composeApp:jvmTest`
 
-sessionKey can be obtained by logging in to LastFM with a debug build of this app and tapping on
-"Copy last.fm session key" in the settings screen.
+`MaiTest.parseYoutubeTitles` already fails in the original project at the commit this fork starts from.
 
-Then run `./gradlew :baselineprofile:generateBaselineProfile`
+## Desktop
 
-Currently, the builds skip this step.
+- Compile the native library https://github.com/kawaiiDango/pano-native-components
+- To package a build use [GraalVM CE 25](https://github.com/graalvm/graalvm-ce-builds) as both `JAVA_HOME` and
+  `GRAALVM_HOME`; on Windows also install [Inno Setup 7](https://jrsoftware.org/isdl.php)
+- `bash gradlew desktopApp:packageNativeImage`
 
-- Fill these values in local.properties for a signed release build:
+## Icons
 
-```
-release.alias=
-release.keystorePath=
-release.password=
-release.storePassword=
-```
-
-- Run `./gradlew androidApp:assembleRelease`
-
-- **Info**: the Play Store variant includes Google Play billing, Crashlytics (has opt-out) and
-  Google Play Review API as its non-free dependencies
-
-### For desktop:
-
-- Compile the native lib https://github.com/kawaiiDango/pano-native-components
-
-- If you intend to package a build for desktop,
-  use [GraalVM CE 25](https://github.com/graalvm/graalvm-ce-builds)
-  as your JAVA_HOME and GRAALVM_HOME (both should be set). Also
-  have [Inno Setup 7](https://jrsoftware.org/isdl.php) installed on Windows.
-
-- Run
-  `./gradlew desktopApp:packageNativeImage`
-
-- **Info**: the desktop build includes no non-free dependencies.
+`python3 py-scripts/ortix_icons.py` regenerates every icon.

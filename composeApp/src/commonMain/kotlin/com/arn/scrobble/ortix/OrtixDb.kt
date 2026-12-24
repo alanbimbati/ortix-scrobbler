@@ -122,6 +122,9 @@ interface OrtixDao {
     @Query("SELECT COALESCE(MAX(hlc), 0) FROM events")
     suspend fun maxHlc(): Long
 
+    @Query("SELECT COUNT(*) FROM events")
+    suspend fun eventCount(): Int
+
     @Query("SELECT * FROM events WHERE own = 1 AND exported = 0 ORDER BY hlc, id")
     suspend fun pendingExport(): List<EventRow>
 

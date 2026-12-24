@@ -1,0 +1,31 @@
+repository: https://github.com/alanbimbati/ortix-scrobbler
+release_source: ./dist/ortix-scrobbler-android-universal.apk
+metadata_sources: []
+name: Ortix Scrobbler
+summary: Registra la musica che ascolti sul telefono, senza account, e la unisce fra dispositivi con Syncthing.
+description: |
+  **Ortix Scrobbler** tiene il diario della musica che ascolti, qualunque sia il lettore, e lo tiene a casa tua: niente account, niente server.
+
+  - **Tutto in locale**: cronologia, classifiche, grafici, preferiti, modifiche e cancellazioni funzionano senza rete.
+  - **Più dispositivi, una cronologia sola**: scegli una cartella e sincronizzala con Syncthing. Ogni dispositivo scrive solo i propri file, quindi niente conflitti; lo stesso ascolto visto da due dispositivi conta una volta.
+  - **Dati tuoi**: file di testo in un formato aperto e documentato, leggibili anche senza l'app.
+  - **Rete spenta di fabbrica**: si accende solo se colleghi un servizio o attivi le ricerche online.
+  - **Servizi online facoltativi**: ListenBrainz, Libre.fm e compatibili; per Last.fm serve una tua chiave API.
+  - Nessun servizio Google, nessuna analisi, nessuna pubblicità.
+
+  Per vedere cosa sta suonando l'app chiede il permesso di leggere le notifiche.
+
+  È un **fork modificato e non ufficiale di Pano Scrobbler** di kawaiiDango (GPL-3.0-or-later): quasi tutta l'app è opera sua. Si installa accanto all'originale. Non è affiliato a Pano Scrobbler, Syncthing o Last.fm.
+
+  ---
+
+  **Ortix Scrobbler** is a modified, unofficial fork of Pano Scrobbler that keeps your listening history on your own devices, with no account and no network. Pick a folder synced by Syncthing and the history of all your devices is merged: each device writes only its own plain-text files, so there are no conflicts. Online services are optional; Last.fm needs your own API key. No Google services, no analytics, no ads. GPL-3.0-or-later.
+license: GPL-3.0-or-later
+website: https://ortix.vercel.app/
+tags: [music, scrobbler, syncthing, offline, statistics]
+icon: ./zapstore/icon-512.png
+images:
+  - ./zapstore/shot1.png
+  - ./zapstore/shot2.png
+  - ./zapstore/shot3.png
+  - ./zapstore/shot4.png

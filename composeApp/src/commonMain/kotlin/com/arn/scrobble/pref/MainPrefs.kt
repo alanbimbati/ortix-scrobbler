@@ -292,10 +292,12 @@ data class MainPrefs(
     val usePlayFromSearchP
         get() = PlatformStuff.isTv || !PlatformStuff.isDesktop && usePlayFromSearch
 
+    val lookupsAllowed
+        get() = onlineLookups || scrobbleAccounts.any { it.type.isOnline }
+
     /** a key is there, and the network may be used */
     val lastfmApiAllowed
-        get() = (lastfmApiKey.isNotEmpty() || BuildKonfig.LASTFM_KEY.isNotEmpty()) &&
-                (onlineLookups || scrobbleAccounts.any { it.type.isOnline })
+        get() = (lastfmApiKey.isNotEmpty() || BuildKonfig.LASTFM_KEY.isNotEmpty()) && lookupsAllowed
 
     val currentAccount
         get() = scrobbleAccounts.firstOrNull { it.type == currentAccountType }

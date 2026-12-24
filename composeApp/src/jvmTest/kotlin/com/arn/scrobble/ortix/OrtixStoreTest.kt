@@ -132,6 +132,24 @@ class OrtixStoreTest {
     }
 
     @Test
+    fun revisionChangesWithLocalAndForeignEvents() = test {
+        val a = Device("a").connect()
+        val b = Device("b").connect()
+        a.listen(T0, "One")
+        val first = a.store.revision()
+        assertEquals(first, a.store.revision())
+
+        b.listen(T0 + MIN * 10, "Two")
+        syncthing(a, b)
+        a.sync()
+        val second = a.store.revision()
+        assertTrue(second != first)
+
+        a.store.setLoved("Artist", "Two", true)
+        assertTrue(a.store.revision() != second)
+    }
+
+    @Test
     fun onlyOwnFilesAreWritten() = test {
         val a = Device("a").connect()
         val b = Device("b").connect()

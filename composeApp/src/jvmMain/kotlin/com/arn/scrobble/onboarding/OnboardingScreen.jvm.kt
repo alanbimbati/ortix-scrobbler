@@ -18,6 +18,7 @@ import com.arn.scrobble.PanoNativeComponents
 import com.arn.scrobble.discordrpc.DiscordRpc
 import com.arn.scrobble.main.MainViewModel
 import com.arn.scrobble.navigation.PanoRoute
+import com.arn.scrobble.ortix.Ortix
 import com.arn.scrobble.utils.DesktopStuff
 import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.Stuff
@@ -70,6 +71,12 @@ actual fun OnboardingScreen(
     }
 
     var currentStep by rememberSaveable { mutableStateOf(steps.first()) }
+
+    // chosen before, but the setup was interrupted
+    LaunchedEffect(Unit) {
+        if (Ortix.store.status().folder != null)
+            markAsDone(OnboardingStepType.LOGIN)
+    }
 
     LaunchedEffect(doneStatus.toList()) {
         if (doneStatus.all { it }) {

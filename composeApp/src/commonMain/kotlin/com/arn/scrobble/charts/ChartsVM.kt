@@ -11,6 +11,7 @@ import com.arn.scrobble.api.Scrobblables
 import com.arn.scrobble.api.UserCached
 import com.arn.scrobble.api.lastfm.MusicEntry
 import com.arn.scrobble.charts.TimePeriodsGenerator.Companion.toTimePeriod
+import com.arn.scrobble.ortix.Ortix
 import com.arn.scrobble.utils.AcceptableTags
 import com.arn.scrobble.utils.PlatformStuff
 import com.arn.scrobble.utils.Stuff
@@ -28,6 +29,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlin.math.log10
 import kotlin.math.pow
 import kotlin.time.Duration.Companion.milliseconds
@@ -38,8 +40,15 @@ class ChartsVM(
 ) : ViewModel() {
 
     private val _input = MutableStateFlow<ChartsLoaderInput?>(null)
-    private val _inputDebounced = _input.debounce(500.milliseconds)
-        .filterNotNull()
+    private val _localRevision = MutableStateFlow<Int?>(null)
+    private val _inputDebounced = combine(
+        _input.debounce(500.milliseconds).filterNotNull(),
+        _localRevision.filterNotNull(),
+    ) { input, _ -> input }
+
+    init {
+        reloadIfLocalHistoryChanged()
+    }
 
     private val pagingConfig = PagingConfig(
         pageSize = 50,
@@ -158,6 +167,16 @@ class ChartsVM(
         } else
             0
     }.stateIn(viewModelScope, SharingStarted.Lazily, 0)
+
+    /** The local history has no refresh button to press: reload when it changed since the last look. */
+    fun reloadIfLocalHistoryChanged() {
+        viewModelScope.launch {
+            _localRevision.value = if (Scrobblables.current?.userAccount?.type == AccountType.ORTIX)
+                runCatching { Ortix.store.revision() }.getOrDefault(0)
+            else
+                0
+        }
+    }
 
     fun setChartsInput(input: ChartsLoaderInput) {
         _input.value = input
