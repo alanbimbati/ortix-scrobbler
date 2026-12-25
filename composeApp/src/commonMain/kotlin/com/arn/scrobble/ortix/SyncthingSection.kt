@@ -317,6 +317,7 @@ private fun LinkDetail.text(): String = when (reason) {
 
     LinkReason.DEVICE_NOT_ACCEPTED -> stringResource(Res.string.ortix_st_dev_not_accepted, name)
     LinkReason.DEVICE_CONNECTED -> stringResource(Res.string.ortix_st_dev_connected, name)
+    LinkReason.IGNORED_FILES_CAVEAT -> stringResource(Res.string.ortix_st_ignored_caveat)
     LinkReason.DEVICE_UNCONFIRMED -> stringResource(Res.string.ortix_st_dev_unconfirmed, name)
 }
 

@@ -70,6 +70,12 @@ enum class LinkReason {
     /** has everything Syncthing knows of, but not our last file: it may ignore it */
     DEVICE_UNCONFIRMED,
     DEVICE_CONNECTED,
+
+    /**
+     * always with [LinkState.UP_TO_DATE]: a device that ignores a file still counts as having it, both in
+     * db/completion and in the availability of db/file (seen with 2.1.7), and nothing else in the API tells
+     */
+    IGNORED_FILES_CAVEAT,
 }
 
 data class LinkDetail(val reason: LinkReason, val name: String = "", val count: Int = 0)
@@ -219,7 +225,11 @@ object SyncthingJudge {
         return when {
             sending || receiving && anyConnected -> SyncthingLink(LinkState.SYNCING, details)
             confirmed.isNotEmpty() && !receiving ->
-                SyncthingLink(LinkState.UP_TO_DATE, details, confirmed)
+                SyncthingLink(
+                    LinkState.UP_TO_DATE,
+                    details + LinkDetail(LinkReason.IGNORED_FILES_CAVEAT),
+                    confirmed
+                )
 
             else -> SyncthingLink(LinkState.LINKED, details)
         }

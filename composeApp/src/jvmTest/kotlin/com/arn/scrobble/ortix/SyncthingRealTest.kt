@@ -164,12 +164,25 @@ class SyncthingRealTest {
         phone.send("PATCH", "config/options", """{"maxSendKbps":0,"limitBandwidthInLan":false}""")
         waitFor("sent") { phone.check(access).state == LinkState.UP_TO_DATE }
 
-        // the other device ignores our file: Syncthing would say 100%
+        // the other device ignores our file: Syncthing 2.1.7 says that it has it anyway, so the app
+        // can't find out, but it must never confirm without the warning
         File(pc.shared, ".stignore").writeText("*.jsonl\n")
         pc.scan()
-        waitFor("ignored there") { phone.check(access).state == LinkState.LINKED }
+        file.appendText("{}\n")
+        phone.scan()
+        waitFor("our file seen") {
+            phone.check(access).details.none { it.reason == LinkReason.LAST_LISTENS_NOT_SEEN }
+        }
+        Thread.sleep(3000)
+        assertTrue(File(pc.listens, file.name).length() < file.length())
+        val ignored = phone.check(access)
+        assertTrue(
+            ignored.state == LinkState.LINKED ||
+                    ignored.details.any { it.reason == LinkReason.IGNORED_FILES_CAVEAT },
+            ignored.toString()
+        )
 
-        val wrong = SyncthingAccess(access.address, "wrongwrongwrongwrong", null)
+        val wrong = SyncthingAccess(access.address, "wrongwrongwrongwrong", access.pin)
         assertEquals(LinkState.LINKED, phone.check(wrong).state)
         assertEquals(LinkReason.WRONG_KEY, phone.check(wrong).details.first().reason)
 

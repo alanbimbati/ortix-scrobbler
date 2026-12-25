@@ -495,12 +495,13 @@ I tuoi acquisti sono gestiti da Google Play. Sono collegati all’account Google
     <string name="ortix_st_not_seen">Syncthing non ha ancora visto gli ultimi ascolti. Se resta così, controlla i file ignorati.</string>
     <string name="ortix_st_no_listens">Questo dispositivo non ha ancora scritto ascolti: la conferma arriva dopo il primo.</string>
     <string name="ortix_st_to_receive" formatted="true">Da ricevere qui: %1$s</string>
-    <string name="ortix_st_dev_ok" formatted="true">%1$s: ha gli ultimi ascolti</string>
+    <string name="ortix_st_dev_ok" formatted="true">%1$s: per Syncthing ha gli ultimi ascolti</string>
     <string name="ortix_st_dev_missing" formatted="true">%1$s: deve ancora ricevere %2$s</string>
     <string name="ortix_st_dev_offline" formatted="true">%1$s: non collegato adesso</string>
     <string name="ortix_st_dev_offline_missing" formatted="true">%1$s: non collegato adesso, deve ancora ricevere %2$s</string>
     <string name="ortix_st_dev_not_accepted" formatted="true">%1$s: non ha accettato la cartella, o l'ha messa in pausa</string>
     <string name="ortix_st_dev_connected" formatted="true">%1$s: collegato</string>
+    <string name="ortix_st_ignored_caveat">Syncthing non dice se l'altro dispositivo ignora dei file (.stignore): in quel caso risulta aggiornato anche se non li riceve.</string>
     <string name="ortix_st_dev_unconfirmed" formatted="true">%1$s: collegato, ma non ha confermato gli ultimi ascolti. Se resta così, forse li ha fra i file ignorati.</string>
     <string name="ortix_st_incoming" formatted="true">File in arrivo, o rimasti a metà: %1$s</string>
     <string name="ortix_st_conflicts" formatted="true">Copie in conflitto nella cartella: %1$s. Vengono lette anche quelle, senza contare nulla due volte.</string>

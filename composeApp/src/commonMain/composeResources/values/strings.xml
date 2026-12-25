@@ -533,12 +533,13 @@ Your purchases are managed by Google Play. They are linked with a Google Play ac
     <string name="ortix_st_not_seen">Syncthing has not seen the last listens yet. If it stays like this, check the ignored files.</string>
     <string name="ortix_st_no_listens">This device has not written any listen yet: the confirmation comes after the first one.</string>
     <string name="ortix_st_to_receive" formatted="true">Still to receive here: %1$s</string>
-    <string name="ortix_st_dev_ok" formatted="true">%1$s: has the last listens</string>
+    <string name="ortix_st_dev_ok" formatted="true">%1$s: has the last listens, says Syncthing</string>
     <string name="ortix_st_dev_missing" formatted="true">%1$s: still to receive %2$s</string>
     <string name="ortix_st_dev_offline" formatted="true">%1$s: not connected now</string>
     <string name="ortix_st_dev_offline_missing" formatted="true">%1$s: not connected now, still to receive %2$s</string>
     <string name="ortix_st_dev_not_accepted" formatted="true">%1$s: has not accepted the folder, or paused it</string>
     <string name="ortix_st_dev_connected" formatted="true">%1$s: connected</string>
+    <string name="ortix_st_ignored_caveat">Syncthing does not tell if the other device ignores some files (.stignore): it would look up to date without receiving them.</string>
     <string name="ortix_st_dev_unconfirmed" formatted="true">%1$s: connected, but has not confirmed the last listens. If it stays like this, it may be ignoring those files.</string>
     <string name="ortix_st_incoming" formatted="true">Files arriving, or left halfway: %1$s</string>
     <string name="ortix_st_conflicts" formatted="true">Conflict copies in the folder: %1$s. They are read too, and nothing is counted twice.</string>

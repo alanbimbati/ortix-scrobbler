@@ -139,6 +139,7 @@ class SyncthingTest {
         )
         assertEquals(LinkState.UP_TO_DATE, link.state)
         assertEquals(listOf("Fisso"), link.devices)
+        assertEquals(LinkReason.IGNORED_FILES_CAVEAT, link.details.last().reason)
         assertTrue(LinkDetail(LinkReason.DEVICE_OFFLINE_MISSING, "Casa", 3) in link.details)
     }
 
@@ -146,7 +147,7 @@ class SyncthingTest {
     fun `never up to date without a confirmation`() {
         val cases = mapOf(
             "offline" to view(devices = listOf(StDevice("PC", "Fisso", false))),
-            "ignores the file: completion says 100 percent" to view(availableOn = emptySet()),
+            "does not have the file: completion says 100 percent" to view(availableOn = emptySet()),
             "not accepted" to view(remoteState = "notSharing"),
             "file grown since the last scan" to view(localSize = 60, globalSize = 60),
             "file not indexed" to view().copy(file = null),

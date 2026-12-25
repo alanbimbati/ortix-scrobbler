@@ -22,7 +22,11 @@ una conferma vera collega Syncthing con la sua chiave. L'app non dice mai più d
   sorgente della 2.2.0.2). L'esportazione della configurazione la contiene, insieme alle chiavi private del
   dispositivo e con una password facoltativa.
 - **`db/completion`** dà 100% anche se l'altro dispositivo ignora un file: non basta come conferma. `db/file`
-  elenca in `availability` chi, fra i dispositivi collegati adesso, ha davvero la versione attuale.
+  elenca in `availability` chi, fra i dispositivi collegati adesso, dichiara la versione attuale: serve a
+  coprire i ~10 secondi in cui un file nuovo non è ancora contato.
+- **File ignorati dall'altro dispositivo**: Syncthing 2.1.7 li dà per ricevuti anche in `availability`, pure
+  se non sono mai arrivati (provato con due Syncthing; il sorgente non scarta le versioni segnate come non
+  valide). Nessuna chiamata dell'API lo rivela: l'app non può scoprirlo, quindi lo scrive.
 
 ## Stati
 
@@ -33,7 +37,7 @@ Le stesse parole di tutte le app Ortix.
 | Non collegata | Nessun segnale; oppure, con la chiave, la cartella non risulta in Syncthing anche se il segnale c'è |
 | Collegata a Syncthing | C'è il segnale; oppure, con la chiave, la cartella risulta ma nessuno ha ancora confermato |
 | In sincronizzazione | Con la chiave: un dispositivo collegato deve ricevere, o questo deve ricevere da un dispositivo collegato |
-| Aggiornata su <dispositivo> | Con la chiave: il dispositivo è collegato adesso, non gli manca nulla e ha la versione attuale del file di ascolti più recente scritto da qui |
+| Aggiornata su <dispositivo> | Con la chiave: per Syncthing il dispositivo è collegato adesso, non gli manca nulla e ha la versione attuale del file di ascolti più recente scritto da qui |
 | Syncthing spento o non raggiungibile | C'è una chiave salvata e Syncthing non risponde |
 
 Solo «Aggiornata su» usa il colore di conferma. «Sincronizzato» non si scrive mai.
@@ -51,6 +55,7 @@ Conferma
 - [ ] In alternativa si sceglie il `config.xml` o lo `.zip` esportato: conferma prima di leggerlo, si prende solo la chiave (e indirizzo).
 - [ ] Solo indirizzi di questo dispositivo, solo GET, nessun proxy o rinvio. Su HTTPS vale il certificato visto al primo collegamento.
 - [ ] Un ascolto appena scritto e non ancora visto da Syncthing non risulta mai «Aggiornata su».
+- [ ] «Aggiornata su» è sempre accompagnata dall'avviso sui file ignorati, che Syncthing non segnala.
 - [ ] Cartella in pausa, in sola ricezione, con errori o non condivisa: mai «Aggiornata su», e il motivo è scritto.
 
 Chiave
