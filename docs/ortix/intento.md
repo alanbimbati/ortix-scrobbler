@@ -1,6 +1,6 @@
 # Ortix Scrobbler: scrobbling locale, sincronizzato con Syncthing
 
-Stato: versione 1.0 pronta · Branch: `ortix/local-syncthing-scrobbling` · Base: Pano Scrobbler 4.48 (`46aad8fa`)
+Stato: 1.0 pubblicata, 1.1 pronta e non pubblicata ([Syncthing](syncthing.md)) · Branch: `ortix/local-syncthing-scrobbling` · Base: Pano Scrobbler 4.48 (`46aad8fa`)
 
 ## Problema
 
