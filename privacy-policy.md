@@ -25,6 +25,9 @@ kawaiiDango, licensed under GPLv3 or later. The author of the original app is no
   server), the music you play, your edits and your loved tracks are sent to it. Your user name and token stay on your device.
 - **If you turn on online lookups**, or connect an online service, names of artists, albums and tracks may be sent
   to Last.fm, ListenBrainz or Deezer to look up information and pictures, depending on your settings.
+- **If you link Syncthing with its API key**, the app asks the Syncthing of this same device (127.0.0.1) about the
+  shared folder while that screen is open. Nothing leaves the device. On Android the key is saved encrypted with
+  the Android Keystore; on desktop it is not saved.
 - **If you transfer your settings to another device**, they travel over your local network.
 
 Their privacy policies: [Last.fm](https://www.last.fm/legal/privacy), [Libre.fm](https://libre.fm/privacy),

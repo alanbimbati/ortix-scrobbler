@@ -509,4 +509,57 @@ Your purchases are managed by Google Play. They are linked with a Google Play ac
     <string name="ortix_online_lookups_desc">Covers and artist information from online services. Off: with no online account, the app never uses the network.</string>
     <string name="ortix_original_app">Based on Pano Scrobbler</string>
     <string name="ortix_original_app_desc">Modified fork, GPL-3.0. Original app by kawaiiDango</string>
+    <string name="ortix_st_not_linked">Not linked</string>
+    <string name="ortix_st_linked">Linked to Syncthing</string>
+    <string name="ortix_st_syncing">Syncing</string>
+    <string name="ortix_st_up_to_date" formatted="true">Up to date on %1$s</string>
+    <string name="ortix_st_unreachable">Syncthing is off or not reachable</string>
+    <string name="ortix_st_marker_here">Syncthing's hidden marker is in this folder.</string>
+    <string name="ortix_st_marker_above" formatted="true">Syncthing's hidden marker is in a folder above: %1$s</string>
+    <string name="ortix_st_only_marker">It means that the folder was added to Syncthing on this device, not that Syncthing is running or that your listens have reached the others.</string>
+    <string name="ortix_st_no_marker">There is no sign of Syncthing in this folder. Listens are saved anyway.</string>
+    <string name="ortix_st_cant_look_above">The system does not let the app look in the folders above: if Syncthing syncs one of those, the confirmation with the key will tell.</string>
+    <string name="ortix_st_marker_left">The hidden marker is there, but this Syncthing does not have the folder: it was removed, or copied from somewhere else.</string>
+    <string name="ortix_st_not_in">Syncthing is running, but it does not have this folder.</string>
+    <string name="ortix_st_wrong_key">Syncthing refused the key. Copy it again.</string>
+    <string name="ortix_st_certificate">Syncthing's certificate is not the one seen when linking. If you reinstalled it, link it again.</string>
+    <string name="ortix_st_strange">The answer does not look like Syncthing's.</string>
+    <string name="ortix_st_not_local">The address must be of this device, such as 127.0.0.1:8384</string>
+    <string name="ortix_st_failed">It did not work. Try again.</string>
+    <string name="ortix_st_paused">The folder is paused in Syncthing.</string>
+    <string name="ortix_st_folder_error" formatted="true">Syncthing reports an error for this folder. %1$s</string>
+    <string name="ortix_st_receive_only">In Syncthing this folder only receives: your listens do not leave this device.</string>
+    <string name="ortix_st_not_shared">In Syncthing the folder is not shared with any device yet.</string>
+    <string name="ortix_st_not_seen">Syncthing has not seen the last listens yet. If it stays like this, check the ignored files.</string>
+    <string name="ortix_st_no_listens">This device has not written any listen yet: the confirmation comes after the first one.</string>
+    <string name="ortix_st_to_receive" formatted="true">Still to receive here: %1$s</string>
+    <string name="ortix_st_dev_ok" formatted="true">%1$s: has the last listens</string>
+    <string name="ortix_st_dev_missing" formatted="true">%1$s: still to receive %2$s</string>
+    <string name="ortix_st_dev_offline" formatted="true">%1$s: not connected now</string>
+    <string name="ortix_st_dev_offline_missing" formatted="true">%1$s: not connected now, still to receive %2$s</string>
+    <string name="ortix_st_dev_not_accepted" formatted="true">%1$s: has not accepted the folder, or paused it</string>
+    <string name="ortix_st_dev_unconfirmed" formatted="true">%1$s: connected, but has not confirmed the last listens. If it stays like this, it may be ignoring those files.</string>
+    <string name="ortix_st_incoming" formatted="true">Files arriving, or left halfway: %1$s</string>
+    <string name="ortix_st_conflicts" formatted="true">Conflict copies in the folder: %1$s. They are read too, and nothing is counted twice.</string>
+    <string name="ortix_st_steps">To link it:\n1. Copy the folder path and open Syncthing-Fork.\n2. In Folders, tap Add Folder and choose this one.\n3. Turn on the devices to share it with, and save.\n4. Come back here.</string>
+    <string name="ortix_st_steps_install">Syncthing is not installed. To link the folder:\n1. Install Syncthing-Fork and open it once.\n2. In Folders, tap Add Folder and choose this one.\n3. Turn on the devices to share it with, and save.\n4. Come back here.</string>
+    <string name="ortix_st_steps_desktop">To link it:\n1. Copy the folder path and open Syncthing.\n2. Choose Add Folder and paste the path.\n3. In Sharing, choose the devices, and save.\n4. Come back here.</string>
+    <string name="ortix_st_open">Open Syncthing</string>
+    <string name="ortix_st_get">Get Syncthing</string>
+    <string name="ortix_st_copy_path">Copy the folder path</string>
+    <string name="ortix_st_recheck">Check again</string>
+    <string name="ortix_st_confirm">Confirm with Syncthing (optional)</string>
+    <string name="ortix_st_key_desc">With its key, the app asks Syncthing on this phone whether it is running, with which devices and how much is missing. Every Syncthing has its own key.\n1. In Syncthing-Fork open Settings → Syncthing Options → API Key: a tap copies it.\n2. Come back here and tap Paste the key.\nThe key is saved encrypted and stays on this phone.</string>
+    <string name="ortix_st_key_desc_desktop">With its key, the app asks Syncthing on this computer whether it is running, with which devices and how much is missing. Every Syncthing has its own key. In Syncthing it is in Actions → Settings → General → API Key. A pasted key lasts until the app is closed.</string>
+    <string name="ortix_st_paste">Paste the key</string>
+    <string name="ortix_st_from_file">Read it from an exported configuration</string>
+    <string name="ortix_st_read_own">Read it from this computer's Syncthing</string>
+    <string name="ortix_st_address">Syncthing address</string>
+    <string name="ortix_st_read_title">Read the key from the file?</string>
+    <string name="ortix_st_read_desc">The app takes only the API key and the address of Syncthing from its configuration. The rest is not used or kept.</string>
+    <string name="ortix_st_read_again" formatted="true">The key is not copied: it is read again from %1$s when needed.</string>
+    <string name="ortix_st_read_yes">Read the key</string>
+    <string name="ortix_st_not_a_key">There is no API key in the clipboard. Copy it from Syncthing first.</string>
+    <string name="ortix_st_no_key_in_file">No key found. Choose config.xml, or an exported zip without a password.</string>
+    <string name="ortix_st_forget">Forget Syncthing's key</string>
 </resources>

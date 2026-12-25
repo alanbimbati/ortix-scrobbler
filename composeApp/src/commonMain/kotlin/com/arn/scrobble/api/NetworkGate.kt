@@ -16,7 +16,8 @@ class NetworkDisabledException(message: String) : IOException(message)
  * è collegato un servizio online, se le ricerche online sono state accese nelle impostazioni, o
  * durante un accesso avviato dall'utente. Tutte le richieste dell'app passano da qui, tranne il
  * trasferimento delle impostazioni verso un altro dispositivo della rete locale (ExportVM),
- * che parte solo da un comando esplicito.
+ * che parte solo da un comando esplicito, e le domande al Syncthing di questo stesso dispositivo
+ * (SyncthingClient), possibili solo dopo che l'utente ne ha dato la chiave.
  */
 object NetworkGate : Interceptor {
     private val LOGIN_WINDOW = 15.minutes

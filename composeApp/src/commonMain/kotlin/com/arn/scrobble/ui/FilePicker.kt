@@ -19,7 +19,7 @@ sealed interface FilePickerMode {
 }
 
 enum class FileType {
-    LOG, JSON, JSONL, CSV, PHOTO
+    LOG, JSON, JSONL, CSV, PHOTO, SYNCTHING_CONFIG
 }
 
 fun getExtensionsForFilePicker(type: FileType) =
@@ -29,6 +29,7 @@ fun getExtensionsForFilePicker(type: FileType) =
         FileType.JSONL -> setOf(".jsonl")
         FileType.CSV -> setOf(".csv")
         FileType.PHOTO -> setOf(".jpg", ".jpeg", ".png", ".gif")
+        FileType.SYNCTHING_CONFIG -> setOf(".xml", ".zip")
     }
 
 @Composable

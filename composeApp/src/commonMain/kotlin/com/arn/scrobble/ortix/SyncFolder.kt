@@ -20,6 +20,15 @@ interface SyncFolder {
     fun append(name: String, bytes: ByteArray)
 
     fun displayName(): String
+
+    /** where the folder is for the other apps of this device, null if unknown */
+    fun path(): String?
+
+    /** Syncthing's hidden marker, here or in a folder above. Never throws for a folder that can't be read. */
+    fun findMarker(): SyncthingMarker?
+
+    /** false when the system does not let us look above this folder */
+    val canLookAbove: Boolean
 }
 
 class FolderUnavailableException(message: String, cause: Throwable? = null) :
@@ -55,4 +64,24 @@ class FileSyncFolder(private val dir: File) : SyncFolder {
     }
 
     override fun displayName(): String = dir.absolutePath
+
+    override fun path(): String = dir.absolutePath
+
+    override val canLookAbove = true
+
+    override fun findMarker(): SyncthingMarker? {
+        val start = runCatching { dir.canonicalFile }.getOrDefault(dir.absoluteFile)
+        return generateSequence(start) { it.parentFile }
+            .firstOrNull { File(it, SyncthingMarker.NAME).exists() }
+            ?.let { root ->
+                val texts = File(root, SyncthingMarker.NAME).listFiles().orEmpty()
+                    .filter { SyncthingMarker.mayHaveId(it.name) && it.length() < SyncthingMarker.MAX_SIZE }
+                    .mapNotNull { runCatching { it.readText() }.getOrNull() }
+                SyncthingMarker(
+                    path = root.path,
+                    above = root != start,
+                    folderId = texts.firstNotNullOfOrNull(SyncthingMarker::parseId)
+                )
+            }
+    }
 }

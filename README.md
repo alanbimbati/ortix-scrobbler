@@ -25,6 +25,8 @@ account and no network, and merges it across devices through a folder synced by 
 - Cronologia, classifiche, preferiti, modifiche e cancellazioni funzionano **in locale**.
 - Cartella condivisa: ogni dispositivo scrive solo i propri file di testo, quindi Syncthing non crea
   conflitti. Il formato è [aperto e documentato](docs/ortix/FORMATO.md).
+- **Riconosce Syncthing** dal segnale nascosto nella cartella e, se gli dai la sua chiave, dice su quali
+  dispositivi sono arrivati gli ultimi ascolti ([come funziona](docs/ortix/syncthing.md)).
 - **Rete spenta** finché non colleghi un servizio online o accendi le ricerche online.
 - Niente servizi Google: né Play Services, né Firebase, né Play Billing.
 - Tolti la verifica della licenza, il controllo aggiornamenti e le chiavi API dell'autore originale.

@@ -158,6 +158,9 @@ fun OrtixFolderScreen(
             )
         }
 
+        if (status.folder != null && status.error == null)
+            SyncthingSection(changed = status)
+
         Title(stringResource(Res.string.ortix_devices))
         status.devices.forEach { device ->
             val isThis = device.dev == status.deviceId

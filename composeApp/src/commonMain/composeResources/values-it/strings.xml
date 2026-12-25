@@ -471,4 +471,57 @@ I tuoi acquisti sono gestiti da Google Play. Sono collegati all’account Google
     <string name="ortix_online_lookups_desc">Copertine e informazioni sugli artisti da servizi online. Spento e senza account online, l'app non usa mai la rete.</string>
     <string name="ortix_original_app">Basata su Pano Scrobbler</string>
     <string name="ortix_original_app_desc">Fork modificato, GPL-3.0. App originale di kawaiiDango</string>
+    <string name="ortix_st_not_linked">Non collegata</string>
+    <string name="ortix_st_linked">Collegata a Syncthing</string>
+    <string name="ortix_st_syncing">In sincronizzazione</string>
+    <string name="ortix_st_up_to_date" formatted="true">Aggiornata su %1$s</string>
+    <string name="ortix_st_unreachable">Syncthing spento o non raggiungibile</string>
+    <string name="ortix_st_marker_here">In questa cartella c'è il segnale nascosto di Syncthing.</string>
+    <string name="ortix_st_marker_above" formatted="true">Il segnale nascosto di Syncthing è in una cartella superiore: %1$s</string>
+    <string name="ortix_st_only_marker">Vuol dire che la cartella è stata aggiunta a Syncthing su questo dispositivo, non che Syncthing sia acceso né che gli ascolti siano arrivati altrove.</string>
+    <string name="ortix_st_no_marker">In questa cartella non c'è traccia di Syncthing. Gli ascolti si salvano comunque.</string>
+    <string name="ortix_st_cant_look_above">Il sistema non permette di guardare nelle cartelle superiori: se Syncthing usa una di quelle, lo dice la conferma con la chiave.</string>
+    <string name="ortix_st_marker_left">Il segnale nascosto c'è, ma in Syncthing questa cartella non risulta: è stata tolta, o copiata da un altro posto.</string>
+    <string name="ortix_st_not_in">Syncthing è acceso, ma questa cartella non risulta.</string>
+    <string name="ortix_st_wrong_key">Syncthing ha rifiutato la chiave. Copiala di nuovo.</string>
+    <string name="ortix_st_certificate">Il certificato di Syncthing non è quello del primo collegamento. Se lo hai reinstallato, collegalo di nuovo.</string>
+    <string name="ortix_st_strange">La risposta non sembra di Syncthing.</string>
+    <string name="ortix_st_not_local">L'indirizzo deve essere di questo dispositivo, per esempio 127.0.0.1:8384</string>
+    <string name="ortix_st_failed">Non ha funzionato. Riprova.</string>
+    <string name="ortix_st_paused">In Syncthing la cartella è in pausa.</string>
+    <string name="ortix_st_folder_error" formatted="true">Syncthing segnala un errore su questa cartella. %1$s</string>
+    <string name="ortix_st_receive_only">In Syncthing questa cartella è di sola ricezione: i tuoi ascolti non partono.</string>
+    <string name="ortix_st_not_shared">In Syncthing la cartella non è ancora condivisa con nessun dispositivo.</string>
+    <string name="ortix_st_not_seen">Syncthing non ha ancora visto gli ultimi ascolti. Se resta così, controlla i file ignorati.</string>
+    <string name="ortix_st_no_listens">Questo dispositivo non ha ancora scritto ascolti: la conferma arriva dopo il primo.</string>
+    <string name="ortix_st_to_receive" formatted="true">Da ricevere qui: %1$s</string>
+    <string name="ortix_st_dev_ok" formatted="true">%1$s: ha gli ultimi ascolti</string>
+    <string name="ortix_st_dev_missing" formatted="true">%1$s: deve ancora ricevere %2$s</string>
+    <string name="ortix_st_dev_offline" formatted="true">%1$s: non collegato adesso</string>
+    <string name="ortix_st_dev_offline_missing" formatted="true">%1$s: non collegato adesso, deve ancora ricevere %2$s</string>
+    <string name="ortix_st_dev_not_accepted" formatted="true">%1$s: non ha accettato la cartella, o l'ha messa in pausa</string>
+    <string name="ortix_st_dev_unconfirmed" formatted="true">%1$s: collegato, ma non ha confermato gli ultimi ascolti. Se resta così, forse li ha fra i file ignorati.</string>
+    <string name="ortix_st_incoming" formatted="true">File in arrivo, o rimasti a metà: %1$s</string>
+    <string name="ortix_st_conflicts" formatted="true">Copie in conflitto nella cartella: %1$s. Vengono lette anche quelle, senza contare nulla due volte.</string>
+    <string name="ortix_st_steps">Per collegarla:\n1. Copia il percorso e apri Syncthing-Fork.\n2. In Cartelle tocca Nuova Cartella e scegli questa.\n3. Accendi i dispositivi con cui condividerla e salva.\n4. Torna qui.</string>
+    <string name="ortix_st_steps_install">Syncthing non è installato. Per collegare la cartella:\n1. Installa Syncthing-Fork e aprilo una volta.\n2. In Cartelle tocca Nuova Cartella e scegli questa.\n3. Accendi i dispositivi con cui condividerla e salva.\n4. Torna qui.</string>
+    <string name="ortix_st_steps_desktop">Per collegarla:\n1. Copia il percorso e apri Syncthing.\n2. Scegli Aggiungi cartella e incolla il percorso.\n3. In Condivisione scegli i dispositivi e salva.\n4. Torna qui.</string>
+    <string name="ortix_st_open">Apri Syncthing</string>
+    <string name="ortix_st_get">Installa Syncthing</string>
+    <string name="ortix_st_copy_path">Copia il percorso della cartella</string>
+    <string name="ortix_st_recheck">Ricontrolla</string>
+    <string name="ortix_st_confirm">Conferma con Syncthing (facoltativa)</string>
+    <string name="ortix_st_key_desc">Con la sua chiave, l'app chiede a Syncthing su questo telefono se è acceso, con quali dispositivi e quanto manca. Ogni Syncthing ha la propria chiave.\n1. In Syncthing-Fork apri Impostazioni → Opzioni di Syncthing → Chiave API: un tocco la copia.\n2. Torna qui e tocca Incolla la chiave.\nLa chiave è salvata cifrata e resta su questo telefono.</string>
+    <string name="ortix_st_key_desc_desktop">Con la sua chiave, l'app chiede a Syncthing su questo computer se è acceso, con quali dispositivi e quanto manca. Ogni Syncthing ha la propria chiave. In Syncthing è in Azioni → Impostazioni → Generale → Chiave API. Una chiave incollata vale fino alla chiusura dell'app.</string>
+    <string name="ortix_st_paste">Incolla la chiave</string>
+    <string name="ortix_st_from_file">Leggila da una configurazione esportata</string>
+    <string name="ortix_st_read_own">Leggila dal Syncthing di questo computer</string>
+    <string name="ortix_st_address">Indirizzo di Syncthing</string>
+    <string name="ortix_st_read_title">Leggere la chiave dal file?</string>
+    <string name="ortix_st_read_desc">Dalla configurazione l'app prende solo la chiave API e l'indirizzo di Syncthing. Il resto non viene usato né conservato.</string>
+    <string name="ortix_st_read_again" formatted="true">La chiave non viene copiata: si rilegge da %1$s quando serve.</string>
+    <string name="ortix_st_read_yes">Leggi la chiave</string>
+    <string name="ortix_st_not_a_key">Negli appunti non c'è una chiave API. Prima copiala da Syncthing.</string>
+    <string name="ortix_st_no_key_in_file">Nessuna chiave trovata. Scegli config.xml, o uno zip esportato senza password.</string>
+    <string name="ortix_st_forget">Dimentica la chiave di Syncthing</string>
 </resources>

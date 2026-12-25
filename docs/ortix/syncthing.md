@@ -15,7 +15,8 @@ una conferma vera collega Syncthing con la sua chiave. L'app non dice mai più d
 - **Segnale**: Syncthing 2.1.7 crea `.stfolder` con dentro `syncthing-folder-<6 cifre>.txt`, che riporta
   `folderID: <id>`. Syncthing-Fork 2.2.0.2, se la cartella si aggiunge dall'app, ci mette solo
   `DO_NOT_DELETE.txt`: lì l'identificativo non c'è (verifica fatta per Ortix File).
-- **Che cosa prova**: solo che la cartella è stata aggiunta a Syncthing. Resta quando la si toglie e si copia con i file.
+- **Che cosa prova**: solo che la cartella è stata aggiunta a Syncthing. Syncthing 2.1.7 lo cancella
+  quando si toglie la cartella, ma può restare (Syncthing-Fork ci mette un file suo) e si copia con i file.
 - **Chiave predefinita**: non esiste. Ogni installazione genera la propria.
 - **Chiave da Syncthing-Fork**: nessun intent, provider o servizio la restituisce (letto il manifesto e il
   sorgente della 2.2.0.2). L'esportazione della configurazione la contiene, insieme alle chiavi private del

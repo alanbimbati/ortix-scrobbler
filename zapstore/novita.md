@@ -1,7 +1,7 @@
-**1.0: prima versione, non ancora provata su un telefono vero.** Finora provata su un emulatore Android e su Linux.
+**1.1: capisce da sola se la cartella è di Syncthing. Non ancora provata su un telefono vero.**
 
-- Ascolti registrati senza account e senza rete, da qualunque lettore.
-- Cronologia, classifiche, grafici, preferiti, modifiche e cancellazioni in locale.
-- Cronologia di più dispositivi unita con una cartella di Syncthing.
+- Riconosce Syncthing dal segnale nascosto nella cartella, senza configurare nulla.
+- Se vuoi una conferma vera, incolla la chiave di Syncthing: l'app dice su quali dispositivi sono arrivati gli ultimi ascolti e quanto manca.
+- Se la cartella non è collegata, spiega come fare passo per passo.
 
-*First release, not yet tested on a real phone.*
+*Recognises Syncthing folders by itself, with an optional confirmation. Not yet tested on a real phone.*
