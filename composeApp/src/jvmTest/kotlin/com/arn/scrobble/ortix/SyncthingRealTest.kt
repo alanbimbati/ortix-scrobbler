@@ -2,9 +2,11 @@ package com.arn.scrobble.ortix
 
 import org.junit.Assume.assumeTrue
 import java.io.File
-import java.net.HttpURLConnection
 import java.net.ServerSocket
 import java.net.URI
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
 import kotlin.io.path.createTempDirectory
 import kotlin.test.AfterTest
 import kotlin.test.Test
@@ -16,6 +18,7 @@ import kotlin.test.assertTrue
 /** Two real Syncthing, on their own and on the loopback address only. Skipped where it is not installed. */
 class SyncthingRealTest {
     private val dir: File = createTempDirectory("ortix-st-real").toFile().canonicalFile
+    private val http = HttpClient.newHttpClient()
     private val running = mutableListOf<Instance>()
 
     private inner class Instance(name: String, tls: Boolean) {
@@ -57,13 +60,12 @@ class SyncthingRealTest {
 
         /** the app only reads: the setup is done from here */
         fun send(method: String, path: String, json: String) {
-            val url = URI("http://127.0.0.1:$port/rest/$path").toURL()
-            val c = url.openConnection() as HttpURLConnection
-            c.requestMethod = method
-            c.setRequestProperty("X-API-Key", access.key)
-            c.doOutput = true
-            c.outputStream.use { it.write(json.toByteArray()) }
-            assertEquals(200, c.responseCode, path)
+            val request = HttpRequest.newBuilder(URI("http://127.0.0.1:$port/rest/$path"))
+                .header("X-API-Key", access.key)
+                .method(method, HttpRequest.BodyPublishers.ofString(json))
+                .build()
+            val answer = http.send(request, HttpResponse.BodyHandlers.discarding())
+            assertEquals(200, answer.statusCode(), path)
         }
 
         fun knows(other: Instance, name: String) = send(

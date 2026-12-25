@@ -159,6 +159,11 @@ class SyncthingTest {
             "no status" to view().copy(status = null),
         )
         for ((name, view) in cases) assertEquals(LinkState.LINKED, judge(view).state, name)
+        assertEquals(LinkReason.DEVICE_UNCONFIRMED, reasons(judge(view(availableOn = emptySet()))).single())
+        assertEquals(
+            listOf(LinkReason.LAST_LISTENS_NOT_SEEN, LinkReason.DEVICE_CONNECTED),
+            reasons(judge(view(localSize = 60, globalSize = 60)))
+        )
         assertEquals(LinkState.LINKED, judge(view(), pending = 1).state)
         assertEquals(LinkState.LINKED, judge(view(), last = null).state)
         assertEquals(LinkReason.NO_LISTENS_YET, reasons(judge(view(), last = null)).first())

@@ -137,6 +137,9 @@ fun OrtixFolderScreen(
             onError = viewModel::showError,
         )
 
+        if (status.folder != null && status.error == null)
+            SyncthingSection(changed = status)
+
         if (status.folder != null) {
             ButtonWithIcon(
                 onClick = viewModel::sync,
@@ -157,9 +160,6 @@ fun OrtixFolderScreen(
                 text = stringResource(Res.string.ortix_stop_folder)
             )
         }
-
-        if (status.folder != null && status.error == null)
-            SyncthingSection(changed = status)
 
         Title(stringResource(Res.string.ortix_devices))
         status.devices.forEach { device ->

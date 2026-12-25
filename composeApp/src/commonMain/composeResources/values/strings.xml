@@ -538,6 +538,7 @@ Your purchases are managed by Google Play. They are linked with a Google Play ac
     <string name="ortix_st_dev_offline" formatted="true">%1$s: not connected now</string>
     <string name="ortix_st_dev_offline_missing" formatted="true">%1$s: not connected now, still to receive %2$s</string>
     <string name="ortix_st_dev_not_accepted" formatted="true">%1$s: has not accepted the folder, or paused it</string>
+    <string name="ortix_st_dev_connected" formatted="true">%1$s: connected</string>
     <string name="ortix_st_dev_unconfirmed" formatted="true">%1$s: connected, but has not confirmed the last listens. If it stays like this, it may be ignoring those files.</string>
     <string name="ortix_st_incoming" formatted="true">Files arriving, or left halfway: %1$s</string>
     <string name="ortix_st_conflicts" formatted="true">Conflict copies in the folder: %1$s. They are read too, and nothing is counted twice.</string>

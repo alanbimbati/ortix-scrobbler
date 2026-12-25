@@ -169,12 +169,13 @@ fun SyncthingSection(
     val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     // also when coming back from Syncthing
-    LaunchedEffect(changed, lifecycle) {
+    val hasAccess = report?.hasAccess == true
+    LaunchedEffect(changed, lifecycle, hasAccess) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             do {
                 viewModel.check()
                 delay(5.seconds)
-            } while (viewModel.report.value?.hasAccess == true)
+            } while (hasAccess)
         }
     }
 
@@ -315,6 +316,7 @@ private fun LinkDetail.text(): String = when (reason) {
         stringResource(Res.string.ortix_st_dev_offline_missing, name, count.format())
 
     LinkReason.DEVICE_NOT_ACCEPTED -> stringResource(Res.string.ortix_st_dev_not_accepted, name)
+    LinkReason.DEVICE_CONNECTED -> stringResource(Res.string.ortix_st_dev_connected, name)
     LinkReason.DEVICE_UNCONFIRMED -> stringResource(Res.string.ortix_st_dev_unconfirmed, name)
 }
 

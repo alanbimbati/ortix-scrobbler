@@ -66,7 +66,10 @@ enum class LinkReason {
     DEVICE_OFFLINE,
     DEVICE_OFFLINE_MISSING,
     DEVICE_NOT_ACCEPTED,
+
+    /** has everything Syncthing knows of, but not our last file: it may ignore it */
     DEVICE_UNCONFIRMED,
+    DEVICE_CONNECTED,
 }
 
 data class LinkDetail(val reason: LinkReason, val name: String = "", val count: Int = 0)
@@ -207,7 +210,9 @@ object SyncthingJudge {
                     LinkDetail(LinkReason.DEVICE_UP_TO_DATE, device.name)
                 }
 
-                else -> LinkDetail(LinkReason.DEVICE_UNCONFIRMED, device.name)
+                fileSeen -> LinkDetail(LinkReason.DEVICE_UNCONFIRMED, device.name)
+
+                else -> LinkDetail(LinkReason.DEVICE_CONNECTED, device.name)
             }
         }
 
