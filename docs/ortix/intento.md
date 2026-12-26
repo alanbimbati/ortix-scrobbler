@@ -1,6 +1,6 @@
 # Ortix Scrobbler: scrobbling locale, sincronizzato con Syncthing
 
-Stato: 1.0 pubblicata, 1.1 pronta e non pubblicata ([Syncthing](syncthing.md)) · Branch: `ortix/local-syncthing-scrobbling` · Base: Pano Scrobbler 4.48 (`46aad8fa`)
+Stato: 1.0 pubblicata, 1.1 ([Syncthing](syncthing.md)) provata su un telefono vero, 1.1.1 con le icone nuove pronta e non pubblicata · Branch: `ortix/local-syncthing-scrobbling` · Base: Pano Scrobbler 4.48 (`46aad8fa`)
 
 ## Problema
 

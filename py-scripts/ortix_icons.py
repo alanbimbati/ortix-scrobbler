@@ -1,4 +1,4 @@
-"""Draws every icon of Ortix Scrobbler: sound bars inside two arrows that chase each other.
+"""Draws the small icons of Ortix Scrobbler (notifications, tray, TV banner) and exports the launcher icon.
 Needs inkscape and ImageMagick. Run from the repo root."""
 import math
 import pathlib
@@ -8,30 +8,22 @@ import tempfile
 
 ANDROID = pathlib.Path("composeApp/src/androidMain/res/drawable")
 DESKTOP = pathlib.Path("desktopApp/app-icons")
-MINT, GREEN, DARK = "#D6FFE8", "#0E6B4F", "#04382B"
+MINT, GREEN, DARK = "#A3EC82", "#3E9A2E", "#18181B"
 
 
 def f(x):
     return f"{x:.2f}".rstrip("0").rstrip(".")
 
 
-def mark(cx=54.0, cy=54.0, s=1.0, r=43.0, w=6.5):
-    """-> [(path, stroke width or 0 for a filled path)]"""
-    out = []
-
-    def p(angle, radius=r):
-        a = math.radians(angle)
-        return cx + s * radius * math.cos(a), cy + s * radius * math.sin(a)
-
-    for start in (-150, 30):
-        end = start + 112
-        (x0, y0), (x1, y1) = p(start), p(end)
-        out.append((f"M{f(x0)},{f(y0)}A{f(r*s)},{f(r*s)} 0,0 1,{f(x1)} {f(y1)}", w * s))
-        tip, a, b = p(end + 20), p(end, r + 10), p(end, r - 10)
-        out.append(("M" + "L".join(f"{f(x)},{f(y)}" for x, y in (a, tip, b)) + "z", 0))
-    for x, h in ((-19.5, 22), (-6.5, 46), (6.5, 32), (19.5, 16)):
-        x0 = cx + s * x
-        out.append((f"M{f(x0)},{f(cy - s*(h/2 - 4))}L{f(x0)},{f(cy + s*(h/2 - 4))}", 8 * s))
+def mark(cx=54.0, cy=54.0, s=1.0):
+    """Headphones with three rising bars -> [(path, stroke width or 0 for a filled path)]"""
+    def x(v): return f(cx + s * v)
+    def y(v): return f(cy + s * v)
+    out = [(f"M{x(-41)},{y(16)}V{y(2)}A{f(41*s)},{f(41*s)} 0,0 1,{x(41)} {y(2)}V{y(16)}", 8 * s)]
+    for v in (-38, 38):
+        out.append((f"M{x(v)},{y(17)}V{y(35)}", 17 * s))
+    for v, top in ((-15, 25), (0, 10), (15, -5)):
+        out.append((f"M{x(v)},{y(top)}V{y(38)}", 9 * s))
     return out
 
 
@@ -57,41 +49,13 @@ def svg(shapes, color="currentColor"):
 NS = 'xmlns:android="http://schemas.android.com/apk/res/android"'
 
 
-def launcher(color, scale, tint=""):
-    return f'''<vector {NS}
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108"{tint}
-    android:name="drawable">
-    <group
-        android:name="group"
-        android:scaleX="{scale}"
-        android:scaleY="{scale}"
-        android:pivotY="54"
-        android:pivotX="54">
-{vd(mark(), color)}    </group>
-</vector>
-'''
-
-
-(ANDROID / "vd_launcher_fg.xml").write_text(launcher(MINT, 0.56))
-(ANDROID / "vd_launcher_fg_splash.xml").write_text(
-    launcher("#fff", 0.56, '\n    android:tint="@color/splash_fg"'))
-pathlib.Path("composeApp/src/commonMain/composeResources/drawable/vd_launcher_fg_for_collage.xml") \
-    .write_text(launcher(MINT, 0.9))
-
+# The launcher icon, the splash screen and the collage mark are the shared Ortix drawings: sources in svg/ortix,
+# vector drawables in composeApp (vd_launcher_*). Here only the plain backgrounds of the old launchers and of the TV banner.
 for name, shape in (("shape_launcher_bg", "rectangle"), ("shape_launcher_bg_round", "oval")):
     (ANDROID / f"{name}.xml").write_text(f'''<?xml version="1.0" encoding="utf-8"?>
 <shape {NS}
     android:shape="{shape}">
-
-    <gradient
-        android:angle="225"
-        android:startColor="{GREEN}"
-        android:centerColor="{GREEN}"
-        android:endColor="{DARK}"
-        android:type="linear" />
+    <solid android:color="{DARK}" />
 </shape>
 ''')
 
@@ -122,8 +86,7 @@ for state, shapes in states.items():
 </svg>
 ''')
 
-full = f'''<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 128 128"><defs><linearGradient id="a" x1="100%" x2="0%" y1="0%" y2="100%"><stop offset="50%" stop-color="{GREEN}"/><stop offset="100%" stop-color="{DARK}"/></linearGradient></defs><circle cx="64" cy="64" r="64" fill="url(#a)"/>{svg(mark(64, 64, .92), MINT)}</svg>
-'''
+full = pathlib.Path("svg/ortix/icona.svg").read_text()
 pathlib.Path("composeApp/src/jvmMain/composeResources/drawable/ic_launcher_with_bg.svg").write_text(full)
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -149,8 +112,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 (16, 24, 32, 48), DESKTOP / f"windows/ortix-scrobbler-{state}-{color}.ico")
 
     pathlib.Path("zapstore").mkdir(exist_ok=True)
-    png(full.replace('<circle cx="64" cy="64" r="64"', '<rect width="128" height="128" rx="26"'), 512,
-        "zapstore/icon-512.png")
+    for out in ("zapstore/icon-512.png", "fastlane/metadata/android/en-US/images/icon.png"):
+        png(full, 512, out)
 
     # TV banner
     src, out = tmp / "text.svg", tmp / "path.svg"

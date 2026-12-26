@@ -6,7 +6,7 @@ summary: Registra la musica che ascolti sul telefono, senza account, e la unisce
 description: |
   **Ortix Scrobbler** tiene il diario della musica che ascolti, qualunque sia il lettore, e lo tiene a casa tua: niente account, niente server.
 
-  **Prima versione, non ancora provata su un telefono vero**: finora solo su emulatore Android e Linux.
+  La 1.1 è stata provata su un telefono vero; la 1.1.1 cambia solo le icone.
 
   - **Tutto in locale**: cronologia, classifiche, grafici, preferiti, modifiche e cancellazioni funzionano senza rete.
   - **Più dispositivi, una cronologia sola**: scegli una cartella e sincronizzala con Syncthing. Ogni dispositivo scrive solo i propri file, quindi niente conflitti; lo stesso ascolto visto da due dispositivi conta una volta.
@@ -21,7 +21,7 @@ description: |
 
   ---
 
-  **First release, not yet tested on a real phone** (only on an Android emulator and Linux).
+  Version 1.1 was tested on a real phone; 1.1.1 only changes the icons.
 
   **Ortix Scrobbler** is a modified, unofficial fork of Pano Scrobbler that keeps your listening history on your own devices, with no account and no network. Pick a folder synced by Syncthing and the history of all your devices is merged: each device writes only its own plain-text files, so there are no conflicts. Online services are optional; Last.fm needs your own API key. No Google services, no analytics, no ads. GPL-3.0-or-later.
 release_notes: ./zapstore/novita.md
