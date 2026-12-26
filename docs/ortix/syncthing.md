@@ -83,5 +83,7 @@ Prove: con segnale, senza, segnale in cartella superiore, Syncthing spento, chia
 - **Chiave**: assente da logcat e dalla cartella condivisa, e mai in chiaro nei dati dell'app.
 - **Aggiornamento** dalla 1.0 alla 1.1: ascolti e cartella scelta restano.
 
-Non provato: telefono vero, interfaccia desktop, Windows, tema chiaro, `.zip` esportato con password (l'app non
+Il 26/12/2026 la 1.1 è stata provata anche su un telefono vero.
+
+Non provato: interfaccia desktop, Windows, tema chiaro, `.zip` esportato con password (l'app non
 lo apre: resta la chiave da incollare).
