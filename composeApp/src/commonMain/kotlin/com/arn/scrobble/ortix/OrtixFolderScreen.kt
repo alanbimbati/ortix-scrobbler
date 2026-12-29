@@ -18,6 +18,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.produceState
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.seconds
+import pano_scrobbler.composeapp.generated.resources.ortix_centro_folder
 import com.arn.scrobble.icons.Check
 import com.arn.scrobble.icons.Close
 import com.arn.scrobble.icons.Icons
@@ -67,7 +75,31 @@ class OrtixFolderVM : ViewModel() {
         run { store.sync(force = true) }
     }
 
-    fun setFolder(uri: String?) = run { store.setFolder(uri) }
+    private val _centro = MutableStateFlow<CentroState?>(null)
+    val centro = _centro.asStateFlow()
+
+    /** Whether the listens are written in the folder Ortix speaks of. */
+    private val _inOrtixFolder = MutableStateFlow(false)
+    val inOrtixFolder = _inOrtixFolder.asStateFlow()
+
+    suspend fun checkCentro() = withContext(Dispatchers.IO) {
+        val state = ortixCentroState()
+        val folder = store.status().folder
+        val path = folder?.let { runCatching { openSyncFolder(it).path() }.getOrNull() }
+        _inOrtixFolder.value =
+            state?.covers(folder, path?.let(::canonicalPath), pathsIgnoreCase) == true
+        _centro.value = state
+    }
+
+    fun useOrtixFolder() = run {
+        ortixCentroFolder()?.let { store.setFolder(it) }
+        checkCentro()
+    }
+
+    fun setFolder(uri: String?) = run {
+        store.setFolder(uri)
+        checkCentro()
+    }
     fun sync() = run { store.sync(force = true) }
     fun rebuild() = run { store.rebuild() }
     fun rename(name: String) = run { store.setDeviceName(name) }
@@ -102,6 +134,20 @@ fun OrtixFolderScreen(
     val statusOrNull by viewModel.status.collectAsStateWithLifecycle()
     val busy by viewModel.busy.collectAsStateWithLifecycle()
 
+    val centro by viewModel.centro.collectAsStateWithLifecycle()
+    val inOrtixFolder by viewModel.inOrtixFolder.collectAsStateWithLifecycle()
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+
+    // also when coming back from Ortix
+    LaunchedEffect(lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            while (true) {
+                viewModel.checkCentro()
+                delay(5.seconds)
+            }
+        }
+    }
+
     Column(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier
@@ -111,7 +157,12 @@ fun OrtixFolderScreen(
         val status = statusOrNull ?: return@Column
 
         Title(stringResource(Res.string.ortix_folder))
-        Text(status.folderName ?: stringResource(Res.string.ortix_no_folder))
+        Text(
+            if (status.folder?.startsWith(CentroState.FOLDER_PREFIX) == true)
+                stringResource(Res.string.ortix_centro_folder)
+            else
+                status.folderName ?: stringResource(Res.string.ortix_no_folder)
+        )
 
         if (status.error != null && status.folder != null) {
             Text(
@@ -137,8 +188,22 @@ fun OrtixFolderScreen(
             onError = viewModel::showError,
         )
 
-        if (status.folder != null && status.error == null)
-            SyncthingSection(changed = status)
+        val ortix = centro
+        if (ortix != null)
+            OrtixCentroSection(
+                state = ortix,
+                here = inOrtixFolder,
+                onUseFolder = viewModel::useOrtixFolder,
+                onCantAsk = viewModel::showError,
+            )
+
+        if (status.folder != null && status.error == null) {
+            // with Ortix speaking of this folder, the key of one's own is an extra
+            if (ortix != null && inOrtixFolder)
+                Advanced(openAtStart = hasSavedKey()) { SyncthingSection(changed = status) }
+            else
+                SyncthingSection(changed = status)
+        }
 
         if (status.folder != null) {
             ButtonWithIcon(
@@ -214,3 +279,11 @@ private fun Title(text: String) = Text(
     style = MaterialTheme.typography.titleLarge,
     color = MaterialTheme.colorScheme.primary
 )
+
+@Composable
+private fun hasSavedKey(): Boolean {
+    val saved by produceState(false) {
+        value = withContext(Dispatchers.IO) { Ortix.syncthingAccess.load() != null }
+    }
+    return saved
+}

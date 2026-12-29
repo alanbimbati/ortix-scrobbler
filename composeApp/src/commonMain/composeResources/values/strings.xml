@@ -564,4 +564,19 @@ Your purchases are managed by Google Play. They are linked with a Google Play ac
     <string name="ortix_st_not_a_key">There is no API key in the clipboard. Copy it from Syncthing first.</string>
     <string name="ortix_st_no_key_in_file">No key found. Choose config.xml, or an exported zip without a password.</string>
     <string name="ortix_st_forget">Forget Syncthing's key</string>
+    <string name="ortix_advanced">Advanced</string>
+    <string name="ortix_advanced_show">Show the other settings</string>
+    <string name="ortix_advanced_hide">Hide</string>
+    <string name="ortix_centro_title">Sync with Ortix</string>
+    <string name="ortix_centro_folder">Folder given by Ortix</string>
+    <string name="ortix_centro_other_folder">Ortix gave this app another folder: %1$s. What it says is about that one, not about yours. If your folder is shared with Ortix Music or another app, keep it.</string>
+    <string name="ortix_centro_use">Use the Ortix folder</string>
+    <string name="ortix_centro_use_desc">The listens already recorded are written there too; the files in the current folder stay where they are. If the current folder is shared with Ortix Music or another app, that link stops.</string>
+    <string name="ortix_centro_choose">Choose the folder in Ortix</string>
+    <string name="ortix_centro_share">Share in Ortix</string>
+    <string name="ortix_centro_cant">Ortix can't open this: update the Ortix app.</string>
+    <string name="ortix_centro_current">connected, nothing missing</string>
+    <string name="ortix_centro_connected">connected</string>
+    <string name="ortix_centro_offline">not connected</string>
+    <string name="ortix_centro_ignored">%1$s files stay on this phone only, by the exclusion rules.</string>
 </resources>

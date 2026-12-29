@@ -8,10 +8,10 @@ di tutti i tuoi dispositivi con una cartella di [Syncthing](https://syncthing.ne
 > 4.48 (commit `46aad8fa`) e modificata da dicembre 2026. Non è l'app originale, e il suo autore non ne
 > risponde: per i problemi di questa versione non scrivere a lui.
 
-> **La 1.1 è stata provata su un telefono vero.** La 1.1.1 cambia solo le icone ed è stata provata su un
-> emulatore Android. Tieni una copia della cartella degli ascolti.
+> **La 1.1 è stata provata su un telefono vero.** Le versioni dopo sono state provate su un emulatore
+> Android. Tieni una copia della cartella degli ascolti.
 
-*English: version 1.1 was tested on a real phone; 1.1.1 only changes the icons.*
+*English: version 1.1 was tested on a real phone; later versions on an Android emulator.*
 
 *A modified fork of Pano Scrobbler that keeps your listening history on your own devices, with no
 account and no network, and merges it across devices through a folder synced by Syncthing.*
@@ -27,6 +27,9 @@ account and no network, and merges it across devices through a folder synced by 
   conflitti. Il formato è [aperto e documentato](docs/ortix/FORMATO.md).
 - **Riconosce Syncthing** dal segnale nascosto nella cartella e, se gli dai la sua chiave, dice su quali
   dispositivi sono arrivati gli ultimi ascolti ([come funziona](docs/ortix/syncthing.md)).
+- **Con l'app Ortix** installata, lo stato della sua cartella si vede senza chiavi; la chiave di Syncthing
+  resta possibile, sotto «Avanzate».
+- Colori comuni delle app Ortix e impostazioni con le voci rare sotto «Avanzate».
 - **Rete spenta** finché non colleghi un servizio online o accendi le ricerche online.
 - Niente servizi Google: né Play Services, né Firebase, né Play Billing.
 - Tolti la verifica della licenza, il controllo aggiornamenti e le chiavi API dell'autore originale.

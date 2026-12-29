@@ -112,6 +112,9 @@ import pano_scrobbler.composeapp.generated.resources.min_track_duration
 import pano_scrobbler.composeapp.generated.resources.nothing
 import pano_scrobbler.composeapp.generated.resources.notification_channel_blocked
 import pano_scrobbler.composeapp.generated.resources.num_hours
+import pano_scrobbler.composeapp.generated.resources.ortix_advanced
+import pano_scrobbler.composeapp.generated.resources.ortix_advanced_hide
+import pano_scrobbler.composeapp.generated.resources.ortix_advanced_show
 import pano_scrobbler.composeapp.generated.resources.ortix_lastfm_key
 import pano_scrobbler.composeapp.generated.resources.ortix_online_lookups
 import pano_scrobbler.composeapp.generated.resources.ortix_online_lookups_desc
@@ -261,6 +264,7 @@ fun PrefsScreen(
     val keysToTitleRes = remember { mutableMapOf<String, TitleStringResource>() }
     var filteredKeys by remember { mutableStateOf(setOf<String>()) }
     var localeChanged by remember { mutableStateOf(false) }
+    var advancedOpen by rememberSaveable { mutableStateOf(false) }
 
     SearchEffect(searchFieldState) {
         searchText = it
@@ -349,6 +353,9 @@ fun PrefsScreen(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier
     ) {
+        // everything is declared in the order of upstream, then laid out as main and advanced
+        val sections = mutableListOf<PrefSection>()
+
         fun filteredItem(
             key: String,
             titleRes: StringResource,
@@ -360,7 +367,7 @@ fun PrefsScreen(
             }
 
             if (key in filteredKeys || !searchActive) {
-                item(key) {
+                sections.last().items += key to @Composable {
                     val titleStr = if (formatRes == null)
                         stringResource(titleRes)
                     else
@@ -382,15 +389,13 @@ fun PrefsScreen(
                 TitleStringResource(titleRes, null)
             }
 
-            if (key in filteredKeys || !searchActive) {
-                item(key) {
-                    SimpleHeaderItem(
-                        text = stringResource(titleRes),
-                        icon = imageVector,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                    )
-                }
+            sections += PrefSection(key) @Composable {
+                SimpleHeaderItem(
+                    text = stringResource(titleRes),
+                    icon = imageVector,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                )
             }
         }
 
@@ -1247,7 +1252,56 @@ fun PrefsScreen(
                 )
             }
         }
+
+        fun emit(section: PrefSection, part: String, keep: (String) -> Boolean) {
+            val items = section.items.filter { keep(it.first) }
+            if (items.isEmpty()) return
+            item(section.key + part) { section.header() }
+            items.forEach { [key, content] -> item(key) { content() } }
+        }
+
+        // information, not settings: always at the bottom
+        val [bottom, settings] = sections.partition { it.key in bottomSections }
+
+        settings.forEach { emit(it, "") { key -> key in mainPrefKeys } }
+
+        if (!searchActive) {
+            item("advanced") {
+                TextPref(
+                    text = stringResource(Res.string.ortix_advanced),
+                    summary = stringResource(
+                        if (advancedOpen) Res.string.ortix_advanced_hide
+                        else Res.string.ortix_advanced_show
+                    ),
+                    onClick = { advancedOpen = !advancedOpen },
+                )
+            }
+        }
+
+        if (advancedOpen || searchActive)
+            settings.forEach { emit(it, "_advanced") { key -> key !in mainPrefKeys } }
+
+        bottom.forEach { emit(it, "") { true } }
     }
+}
+
+/** ORTIX-103: what is in sight. Everything else is under "advanced". */
+private val mainPrefKeys = setOf(
+    "scrobble_enabled",
+    "allowed_apps",
+    "auto_detect",
+    "delay_percent",
+    "delay_minutes",
+    "now_playing",
+    "themes",
+    "languages_locales",
+    AccountType.ORTIX.name,
+)
+
+private val bottomSections = setOf("header_about", "header_debug")
+
+private class PrefSection(val key: String, val header: @Composable () -> Unit) {
+    val items = mutableListOf<Pair<String, @Composable () -> Unit>>()
 }
 
 typealias FilteredItem = (

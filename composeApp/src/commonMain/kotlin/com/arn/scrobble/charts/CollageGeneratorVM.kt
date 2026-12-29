@@ -669,7 +669,7 @@ class CollageGeneratorVM(private val isLicenseValid: Boolean) : ViewModel() {
                                 appIconScaledSize.toFloat()
                             ),
                             colorFilter = ColorFilter.tint(
-                                color = Color(0xFFFFB1C7) // pinkPrimary
+                                color = Color(0xFF8FD86E) // Ortix green, on dark
                             )
                         )
                     }

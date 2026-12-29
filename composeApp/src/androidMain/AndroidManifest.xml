@@ -21,6 +21,9 @@
         android:required="false" />
 
     <queries>
+        <!-- ORTIX-103: CentroOrtix asks the Ortix app about the folder -->
+        <package android:name="it.ortix.file" />
+
         <intent>
             <action android:name="android.intent.action.MAIN" />
         </intent>

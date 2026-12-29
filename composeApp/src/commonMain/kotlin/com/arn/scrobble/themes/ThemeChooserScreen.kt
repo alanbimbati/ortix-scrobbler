@@ -102,7 +102,11 @@ fun ThemeChooserScreen(
     val previewColors =
         remember(themeAttributes.isDark, themeAttributes.style, themeAttributes.contrastMode) {
             ThemeUtils.themeHues.associateWith { hue ->
-                ThemeUtils.themePreviewColors(
+                if (OrtixColors.isDefaultTheme(hue, themeAttributes.style))
+                    OrtixColors.scheme(themeAttributes.isDark, themeAttributes.contrastMode)
+                        .let { Triple(it.primary, it.secondary, it.tertiary) }
+                else
+                    ThemeUtils.themePreviewColors(
                     seedColor = ThemeUtils.getThemeColor(hue),
                     isDark = themeAttributes.isDark,
                     contrastMode = themeAttributes.contrastMode,

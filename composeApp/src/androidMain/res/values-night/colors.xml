@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <color name="pinkNoti">#8FD86E</color>
+    <color name="pinkPrimary">#8FD86E</color>
+
     <color name="stonks_up">@color/mdcolor_green_200</color>
     <color name="stonks_down">@color/mdcolor_red_200</color>
     <color name="stonks_new">@color/mdcolor_blue_200</color>
     <color name="stonks_neutral">#e0e0e0</color>
 
-    <!-- Copied from jetpack glance -->
-    <color name="widgetBg">#ff20333d</color>
-    <color name="widgetFg">#ffeaddff</color> <!-- glance_colorOnPrimaryContainer -->
-    <color name="widgetPrimary">#ffd0bcff</color>
+    <!-- colori Ortix (stile-ortix/colori.json) -->
+    <color name="widgetBg">#18181B</color>
+    <color name="widgetFg">#ECEFEA</color>
+    <color name="widgetPrimary">#8FD86E</color>
 </resources>

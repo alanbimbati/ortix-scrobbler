@@ -174,12 +174,17 @@ fun AppTheme(
                 else
                     themeHue
 
-                ThemeUtils.materialColorScheme(
-                    seedColor = ThemeUtils.getThemeColor(hue),
-                    isDark = isDark,
-                    style = themeStyle,
-                    contrastMode = contrastMode,
-                ).withAlpha(alpha, blurSubWindow, isDialogActivity)
+                val scheme = if (!random && OrtixColors.isDefaultTheme(themeHue, themeStyle))
+                    OrtixColors.scheme(isDark, contrastMode)
+                else
+                    ThemeUtils.materialColorScheme(
+                        seedColor = ThemeUtils.getThemeColor(hue),
+                        isDark = isDark,
+                        style = themeStyle,
+                        contrastMode = contrastMode,
+                    )
+
+                scheme.withAlpha(alpha, blurSubWindow, isDialogActivity)
             }
         }
     }

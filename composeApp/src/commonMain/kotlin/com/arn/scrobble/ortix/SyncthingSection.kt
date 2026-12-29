@@ -33,6 +33,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.arn.scrobble.icons.CheckCircleFilled
 import com.arn.scrobble.icons.Close
+import com.arn.scrobble.icons.KeyboardArrowDown
+import com.arn.scrobble.icons.KeyboardArrowUp
+import pano_scrobbler.composeapp.generated.resources.ortix_advanced
 import com.arn.scrobble.icons.ContentCopy
 import com.arn.scrobble.icons.Description
 import com.arn.scrobble.icons.Error
@@ -224,16 +227,35 @@ fun SyncthingSection(
             text = stringResource(Res.string.ortix_st_recheck)
         )
 
-        if (r.hasAccess)
-            ButtonWithIcon(
-                onClick = viewModel::forget,
-                enabled = !busy,
-                icon = Icons.Close,
-                text = stringResource(Res.string.ortix_st_forget)
-            )
+        // ORTIX-103: everything about a key of one's own is under "advanced"
+        val wrongKey = r.link.details.any { it.reason in needsNewKey }
+        Advanced(openAtStart = wrongKey) {
+            if (r.hasAccess)
+                ButtonWithIcon(
+                    onClick = viewModel::forget,
+                    enabled = !busy,
+                    icon = Icons.Close,
+                    text = stringResource(Res.string.ortix_st_forget)
+                )
 
-        if (!r.hasAccess || r.link.details.any { it.reason in needsNewKey })
-            KeyGuide(viewModel, busy)
+            if (!r.hasAccess || wrongKey)
+                KeyGuide(viewModel, busy)
+        }
+    }
+}
+
+/** A part that opens on request. */
+@Composable
+fun Advanced(openAtStart: Boolean = false, content: @Composable () -> Unit) {
+    var choice by rememberSaveable { mutableStateOf<Boolean?>(null) }
+    val open = choice ?: openAtStart
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        ButtonWithIcon(
+            onClick = { choice = !open },
+            icon = if (open) Icons.KeyboardArrowUp else Icons.KeyboardArrowDown,
+            text = stringResource(Res.string.ortix_advanced)
+        )
+        if (open) content()
     }
 }
 

@@ -526,4 +526,19 @@ I tuoi acquisti sono gestiti da Google Play. Sono collegati all’account Google
     <string name="ortix_st_not_a_key">Negli appunti non c'è una chiave API. Prima copiala da Syncthing.</string>
     <string name="ortix_st_no_key_in_file">Nessuna chiave trovata. Scegli config.xml, o uno zip esportato senza password.</string>
     <string name="ortix_st_forget">Dimentica la chiave di Syncthing</string>
+    <string name="ortix_advanced">Avanzate</string>
+    <string name="ortix_advanced_show">Mostra le altre impostazioni</string>
+    <string name="ortix_advanced_hide">Nascondi</string>
+    <string name="ortix_centro_title">Sincronizzazione con Ortix</string>
+    <string name="ortix_centro_folder">Cartella data da Ortix</string>
+    <string name="ortix_centro_other_folder">Ortix ha dato a quest'app un'altra cartella: %1$s. Quello che dice riguarda quella, non la tua. Se la tua cartella è condivisa con Ortix Musica o un'altra app, tienila.</string>
+    <string name="ortix_centro_use">Usa la cartella di Ortix</string>
+    <string name="ortix_centro_use_desc">Gli ascolti già registrati vengono scritti anche lì; i file nella cartella attuale restano dove sono. Se la cartella attuale è condivisa con Ortix Musica o un'altra app, quel collegamento si interrompe.</string>
+    <string name="ortix_centro_choose">Scegli la cartella in Ortix</string>
+    <string name="ortix_centro_share">Condividi in Ortix</string>
+    <string name="ortix_centro_cant">Ortix non sa aprire questa schermata: aggiorna l'app Ortix.</string>
+    <string name="ortix_centro_current">collegato, non gli manca nulla</string>
+    <string name="ortix_centro_connected">collegato</string>
+    <string name="ortix_centro_offline">non collegato</string>
+    <string name="ortix_centro_ignored">%1$s file restano solo su questo telefono, per le regole di esclusione.</string>
 </resources>
