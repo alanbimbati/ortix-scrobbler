@@ -160,11 +160,15 @@ class SyncthingVM : ViewModel() {
         Stuff.globalSnackbarFlow.emit(PanoSnackbarVisuals(getString(message), isError = true))
 }
 
-/** @param changed anything that, when it changes, makes the last check old */
+/**
+ * @param changed anything that, when it changes, makes the last check old
+ * @param guide false with the Ortix app, which has Syncthing inside: no other app to install
+ */
 @Composable
 fun SyncthingSection(
     changed: Any?,
     modifier: Modifier = Modifier,
+    guide: Boolean = true,
     viewModel: SyncthingVM = viewModel { SyncthingVM() },
 ) {
     val report by viewModel.report.collectAsStateWithLifecycle()
@@ -211,7 +215,7 @@ fun SyncthingSection(
                 style = MaterialTheme.typography.bodyMedium
             )
 
-        if (r.link.state == LinkState.NOT_LINKED)
+        if (r.link.state == LinkState.NOT_LINKED && guide)
             FolderGuide(r)
         if (r.link.state == LinkState.UNREACHABLE)
             ButtonWithIcon(

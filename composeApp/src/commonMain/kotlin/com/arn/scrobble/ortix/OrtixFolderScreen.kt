@@ -202,7 +202,7 @@ fun OrtixFolderScreen(
             if (ortix != null && inOrtixFolder)
                 Advanced(openAtStart = hasSavedKey()) { SyncthingSection(changed = status) }
             else
-                SyncthingSection(changed = status)
+                SyncthingSection(changed = status, guide = ortix == null)
         }
 
         if (status.folder != null) {
