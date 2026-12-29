@@ -177,6 +177,20 @@ interface RegexEditsDao {
             )
         }
 
+        /**
+         * Named groups exist only from Android 8 (API 26): on older versions the lookup throws
+         * instead of returning nothing, and the rule must simply not apply.
+         */
+        private fun MatchResult.namedGroup(name: String): String? = try {
+            groups[name]?.value
+        } catch (_: IllegalArgumentException) {
+            null
+        } catch (_: UnsupportedOperationException) {
+            null
+        } catch (_: LinkageError) {
+            null
+        }
+
         private fun extract(
             scrobbleData: ScrobbleData,
             scrobbleDataToMatches: List<Pair<String, MatchResult?>>
@@ -189,32 +203,16 @@ interface RegexEditsDao {
             scrobbleDataToMatches.forEach { [_, match] ->
 
                 if (newTrack == null)
-                    newTrack = try {
-                        match?.groups?.get(RegexEdit.Field.track.name)?.value
-                    } catch (_: IllegalArgumentException) {
-                        null
-                    }
+                    newTrack = match?.namedGroup(RegexEdit.Field.track.name)
 
                 if (newArtist == null)
-                    newArtist = try {
-                        match?.groups?.get(RegexEdit.Field.artist.name)?.value
-                    } catch (_: IllegalArgumentException) {
-                        null
-                    }
+                    newArtist = match?.namedGroup(RegexEdit.Field.artist.name)
 
                 if (newAlbum == null)
-                    newAlbum = try {
-                        match?.groups?.get(RegexEdit.Field.album.name)?.value
-                    } catch (_: IllegalArgumentException) {
-                        null
-                    }
+                    newAlbum = match?.namedGroup(RegexEdit.Field.album.name)
 
                 if (newAlbumArtist == null)
-                    newAlbumArtist = try {
-                        match?.groups?.get(RegexEdit.Field.albumArtist.name)?.value
-                    } catch (_: IllegalArgumentException) {
-                        null
-                    }
+                    newAlbumArtist = match?.namedGroup(RegexEdit.Field.albumArtist.name)
             }
 
 
