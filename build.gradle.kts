@@ -34,7 +34,7 @@ extra.apply {
     val versionFile = file("version.txt")
     val verCode = versionFile.readText().trim().toInt()
     set("VER_CODE", verCode)
-    set("VER_NAME", "1.2")
+    set("VER_NAME", "1.2.1")
     // id dell'app installata: diverso dall'originale, le due convivono
     set("APP_ID", "dev.ortix.scrobbler")
     // package del codice, uguale a Pano Scrobbler per poterne seguire gli aggiornamenti

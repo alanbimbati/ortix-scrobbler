@@ -60,6 +60,7 @@ kotlin {
         }
         namespace = NAMESPACE
         minSdk = libs.versions.minSdk.get().toInt()
+        enableCoreLibraryDesugaring = true
 
         androidResources {
             enable = true
@@ -151,6 +152,7 @@ kotlin {
 
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     add("kspAndroid", libs.room.compiler)
     add("kspJvm", libs.room.compiler)
     "androidRuntimeClasspath"(libs.tooling)

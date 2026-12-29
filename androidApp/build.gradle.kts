@@ -38,6 +38,11 @@ android {
         base.archivesName = APP_NAME_NO_SPACES
     }
 
+    compileOptions {
+        // java.time exists only from API 26, minSdk is lower
+        isCoreLibraryDesugaringEnabled = true
+    }
+
     buildFeatures {
         aidl = false
         resValues = false
@@ -157,6 +162,7 @@ android {
 }
 
 dependencies {
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(projects.composeApp)
 //        "baselineProfile"(project(mapOf("path" to ":baselineprofile")))
 
