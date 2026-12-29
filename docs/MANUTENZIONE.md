@@ -11,3 +11,4 @@
   originale: quali stanno in vista lo dice `mainPrefKeys`, ogni voce nuova finisce da sola sotto «Avanzate».
 - **Punti fragili**: `CentroOrtix.kt` è copiato da Ortix File (`client/`) e riconosce l'app dall'impronta della firma;
   il formato degli ascolti (`docs/ortix/FORMATO.md`) è condiviso con Ortix Musica: non cambiarlo senza versione nuova.
+- **Android 7**: minSdk 24 regge solo con il «core library desugaring» (vedi `docs/ortix/1.2.1.md`). Prima di pubblicare, lint `NewApi` anche su `composeApp` e una prova su un telefono con Android 7.
